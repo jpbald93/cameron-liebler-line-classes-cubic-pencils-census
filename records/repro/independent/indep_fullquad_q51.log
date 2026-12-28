@@ -1,0 +1,8 @@
+# indep: q=5 nU=8
+INDEP_TOTAL type 1 tested=15625 two=3900 one=1075
+INDEP_TOTAL type 2 tested=15625 two=3200 one=1275
+INDEP_TOTAL type 3 tested=15625 two=3100 one=925
+INDEP_TOTAL type 4 tested=15625 two=3000 one=1425
+INDEP_TOTAL type 5 tested=15625 two=0 one=4525
+INDEP_CLASS x=12 shifts=4 Dq=123 T1=3900 T2=3200 T3=3100 T4=3000 T5=0
+INDEP_NCLASSES 1

@@ -1,0 +1,24 @@
+===== q=5 =====
+q=5: points=156 lines=806
+  rep ty=1 f2=[1, 0, 0] abc=[0, 0, 4] vals=(20,30) D=10 R0=5 x=12 count=372 param_ok=True sums=[(0, 434), (50, 372)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+===== q=8 =====
+q=8: points=585 lines=4745
+  rep ty=1 f2=[0, 0, 0] abc=[0, 1, 0] vals=(48,64) D=16 R0=14 x=27 count=1971 param_ok=True sums=[(0, 2774), (128, 1971)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=1 f2=[0, 0, 0] abc=[0, 1, 1] vals=(64,80) D=16 R0=2 x=36 count=2628 param_ok=True sums=[(0, 2117), (128, 2628)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+===== q=9 =====
+q=9: points=820 lines=7462
+  rep ty=1 f2=[0, 0, 0] abc=[0, 3, 0] vals=(63,81) D=18 R0=17 x=40 count=3640 param_ok=True sums=[(0, 3822), (162, 3640)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+===== q=17 first kind =====
+q=17 non-squares: [3, 5, 6, 7, 10, 11, 12, 14] (8)
+first-kind polynomials (b, values, R(0)):
+   (3, (289, 306), 9)
+   (5, (289, 306), 9)
+   (6, (289, 306), 9)
+   (7, (289, 306), 9)
+   (10, (289, 306), 9)
+   (11, (289, 306), 9)
+   (12, (289, 306), 9)
+   (14, (289, 306), 9)
+all values q^2, q^2+q: True
+q=17 first kind: values 289 306 D 17 x 144 num%D 0
+distinct shifts of the q=17 first-kind weight: 4

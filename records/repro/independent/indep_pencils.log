@@ -1,0 +1,40 @@
+===== q=5 =====
+q=5: census h1 classes: 1
+  (E): values=(15,25) narrow=[15, 25] R0=9 x=12 -> MATCH 958a4e (census rep ty=1)
+  (E) twist nu=2: values=(15,25) narrow=[15, 25] R0=9 x=12 -> MATCH 958a4e (census rep ty=1)
+  (F) norm pencil: values=(15,30) narrow=[15, 30] R0=7 x=12 -> MATCH 958a4e (census rep ty=1)
+===== q=8 =====
+q=8: census h1 classes: 2
+  (F) norm pencil: values=(48,72) narrow=[48, 72] R0=10 x=27 -> MATCH a6508e (census rep ty=1)
+  (E2) ordinary r(s^2+s+r): values=(48,64) narrow=[48, 64] R0=14 x=27 -> MATCH a6508e (census rep ty=1)
+  (E2) supersingular s(r^2+sr+1): values=(48,64) narrow=[48, 64] R0=14 x=27 -> MATCH a6508e (census rep ty=1)
+===== q=9 =====
+q=9: census h1 classes: 1
+  (E): values=(63,81) narrow=[63, 81] R0=17 x=40 -> MATCH 3c14d0 (census rep ty=1)
+  (E) twist nu=3: values=(63,81) narrow=[63, 81] R0=17 x=40 -> MATCH 3c14d0 (census rep ty=1)
+===== q=11 =====
+q=11: census h1 classes: 2
+  (E): values=(99,121) narrow=[99, 121] R0=19 x=48 -> MATCH b7f19f (census rep ty=1)
+  (E) twist nu=2: values=(99,121) narrow=[99, 121] R0=23 x=72 -> MATCH 5b55c7 (census rep ty=1)
+  (F) norm pencil: values=(99,132) narrow=[99, 132] R0=13 x=48 -> MATCH b7f19f (census rep ty=1)
+===== q=17 =====
+q=17: census h1 classes: 3
+  (E): values=(255,289) narrow=[255, 289] R0=33 x=144 -> MATCH 3a950c (census rep ty=1)
+  (E) twist nu=3: values=(255,289) narrow=[255, 289] R0=33 x=144 -> MATCH 3a950c (census rep ty=1)
+  (F) norm pencil: values=(255,306) narrow=[255, 306] R0=19 x=108 -> MATCH e3ecf1 (census rep ty=3)
+===== q=23 =====
+q=23: census h1 classes: 3
+  (E): values=(483,529) narrow=[483, 529] R0=43 x=240 -> MATCH 9d702a (census rep ty=1)
+  (E) twist nu=5: values=(483,529) narrow=[483, 529] R0=47 x=288 -> MATCH 4f81e9 (census rep ty=2)
+  (F) norm pencil: values=(483,552) narrow=[483, 552] R0=25 x=192 -> MATCH 60079a (census rep ty=3)
+===== q=29 =====
+q=29: census h1 classes: 3
+  (E): values=(783,841) narrow=[783, 841] R0=57 x=420 -> MATCH e3b64b (census rep ty=1)
+  (E) twist nu=2: values=(783,841) narrow=[783, 841] R0=57 x=420 -> MATCH 8f4519 (census rep ty=2)
+  (F) norm pencil: values=(783,870) narrow=[783, 870] R0=31 x=300 -> MATCH 2611f5 (census rep ty=3)
+===== q=32 =====
+q=32: census h1 classes: 5
+  (F) norm pencil: values=(960,1056) narrow=[960, 1056] R0=34 x=363 -> MATCH f2e6cb (census rep ty=3)
+  (E2) ordinary r(s^2+s+r): values=(960,1024) narrow=[960, 1024] R0=62 x=495 -> MATCH b8d3e7 (census rep ty=4)
+  (E2) supersingular s(r^2+sr+1): values=(960,1024) narrow=[960, 1024] R0=62 x=495 -> MATCH 0c02a0 (census rep ty=1)
+ALL_PENCILS_MATCH

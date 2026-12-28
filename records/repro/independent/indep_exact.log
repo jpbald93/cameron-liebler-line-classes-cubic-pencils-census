@@ -1,0 +1,13 @@
+q=5: T lines=528 fingerprints=1 distinct_vectors=1 collisions=0 complement_involution=True direct1to1=True sizes=[528]
+q=8: T lines=5026 fingerprints=2 distinct_vectors=2 collisions=0 complement_involution=True direct1to1=True sizes=[2485, 2541]
+q=9: T lines=392 fingerprints=1 distinct_vectors=1 collisions=0 complement_involution=True direct1to1=True sizes=[392]
+q=11: T lines=450 fingerprints=2 distinct_vectors=2 collisions=0 complement_involution=True direct1to1=True sizes=[210, 240]
+q=17: T lines=120 fingerprints=4 distinct_vectors=4 collisions=0 complement_involution=True direct1to1=True sizes=[8, 16, 96]
+q=23: T lines=110 fingerprints=4 distinct_vectors=4 collisions=0 complement_involution=True direct1to1=True sizes=[22, 22, 66]
+q=27: T lines=52 fingerprints=2 distinct_vectors=2 collisions=0 complement_involution=True direct1to1=True sizes=[13, 39]
+q=29: T lines=140 fingerprints=4 distinct_vectors=4 collisions=0 complement_involution=True direct1to1=True sizes=[28, 28, 84]
+q=41: T lines=200 fingerprints=4 distinct_vectors=4 collisions=0 complement_involution=True direct1to1=True sizes=[40, 40, 120]
+q=47: T lines=230 fingerprints=4 distinct_vectors=4 collisions=0 complement_involution=True direct1to1=True sizes=[46, 46, 138]
+q=53: T lines=260 fingerprints=4 distinct_vectors=4 collisions=0 complement_involution=True direct1to1=True sizes=[52, 52, 156]
+q=59: T lines=290 fingerprints=4 distinct_vectors=4 collisions=0 complement_involution=True direct1to1=True sizes=[58, 58, 174]
+EXACT_ALL_OK

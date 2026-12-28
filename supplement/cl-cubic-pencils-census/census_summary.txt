@@ -1,0 +1,133 @@
+q=5 total: 5625 polynomials, 528 two-valued, 1093 one-valued
+type 1: 625 polynomials, 156 two-valued, 43 one-valued
+type 2: 625 polynomials, 128 two-valued, 51 one-valued
+type 3: 625 polynomials, 124 two-valued, 37 one-valued
+type 4: 625 polynomials, 120 two-valued, 57 one-valued
+type 5: 3125 polynomials, 0 two-valued, 905 one-valued
+q=5: 1 classes from two-valued pencils (non-integral weights: 0)
+   x=   12  shifts=  4  D/q=[1, 2, 3]  pencils by type={1: 312, 2: 256, 3: 248, 4: 240}  id=958a4e complement=958a4e
+q=8 total: 77824 polynomials, 5026 two-valued, 6550 one-valued
+type 1: 4096 polynomials, 378 two-valued, 1 one-valued
+type 2: 4096 polynomials, 266 two-valued, 120 one-valued
+type 3: 4096 polynomials, 259 two-valued, 1 one-valued
+type 4: 32768 polynomials, 980 two-valued, 3508 one-valued
+type 5: 32768 polynomials, 3143 two-valued, 2920 one-valued
+q=8: 2 classes from two-valued pencils (non-integral weights: 0)
+   x=   27  shifts=  7  D/q=[1, 2, 3, 4]  pencils by type={1: 378, 2: 266, 3: 259, 4: 980, 5: 3143}  id=a6508e complement=070ac3
+   x=   36  shifts=  7  D/q=[1, 2, 3, 4]  pencils by type={1: 378, 2: 266, 3: 259, 4: 980, 5: 3143}  id=070ac3 complement=a6508e
+q=9 total: 557685 polynomials, 392 two-valued, 41509 one-valued
+type 1: 6561 polynomials, 132 two-valued, 149 one-valued
+type 2: 6561 polynomials, 148 two-valued, 81 one-valued
+type 3: 6561 polynomials, 112 two-valued, 73 one-valued
+type 4: 6561 polynomials, 0 two-valued, 337 one-valued
+type 5: 531441 polynomials, 0 two-valued, 40869 one-valued
+q=9: 1 classes from two-valued pencils (non-integral weights: 0)
+   x=   40  shifts=  4  D/q=[1, 2, 3]  pencils by type={1: 264, 2: 296, 3: 224}  id=3c14d0 complement=3c14d0
+q=11 total: 219615 polynomials, 450 two-valued, 16605 one-valued
+type 1: 14641 polynomials, 180 two-valued, 1 one-valued
+type 2: 14641 polynomials, 170 two-valued, 231 one-valued
+type 3: 14641 polynomials, 100 two-valued, 1 one-valued
+type 4: 14641 polynomials, 0 two-valued, 631 one-valued
+type 5: 161051 polynomials, 0 two-valued, 15741 one-valued
+q=11: 2 classes from two-valued pencils (non-integral weights: 0)
+   x=   48  shifts= 10  D/q=[1, 2, 3]  pencils by type={1: 180, 2: 170, 3: 100}  id=b7f19f complement=5b55c7
+   x=   72  shifts= 10  D/q=[1, 2, 3]  pencils by type={1: 180, 2: 170, 3: 100}  id=5b55c7 complement=b7f19f
+q=17 total: 1753941 polynomials, 120 two-valued, 90773 one-valued
+type 1: 83521 polynomials, 48 two-valued, 1 one-valued
+type 2: 83521 polynomials, 56 two-valued, 561 one-valued
+type 3: 83521 polynomials, 16 two-valued, 1 one-valued
+type 4: 83521 polynomials, 0 two-valued, 2337 one-valued
+type 5: 1419857 polynomials, 0 two-valued, 87873 one-valued
+q=17: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  108  shifts= 16  D/q=[3]  pencils by type={3: 16}  id=e3ecf1 complement=586a30
+   x=  144  shifts=  4  D/q=[1]  pencils by type={2: 16}  id=131410 complement=131410
+   x=  144  shifts= 16  D/q=[1, 2]  pencils by type={1: 96, 2: 96}  id=3a950c complement=3a950c
+   x=  180  shifts= 16  D/q=[3]  pencils by type={3: 16}  id=586a30 complement=e3ecf1
+q=23 total: 7555707 polynomials, 110 two-valued, 297885 one-valued
+type 1: 279841 polynomials, 66 two-valued, 1 one-valued
+type 2: 279841 polynomials, 22 two-valued, 1035 one-valued
+type 3: 279841 polynomials, 22 two-valued, 1 one-valued
+type 4: 279841 polynomials, 0 two-valued, 5875 one-valued
+type 5: 6436343 polynomials, 0 two-valued, 290973 one-valued
+q=23: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  192  shifts= 22  D/q=[3]  pencils by type={3: 22}  id=60079a complement=855926
+   x=  240  shifts= 22  D/q=[2]  pencils by type={1: 66, 2: 22}  id=9d702a complement=4f81e9
+   x=  288  shifts= 22  D/q=[2]  pencils by type={1: 66, 2: 22}  id=4f81e9 complement=9d702a
+   x=  336  shifts= 22  D/q=[3]  pencils by type={3: 22}  id=855926 complement=60079a
+q=27 total: 389546253 polynomials, 52 two-valued, 8198780 one-valued
+type 1: 531441 polynomials, 39 two-valued, 1 one-valued
+type 2: 531441 polynomials, 13 two-valued, 729 one-valued
+type 3: 531441 polynomials, 0 two-valued, 1 one-valued
+type 4: 531441 polynomials, 0 two-valued, 9543 one-valued
+type 5: 387420489 polynomials, 0 two-valued, 8188506 one-valued
+q=27: 2 classes from two-valued pencils (non-integral weights: 0)
+   x=  336  shifts= 13  D/q=[2]  pencils by type={1: 39, 2: 13}  id=f21ae1 complement=e7b5f4
+   x=  392  shifts= 13  D/q=[2]  pencils by type={1: 39, 2: 13}  id=e7b5f4 complement=f21ae1
+q=29 total: 23340273 polynomials, 140 two-valued, 743489 one-valued
+type 1: 707281 polynomials, 84 two-valued, 1 one-valued
+type 2: 707281 polynomials, 28 two-valued, 1653 one-valued
+type 3: 707281 polynomials, 28 two-valued, 1 one-valued
+type 4: 707281 polynomials, 0 two-valued, 11817 one-valued
+type 5: 20511149 polynomials, 0 two-valued, 730017 one-valued
+q=29: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  300  shifts= 28  D/q=[3]  pencils by type={3: 28}  id=2611f5 complement=e0df7c
+   x=  420  shifts= 28  D/q=[2]  pencils by type={1: 84, 2: 28}  id=8f4519 complement=e3b64b
+   x=  420  shifts= 28  D/q=[2]  pencils by type={1: 84, 2: 28}  id=e3b64b complement=8f4519
+   x=  540  shifts= 28  D/q=[3]  pencils by type={3: 28}  id=e0df7c complement=2611f5
+q=32 total: 70254592 polynomials, 1014971 two-valued, 1099730 one-valued
+type 1: 1048576 polynomials, 93 two-valued, 1 one-valued
+type 2: 1048576 polynomials, 31 two-valued, 2016 one-valued
+type 3: 1048576 polynomials, 31 two-valued, 1 one-valued
+type 4: 33554432 polynomials, 30752 two-valued, 510416 one-valued
+type 5: 33554432 polynomials, 984064 two-valued, 587296 one-valued
+q=32: 6 classes from two-valued pencils (non-integral weights: 0)
+   x=  363  shifts= 31  D/q=[3]  pencils by type={3: 31}  id=f2e6cb complement=e3603b
+   x=  495  shifts= 31  D/q=[2]  pencils by type={1: 93, 2: 31}  id=0c02a0 complement=3ec7eb
+   x=  495  shifts= 31  D/q=[2]  pencils by type={4: 30752, 5: 984064}  id=b8d3e7 complement=b23652
+   x=  528  shifts= 31  D/q=[2]  pencils by type={1: 93, 2: 31}  id=3ec7eb complement=0c02a0
+   x=  528  shifts= 31  D/q=[2]  pencils by type={4: 30752, 5: 984064}  id=b23652 complement=b8d3e7
+   x=  660  shifts= 31  D/q=[3]  pencils by type={3: 31}  id=e3603b complement=f2e6cb
+q=41 total: 127159245 polynomials, 200 two-valued, 2928365 one-valued
+type 1: 2825761 polynomials, 120 two-valued, 1 one-valued
+type 2: 2825761 polynomials, 40 two-valued, 3321 one-valued
+type 3: 2825761 polynomials, 40 two-valued, 1 one-valued
+type 4: 2825761 polynomials, 0 two-valued, 33681 one-valued
+type 5: 115856201 polynomials, 0 two-valued, 2891361 one-valued
+q=41: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  588  shifts= 40  D/q=[3]  pencils by type={3: 40}  id=d12bdc complement=58361c
+   x=  840  shifts= 40  D/q=[2]  pencils by type={1: 120, 2: 40}  id=35bafe complement=3744b9
+   x=  840  shifts= 40  D/q=[2]  pencils by type={1: 120, 2: 40}  id=3744b9 complement=35bafe
+   x= 1092  shifts= 40  D/q=[3]  pencils by type={3: 40}  id=58361c complement=d12bdc
+q=47 total: 248863731 polynomials, 230 two-valued, 5034429 one-valued
+type 1: 4879681 polynomials, 138 two-valued, 1 one-valued
+type 2: 4879681 polynomials, 46 two-valued, 4371 one-valued
+type 3: 4879681 polynomials, 46 two-valued, 1 one-valued
+type 4: 4879681 polynomials, 0 two-valued, 50923 one-valued
+type 5: 229345007 polynomials, 0 two-valued, 4979133 one-valued
+q=47: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  768  shifts= 46  D/q=[3]  pencils by type={3: 46}  id=ba6d57 complement=fa87ea
+   x= 1056  shifts= 46  D/q=[2]  pencils by type={1: 138, 2: 46}  id=bd8f41 complement=3c1d99
+   x= 1152  shifts= 46  D/q=[2]  pencils by type={1: 138, 2: 46}  id=3c1d99 complement=bd8f41
+   x= 1440  shifts= 46  D/q=[3]  pencils by type={3: 46}  id=fa87ea complement=ba6d57
+q=53 total: 449757417 polynomials, 260 two-valued, 8112473 one-valued
+type 1: 7890481 polynomials, 156 two-valued, 1 one-valued
+type 2: 7890481 polynomials, 52 two-valued, 5565 one-valued
+type 3: 7890481 polynomials, 52 two-valued, 1 one-valued
+type 4: 7890481 polynomials, 0 two-valued, 73113 one-valued
+type 5: 418195493 polynomials, 0 two-valued, 8033793 one-valued
+q=53: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  972  shifts= 52  D/q=[3]  pencils by type={3: 52}  id=b57501 complement=3ddfea
+   x= 1404  shifts= 52  D/q=[2]  pencils by type={1: 156, 2: 52}  id=a326f7 complement=f8e4d3
+   x= 1404  shifts= 52  D/q=[2]  pencils by type={1: 156, 2: 52}  id=f8e4d3 complement=a326f7
+   x= 1836  shifts= 52  D/q=[3]  pencils by type={3: 52}  id=3ddfea complement=b57501
+q=59 total: 763393743 polynomials, 290 two-valued, 12423837 one-valued
+type 1: 12117361 polynomials, 174 two-valued, 1 one-valued
+type 2: 12117361 polynomials, 58 two-valued, 6903 one-valued
+type 3: 12117361 polynomials, 58 two-valued, 1 one-valued
+type 4: 12117361 polynomials, 0 two-valued, 101095 one-valued
+type 5: 714924299 polynomials, 0 two-valued, 12315837 one-valued
+q=59: 4 classes from two-valued pencils (non-integral weights: 0)
+   x= 1200  shifts= 58  D/q=[3]  pencils by type={3: 58}  id=5f2809 complement=29139b
+   x= 1680  shifts= 58  D/q=[2]  pencils by type={1: 174, 2: 58}  id=191147 complement=337475
+   x= 1800  shifts= 58  D/q=[2]  pencils by type={1: 174, 2: 58}  id=337475 complement=191147
+   x= 2280  shifts= 58  D/q=[3]  pencils by type={3: 58}  id=29139b complement=5f2809

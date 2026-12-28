@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "Pencils of plane cubics and Cameron–Liebler line classes: a census for q ≤ 59"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-28
+version: "1.0.0"
+repository-code: "https://github.com/jpbald93/cameron-liebler-line-classes-cubic-pencils-census"
+license: CC-BY-4.0
+type: article
+abstract: >-
+  Let q >= 5 be a prime power with q not congruent to 1 (mod 3), F = F_q,
+  E = F_{q^3} and PG(3,q) = PG(E + F). With the cyclic group of order
+  q^2+q+1 acting by (v,t) -> (av,t) for N a = 1, a cubic polynomial f(s,r)
+  over F defines a weight on the points through the counts
+  R_f(u) = #{(s,r): f(s,r) = u}; when the numbers
+  N_U(f) = #{(s,r,lambda): f(s,r) = U(lambda)} take two values over the
+  irreducible cubics U, this weight gives a Cameron–Liebler line class in
+  Omega, the set of lines that miss the point P = <(0,1)> and are not in the
+  plane pi = {t=0}, and a one-valued f gives only the trivial classes. The
+  known cubic-surface families with this group — a line times a conic with an
+  Eckardt point and its twist, the norm pencil, and the two pencils of
+  ordinary and supersingular elliptic type for q an odd power of 2 — all come
+  from a cubic f. We ask the converse question: which cubic polynomials f
+  have this property? We answer it at the level of the line classes by
+  exhaustive computation for the thirteen prime powers q <= 59 with
+  q not congruent to 1 (mod 3), q >= 5. For q = 23,27,29,32,41,47,53,59 the
+  only classes that two-valued cubic polynomials give are shifts of (E) and
+  its complement (for q odd), the norm pencil (F) where defined, and for
+  q = 32 the two (E_2) classes and their complements. For q <= 17 there are
+  more two-valued polynomials, but no classes outside the known census of all
+  classes with this group; for q = 17 the class of the first kind arises from
+  cubic polynomials, which does not happen for q = 29,41,53. We conjecture
+  that the list is complete for all q >= 23. No Lean core; verification is
+  by reproduced computation and independent re-implementation.

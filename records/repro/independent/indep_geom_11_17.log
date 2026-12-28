@@ -1,0 +1,14 @@
+===== q=11 =====
+q=11: points=1464 lines=16226
+  rep ty=1 f2=[1, 0, 0] abc=[0, 6, 2] vals=(110,121) D=11 R0=15 x=48 count=6384 param_ok=True sums=[(0, 9842), (121, 6384)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=1 f2=[1, 0, 0] abc=[0, 6, 5] vals=(121,132) D=11 R0=7 x=72 count=9576 param_ok=True sums=[(0, 6650), (121, 9576)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+===== q=17 =====
+q=17: points=5220 lines=89030
+  rep ty=1 f2=[1, 0, 0] abc=[5, 6, 11] vals=(255,289) D=34 R0=33 x=144 count=44208 param_ok=True sums=[(0, 44822), (578, 44208)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=2 f2=[0, 0, 0] abc=[0, 3, 0] vals=(289,306) D=17 R0=9 x=144 count=44208 param_ok=True sums=[(0, 44822), (289, 44208)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=2 f2=[0, 0, 0] abc=[0, 5, 0] vals=(289,306) D=17 R0=9 x=144 count=44208 param_ok=True sums=[(0, 44822), (289, 44208)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=3 f2=[1, 0, 0] abc=[2, 5, 10] vals=(255,306) D=51 R0=19 x=108 count=33156 param_ok=True sums=[(0, 55874), (867, 33156)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+
+real	1m19.725s
+user	1m15.908s
+sys	0m0.489s

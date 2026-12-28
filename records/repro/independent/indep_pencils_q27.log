@@ -1,0 +1,5 @@
+===== q=27 =====
+q=27: census h1 classes: 2
+  (E): values=(675,729) narrow=[675, 729] R0=51 x=336 -> MATCH f21ae1 (census rep ty=1)
+  (E) twist nu=2: values=(675,729) narrow=[675, 729] R0=55 x=392 -> MATCH e7b5f4 (census rep ty=2)
+ALL_PENCILS_MATCH

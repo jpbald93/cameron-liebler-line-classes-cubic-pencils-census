@@ -1,0 +1,9 @@
+===== q=23 =====
+q=23: points=12720 lines=293090
+  rep ty=1 f2=[1, 0, 0] abc=[7, 8, 15] vals=(483,529) D=46 R0=43 x=240 count=132720 param_ok=True sums=[(0, 160370), (1058, 132720)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=2 f2=[1, 0, 0] abc=[8, 0, 0] vals=(483,529) D=46 R0=47 x=288 count=159264 param_ok=True sums=[(0, 133826), (1058, 159264)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=3 f2=[1, 0, 0] abc=[22, 8, 11] vals=(483,552) D=69 R0=25 x=192 count=106176 param_ok=True sums=[(0, 186914), (1587, 106176)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+
+real	4m39.239s
+user	4m38.634s
+sys	0m0.248s

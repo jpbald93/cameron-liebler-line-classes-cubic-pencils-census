@@ -1,0 +1,242 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amssymb,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}\newcommand{\N}{\mathrm{N}}\newcommand{\cL}{\mathcal{L}}\newcommand{\PG}{\mathrm{PG}}
+\title[Pencils of plane cubics and Cameron--Liebler line classes]{Pencils of plane cubics and Cameron--Liebler line
+classes: a census for $q\le59$}
+\author{Josh Bald}
+\date{26 December 2026. Draft v1. Not peer reviewed. The census is a computation; the classification for all $q$ is a
+conjecture. Written with the assistance of an AI system (Claude), which also wrote and ran the programs.}
+\begin{document}
+\begin{abstract}
+In the model $\PG(3,q)=\PG(\F_{q^3}\oplus\F_q)$ with the cyclic group of order $q^2+q+1$, a polynomial $f(s,r)$ over $\F_q$
+defines a weight on the points through the counts $R_f(u)=\#\{f=u\}$, and for $q\not\equiv1\pmod3$ this weight gives a
+Cameron--Liebler line class exactly when the numbers $\#\{(s,r,\lambda):f(s,r)=U(\lambda)\}$ take two values over the
+irreducible cubics $U$. The known families with this group (parameters $(q^2-1)/2$, $(q+1)(q-3)/2$, $(q+1)(q-2)/2$,
+$(q+1)^2/3$) all come from cubic $f$. We ask the converse question: which cubic polynomials $f$ have this property? We answer
+it by exhaustive computation for the thirteen prime powers $q\le59$ with $q\not\equiv1\pmod3$, $q\ge5$. For
+$q=23,27,29,32,41,47,53,59$ the only ones are the known pencils: a line times a conic with an Eckardt point (and its twist),
+the norm pencil, and for $q=32$ the two pencils of the ordinary and the supersingular type. For $q\le17$ there are more
+pencils but no further classes; for $q=17$ the class of the first kind arises from cubic pencils, which does not happen
+for $q=29,41,53$. We conjecture that the list is complete for all $q\ge23$. No proof is attempted beyond a reduction to
+normal forms.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+Throughout $q$ is a prime power with $q\not\equiv1\pmod3$, $F=\F_q$, $E=\F_{q^3}$, $\N$ is the norm of $E/F$, and
+$\PG(3,q)=\PG(E\oplus F)$ with the point $P=\langle(0,1)\rangle$ and the plane $\pi=\{t=0\}$. The maps $(v,t)\mapsto(av,t)$
+with $\N a=1$ form a cyclic group of order $q^2+q+1$; $\Omega$ is the set of lines that miss $P$ and are not in $\pi$. We use
+the notation and results of \cite{B26f}; a line of $\Omega$ through $\langle(v_0,1)\rangle$ with direction $d$ has the cubic
+$U_\ell(\lambda)=\N(v_0+\lambda d)$, which has no root in $F$, and every cubic without a root occurs.
+
+For a polynomial $f\in F[s,r]$ put $R_f(u)=\#\{(s,r)\in F^2:f(s,r)=u\}$ and, for a cubic $U$,
+\[
+N_U(f)=\sum_{\lambda\in F}R_f(U(\lambda))=\#\{(s,r,\lambda)\in F^3:\ f(s,r)=U(\lambda)\}.
+\]
+We call $f$ \emph{two-valued} if $N_U(f)$ takes exactly two values $v_1<v_2$ as $U$ runs over the cubics without a root in
+$F$, and \emph{one-valued} if it is constant.
+
+\begin{proposition}\label{prop:class}
+Let $f$ be two-valued with values $v_1<v_2$ and $D=v_2-v_1$. Put $c(\langle(v,1)\rangle)=(v_2/q-R_f(\N v))/D$ for $v\ne0$,
+$c(\langle(v,0)\rangle)=0$, and choose $c(P)$ so that the lines through $P$ have sum $0$. Then every line has sum $0$ or $1$,
+and the lines with sum $1$ form a Cameron--Liebler line class contained in $\Omega$, namely $\{\ell\in\Omega:N_{U_\ell}(f)=v_1\}$,
+with parameter
+\[
+x=\frac{(q+1)\big((q-1)v_2+q(R_f(0)-q^2)\big)}{D}.
+\]
+The lines of $\Omega$ with $N_{U_\ell}(f)=v_2$ form the complementary class in $\Omega$, with parameter $q^2-1-x$. A
+one-valued $f$ gives the empty class or $\Omega$.
+\end{proposition}
+\begin{proof}
+For $\ell\in\Omega$ the sum is $(v_2-N_{U_\ell}(f))/D$. A line through $P$ with direction $d$ has the affine points
+$\langle(\lambda d,1)\rangle$, and since cubing is a bijection of $F$ the norms $\lambda^3\N d$, $\lambda\ne0$, run once over
+$F^*$; so the sum over these points does not depend on the line and $c(P)$ can be chosen. A function on the lines which is a
+sum of point weights and takes the values $0,1$ is the characteristic function of a Cameron--Liebler line class
+\cite[Lemma 2.1]{B26f}, and the parameter is the sum of all weights; with $\sum_uR_f(u)=q^2$ this gives the formula. The
+set $\Omega$ is itself a class with parameter $q^2-1$.
+\end{proof}
+
+Affine substitutions of $(s,r)$ do not change $R_f$. Replacing $f$ by $y_0f$ replaces the class by a \emph{shift} (its image
+under a map $(v,t)\mapsto(bv,t)$), and a field automorphism applied to the coefficients gives an equivalent
+class. Adding a constant to $f$ is not an equivalence: it changes which values of $U$ matter. We ask for all two-valued $f$
+of degree $3$, up to affine substitutions; scalar multiples are listed together.
+
+The known examples \cite{B26f} are the following; $\nu$ denotes a non-square and $g$ a cubic permutation polynomial of $F$
+with $g(0)=0$, which up to the equivalences is $s^3-3s^2+3s$ for $3\nmid q$ and $s^3+c_0s$ ($-c_0$ a non-square) for $3\mid q$.
+\begin{itemize}
+\item[(E)] $q$ odd: $f=g(s)-sr^2$, a line times a conic; the two values are $q^2-2q,q^2$, and $x=(q^2-1)/2$ or $(q+1)(q-3)/2$
+for $q\equiv1,3\pmod4$. The twist $g(s)-\nu sr^2$ gives the complementary class in $\Omega$.
+\item[(F)] $q\equiv2\pmod3$: the norm pencil, with $R_f(u)$ the number of elements of $E$ of trace $1$ and norm $u+\frac1{27}$;
+the two values are $q^2-2q,q^2+q$, and $x=(q+1)^2/3$, the parameter of \cite{FMRXZ21}.
+\item[(E$_2$)] $q=2^k$, $k$ odd: $f=r(s^2+s+r)$ (ordinary type) and $f=s(r^2+sr+1)$ (supersingular type), both with $x=(q+1)(q-2)/2$.
+\end{itemize}
+
+\begin{theorem}[census; computation]\label{thm:census}
+Let $q\in\{23,27,29,32,41,47,53,59\}$. Every two-valued cubic polynomial over $\F_q$ gives one of the classes of
+\emph{(E)}, \emph{(F)}, \emph{(E$_2$)} of \cite{B26f}, a shift of it, or the complement in $\Omega$ of one of these. More
+precisely, in the normal forms of Lemma \ref{lem:nf} the two-valued polynomials are as in Table \ref{tab:census}: for $q$
+odd, for a class with $n$ shifts there are $3n$ normal forms with three rational points at infinity and $n$ with one, all
+with $D=2q$, and for $q\equiv2\pmod3$ there are $n$ with no rational point at infinity, with $D=3q$. Here $n=q-1$, except
+that $n=13$ for $q=27$, where $R_f(-u)=R_f(u)$.
+\end{theorem}
+
+The counts fit the list exactly: the cubic form $sr(s+r)$ has a symmetry group of order $6$ under which a polynomial of
+type (E) has three images (the choice of the line), a twist has one normal form, and the norm pencil has one; so for every
+scalar multiple there is one pencil of type (E), one twist and, for $q\equiv2\pmod3$, one norm pencil, and nothing else.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrp{0.62\textwidth}@{}}
+\toprule
+$q$ & polynomials & two-valued & classes: parameter (number of shifts) [normal forms by type]\\
+\midrule
+$5$ & $5625$ & $528$ & $12$ (4)\\
+$8$ & $77824$ & $5026$ & $27$ (7), $36$ (7)\\
+$9$ & $557685$ & $392$ & $40$ (4)\\
+$11$ & $219615$ & $450$ & $48$ (10), $72$ (10)\\
+$17$ & $1753941$ & $120$ & $108$ (16) [T3: 16]; $144$ (16) [T1: 48, T2: 16+32]; $144$ (4) [T2: 8]; $180$ (16)\\
+$23$ & $7555707$ & $110$ & $192$ (22) [T3: 22]; $240$ (22) [T1: 66, T2: 22]; $288$; $336$\\
+$27$ & $389546253$ & $52$ & $336$ (13) [T1: 39, T2: 13]; $392$\\
+$29$ & $23340273$ & $140$ & $300$ (28) [T3: 28]; $420$ (28) [T1: 84, T2: 28]; $420$ (28); $540$\\
+$32$ & $70254592$ & $1014971$ & $363$ (31) [T3: 31]; $495$ (31) [T1: 93, T2: 31]; $495$ (31) [T4: 30752, T5: 984064]; $528$, $528$; $660$\\
+$41$ & $127159245$ & $200$ & $588$ (40) [T3: 40]; $840$ (40) [T1: 120, T2: 40]; $840$ (40); $1092$\\
+$47$ & $248863731$ & $230$ & $768$ (46) [T3: 46]; $1056$ (46) [T1: 138, T2: 46]; $1152$; $1440$\\
+$53$ & $449757417$ & $260$ & $972$ (52) [T3: 52]; $1404$ (52) [T1: 156, T2: 52]; $1404$ (52); $1836$\\
+$59$ & $763393743$ & $290$ & $1200$ (58) [T3: 58]; $1680$ (58) [T1: 174, T2: 58]; $1800$; $2280$\\
+\bottomrule
+\end{tabular}
+\caption{The census. ``Polynomials'' is the number of normal forms tested. A class and its complement in $\Omega$ come from
+the same polynomials; complements are listed by their parameter only. T1--T5 are the types of Lemma \ref{lem:nf}. For
+$q\equiv1\pmod4$ the complement has the same parameter as the class.}\label{tab:census}
+\end{table}
+
+\begin{theorem}[small fields; computation]\label{thm:small}
+For $q\in\{5,8,9,11,17\}$ every two-valued cubic polynomial gives a class that is in the census of all classes with this
+group in \cite{B26e}, but there are more two-valued polynomials than the list \emph{(E)}, \emph{(F)}, \emph{(E$_2$)} gives
+(Table \ref{tab:census}). In particular, for $q=17$:
+\begin{itemize}
+\item the class of the first kind (parameter $144$, four shifts) comes from the eight polynomials $s(s^2+3r^2)+br$ with $b$
+a non-square, for which the two values are $q^2$ and $q^2+q$;
+\item the class of type \emph{(E)} comes, besides the $64$ normal forms with $D=2q$, from $32$ normal forms with one rational
+point at infinity and $D=q$.
+\end{itemize}
+For $q=5$ and $q=9$ the single class found is the class of the first kind, and for $q=8$ and $q=11$ a single pair of
+classes is found, because the parameters of \emph{(E)}/\emph{(E$_2$)} and \emph{(F)} coincide there.
+\end{theorem}
+
+\begin{conjecture}\label{conj}
+For every prime power $q\ge23$ with $q\not\equiv1\pmod3$, the two-valued cubic polynomials over $\F_q$ are, up to affine
+substitutions and scalar multiples: \emph{(E)} and its twist for $q$ odd; \emph{(F)} for $q\equiv2\pmod3$; and for $q$ even
+the polynomials with the counts of the two pencils of \emph{(E$_2$)} or of their twists.
+\end{conjecture}
+
+\begin{remark}[what the census says about the other known classes]\label{rem:first}
+By \cite{B26e} the classes with this group for $q\le53$ are, besides those of Table \ref{tab:census}, the classes of the first
+kind for $q\equiv1\pmod4$. For $q=29,41,53$ these do not appear in the table, so they are not given by any cubic polynomial
+in the sense of Proposition \ref{prop:class}, although for $q=5,9,17$ they are. For $q\equiv1\pmod4$ the two classes with
+parameter $(q^2-1)/2$ in the table are complements of each other in $\Omega$, and by \cite[Proposition 8.4]{B26f} each is the
+image of a shift of the other under a correlation (for all lines when $q\le29$); these are the two orbits of the second
+kind in \cite{B26e}.
+\end{remark}
+
+\begin{remark}[$q$ even]
+For $q=32$ the class of the ordinary type comes from $30752+984064$ normal forms of the types T4 and T5, where the cubic
+form has a repeated factor; we did not sort these into affine classes, and in characteristic $2$ the normal forms of
+these two types are far from unique. The supersingular type and the norm pencil behave as for odd $q$.
+\end{remark}
+
+\section{Method}
+\begin{lemma}[normal forms]\label{lem:nf}
+Every cubic polynomial over $F$ is, after an affine substitution and multiplication by a scalar, of the form
+$f=f_3+f_2+as+br+d$, where $f_3$ is one of
+\[
+\mathrm{T1}\colon sr(s+r),\quad \mathrm{T2}\colon s\,n(s,r),\quad \mathrm{T3}\colon m(s,r),\quad \mathrm{T4}\colon s^2r,\quad \mathrm{T5}\colon s^3,
+\]
+with $n$ a fixed irreducible quadratic form and $m$ a fixed irreducible cubic form, and $f_2$ lies in a fixed complement, in
+the space of quadratic forms, of the span of $\partial f_3/\partial s$ and $\partial f_3/\partial r$.
+\end{lemma}
+\begin{proof}
+The group $\mathrm{PGL}_2(q)$ is transitive on the sets of three points of the projective line over $F$ of each of the
+three Galois types (three rational points; one rational and two conjugate; three conjugate), so a cubic form with distinct
+roots is a scalar multiple of T1, T2 or T3 after a linear substitution; forms with a repeated root give T4 and T5. A
+translation $(s,r)\mapsto(s+a',r+b')$ changes the quadratic part by $a'\partial f_3/\partial s+b'\partial f_3/\partial r$.
+\end{proof}
+
+The complement has dimension $1$ except for T4 in characteristic $2$ and T5 in characteristic $\ne3$ (dimension $2$) and T5
+in characteristic $3$ (dimension $3$). The symmetry group of $f_3$ is not divided out, so a polynomial can have several
+normal forms.
+
+\begin{lemma}\label{lem:cubics}
+$N_U(f)$ does not change if $U(\lambda)$ is replaced by $U(\kappa\lambda+\kappa')$. Every cubic is brought by such a
+substitution to the form $\lambda^3+a\lambda+b$ if $3\nmid q$, and to $\lambda^3+a\lambda^2+c$ with $a\ne0$ or
+$\lambda^3+b\lambda+c$ if $3\mid q$.
+\end{lemma}
+\begin{proof}
+The first statement is clear. The leading coefficient becomes $1$ for a suitable $\kappa$ because cubing is a bijection of
+$F$, and a translation removes the coefficient of $\lambda^2$, or of $\lambda$ in characteristic $3$ when $a\ne0$.
+\end{proof}
+
+The program \texttt{cls.c} runs through all normal forms. For each choice of $f_3$, $f_2$, $a$, $b$ it computes $R$ for
+$d=0$ once (the constant $d$ only translates $R$), and for each $d$ it evaluates $N_U$ over the list of cubics of Lemma
+\ref{lem:cubics} without a root, stopping at the third distinct value. For a two-valued polynomial it prints the two values
+with their multiplicities, $R_f(0)$, and a hash of the canonical form of the weight vector $(c(u))_{u\ne0}$ and of the
+weight vector of the complement, where the canonical form is the lexicographically least vector among the images under
+$u\mapsto y_0u^{p^j}$; two polynomials give the same class up to shifts and field automorphisms exactly when these agree
+(the weight of a class is unique). The script \texttt{cluster.py} groups the output into classes and computes the parameters
+by Proposition \ref{prop:class}.
+
+\emph{Checks.} (1) For $q=5,8,11$ the computation was repeated without the translation reduction, with $f_2$ running over all
+quadratic forms: the same classes are found, and for $q=5,11$ the number of two-valued polynomials is multiplied by exactly
+$q^2$. (2) The classes found have the parameters and the numbers of shifts of the classes in the census of \cite{B26e}, which
+was obtained in a different way (from the lines, with an integer solver). (3) The pencils of \cite{B26f} are found, with the
+gaps $D=2q$ and $3q$ proved there. The running times were between a second ($q\le23$) and about half an hour on one core
+($q=27$, where T5 has $27^6$ normal forms).
+
+\section{Towards a proof}
+For a cubic $f$ and a cubic $U$ the equation $f(s,r)=U(\lambda)$ defines a cubic surface $X_{f,U}$; it is the pull-back of
+the pencil $f=u$, whose fibre at $u=\infty$ is a triple line, by the map $u=U(\lambda)$, which is totally ramified there. If
+$X_{f,U}$ is smooth then $N_U(f)=q^2+q(\tau-1)$, where $\tau$ is the trace of Frobenius on the Picard group
+\cite[\S4]{B26f}; so $D/q$ is a difference of two such traces. The three planes $\lambda=\theta_ic$ over the roots of $U$
+cut $X_{f,U}$ in three copies of the curve $f=0$. In (E) this curve is a line and a conic, and the three lines meet in an
+Eckardt point; in (F) it is three conjugate lines, and the nine lines form a pair of Steiner trihedra. In both cases this
+forces Frobenius, for irreducible $U$, into a small part of the Weyl group $W(E_6)$, on which the trace takes two values
+\cite[Propositions 4.4 and 7.5]{B26f}. For a general $f$ nothing of this kind is forced, and one expects that as $U$ varies
+Frobenius meets several conjugacy classes with different traces as soon as $q$ is large enough for the density theorem to
+apply; the census suggests that $q\ge23$ is enough. Making this precise requires, for each of the types T1--T5 and each type
+of the curve $f=0$, the monodromy group of the $27$ lines over the space of cubics $U$. We have not done this. The examples
+at $q=17$ with $D=q$, where the curve $f=0$ is irreducible, show that a proof has to use the size of $q$.
+
+Within the polynomials of the form line times conic the question is more concrete. For $q$ odd such a polynomial is, after
+an affine substitution, $g(s)-\alpha sr^2$ with $g$ a cubic and $g(0)=0$ (if the conic has a term in $r^2$), and the proof in
+\cite{B26f} uses that $g$ is a permutation polynomial at two places: the curve $g(s)=U(\lambda)$ has $q+1$ points, and it
+has exactly one point of order $2$ over $\F_{q^3}$. By Theorem \ref{thm:census}, for $q=23,\dots,59$ no other $g$ is two-valued.
+
+\section{Record}
+\emph{Search for earlier work} (26 December 2026; ``not found'' means not found in these sources). We looked for a
+classification of the Cameron--Liebler line classes invariant under this cyclic group, and for the question of which
+pencils of plane cubics give two-valued sums. OpenAlex: a relevance search for ``Cameron-Liebler line classes
+classification cyclic group orbits'' ($62$ records, the first $25$ read) and the $33$ records since 2021 with
+``Cameron-Liebler'' in title or abstract: nothing on either question; the nearest are the classification for the group
+$\mathrm{PGL}(2,q)$ and the author's own enumerations. arXiv: two queries, which returned the known construction papers and
+papers on the statistics of lines on cubic surfaces, none on surfaces $f(x,y)=g(z)$ with two point counts. GitHub: only the
+author's repositories. Mathlib (commit \texttt{d7415179}): no file on these objects. Zenodo: $15$ records for
+``Cameron-Liebler'', all by the author. Not checked: the thesis of Rodgers \cite{R12}, which was not available.
+
+\emph{Supplement.} \texttt{cls.c}, \texttt{cluster.py}, the outputs for all $q$ except the list of the $10^6$ two-valued
+polynomials for $q=32$ (which the program regenerates in a few minutes), \texttt{census\_summary.txt}, and
+\texttt{run\_census.sh}, which repeats the census for $q\le23$ and compares it with the stored summary.
+
+\begin{thebibliography}{9}
+\bibitem{B26e} J.~Bald, \emph{Cameron--Liebler line classes of $\PG(3,q)$ invariant under norm subgroups, with a Lean 4 core}, preprint, Zenodo, 26 December 2026.
+\bibitem{B26f} J.~Bald, \emph{Cameron--Liebler line classes from cubic surfaces}, Draft v6, 26 December 2026, unpublished.
+\bibitem{FMRXZ21} T.~Feng, K.~Momihara, M.~Rodgers, Q.~Xiang, H.~Zou, \emph{Cameron--Liebler line classes with parameter $x=\frac{(q+1)^2}{3}$}, Adv. Math. 385 (2021), 107780; arXiv:2006.14206.
+\bibitem{R12} M.~Rodgers, \emph{On some new examples of Cameron--Liebler line classes}, PhD thesis, University of Colorado Denver, 2012.
+\end{thebibliography}
+\end{document}

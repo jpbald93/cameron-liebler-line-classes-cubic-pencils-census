@@ -1,0 +1,25 @@
+===== q=41 =====
+q=41: census h1 classes: 3
+  (E): values=(1599,1681) narrow=[1599, 1681] R0=81 x=840 -> MATCH 3744b9 (census rep ty=1)
+  (E) twist nu=3: values=(1599,1681) narrow=[1599, 1681] R0=81 x=840 -> MATCH 35bafe (census rep ty=2)
+  (F) norm pencil: values=(1599,1722) narrow=[1599, 1722] R0=43 x=588 -> MATCH d12bdc (census rep ty=3)
+===== q=47 =====
+q=47: census h1 classes: 3
+  (E): values=(2115,2209) narrow=[2115, 2209] R0=91 x=1056 -> MATCH bd8f41 (census rep ty=1)
+  (E) twist nu=5: values=(2115,2209) narrow=[2115, 2209] R0=95 x=1152 -> MATCH 3c1d99 (census rep ty=2)
+  (F) norm pencil: values=(2115,2256) narrow=[2115, 2256] R0=49 x=768 -> MATCH ba6d57 (census rep ty=3)
+===== q=53 =====
+q=53: census h1 classes: 3
+  (E): values=(2703,2809) narrow=[2703, 2809] R0=105 x=1404 -> MATCH f8e4d3 (census rep ty=1)
+  (E) twist nu=2: values=(2703,2809) narrow=[2703, 2809] R0=105 x=1404 -> MATCH a326f7 (census rep ty=2)
+  (F) norm pencil: values=(2703,2862) narrow=[2703, 2862] R0=55 x=972 -> MATCH b57501 (census rep ty=3)
+===== q=59 =====
+q=59: census h1 classes: 3
+  (E): values=(3363,3481) narrow=[3363, 3481] R0=115 x=1680 -> MATCH 191147 (census rep ty=1)
+  (E) twist nu=2: values=(3363,3481) narrow=[3363, 3481] R0=119 x=1800 -> MATCH 337475 (census rep ty=2)
+  (F) norm pencil: values=(3363,3540) narrow=[3363, 3540] R0=61 x=1200 -> MATCH 5f2809 (census rep ty=3)
+ALL_PENCILS_MATCH
+
+real	0m23.063s
+user	0m22.971s
+sys	0m0.065s

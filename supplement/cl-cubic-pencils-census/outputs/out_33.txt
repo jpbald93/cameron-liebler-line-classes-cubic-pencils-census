@@ -1,0 +1,64 @@
+# q=27: 468 irreducible cubics up to reparametrisation
+# type 1: f3 = 0 s^3 + 1 s^2 r + 1 s r^2 + 0 r^3; f2 in span of monomials s^2
+T 1 | 0 0 0 | 0 2 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 3 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 4 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 5 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 10 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 14 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 17 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 18 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 19 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 21 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 23 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 24 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 0 26 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 1 1 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 2 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 3 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 4 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 5 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 6 6 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 7 7 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 8 8 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 9 9 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 10 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 11 11 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 12 12 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 13 13 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 14 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 15 15 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 16 16 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 17 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 18 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 19 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 20 20 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 21 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 22 22 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 23 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 24 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 25 25 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+T 1 | 0 0 0 | 26 0 0 | 675 216 729 252 | 51 | f21ae15b4dbc0131 e7b5f46b5fd2d4c1 13 1
+# type 1: 531441 polynomials, 39 two-valued, 1 one-valued
+# type 2: f3 = 1 s^3 + 0 s^2 r + 1 s r^2 + 0 r^3; f2 in span of monomials s^2
+T 2 | 0 0 0 | 1 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 6 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 7 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 8 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 9 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 11 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 12 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 13 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 15 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 16 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 20 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 22 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+T 2 | 0 0 0 | 25 0 0 | 675 252 729 216 | 55 | e7b5f46b5fd2d4c1 f21ae15b4dbc0131 13 1
+# type 2: 531441 polynomials, 13 two-valued, 729 one-valued
+# type 3: f3 = 1 s^3 + 1 s^2 r + 0 s r^2 + 3 r^3; f2 in span of monomials r^2
+# type 3: 531441 polynomials, 0 two-valued, 1 one-valued
+# type 4: f3 = 0 s^3 + 1 s^2 r + 0 s r^2 + 0 r^3; f2 in span of monomials r^2
+# type 4: 531441 polynomials, 0 two-valued, 9543 one-valued
+# type 5: f3 = 1 s^3 + 0 s^2 r + 0 s r^2 + 0 r^3; f2 in span of monomials s^2 sr r^2
+# type 5: 387420489 polynomials, 0 two-valued, 8188506 one-valued
+# q=27 total: 389546253 polynomials, 52 two-valued, 8198780 one-valued

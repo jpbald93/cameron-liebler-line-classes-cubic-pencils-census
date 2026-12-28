@@ -1,0 +1,10 @@
+# indep: q=29 nU=280
+INDEP_TOTAL type 1 tested=707281 two=84 one=1
+INDEP_TOTAL type 2 tested=707281 two=28 one=1653
+INDEP_TOTAL type 3 tested=707281 two=28 one=1
+INDEP_TOTAL type 4 tested=707281 two=0 one=11817
+INDEP_TOTAL type 5 tested=20511149 two=0 one=730017
+INDEP_CLASS x=420 shifts=28 Dq=2 T1=84 T2=0 T3=0 T4=0 T5=0
+INDEP_CLASS x=300 shifts=28 Dq=3 T1=0 T2=0 T3=28 T4=0 T5=0
+INDEP_CLASS x=420 shifts=28 Dq=2 T1=0 T2=28 T3=0 T4=0 T5=0
+INDEP_NCLASSES 3

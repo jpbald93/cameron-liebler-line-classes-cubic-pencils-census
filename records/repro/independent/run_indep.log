@@ -1,0 +1,22 @@
+== q=51 ==
+rc=0 1 class lines
+== q=23 ==
+rc=0 2 class lines
+== q=32 ==
+rc=0 1 class lines
+== q=111 ==
+rc=0 2 class lines
+== q=171 ==
+rc=0 3 class lines
+== q=231 ==
+rc=0 3 class lines
+== q=291 ==
+rc=0 3 class lines
+== q=33 ==
+rc=0 2 class lines
+== q=25 ==
+rc=0 5 class lines
+fullquad 51 rc=0
+fullquad 23 rc=0
+fullquad 111 rc=0
+ALLDONE

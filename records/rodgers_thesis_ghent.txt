@@ -1,0 +1,3179 @@
+ON SOME NEW EXAMPLES OF CAMERON-LIEBLER LINE CLASSES
+by
+Morgan J. Rodgers
+B.S., Humboldt State University, 2005
+M.S., University of Colorado Denver, 2011
+
+A thesis submitted to the
+Faculty of the Graduate School of the
+University of Colorado in partial fulfillment
+of the requirements for the degree of
+Doctor of Philosophy
+Applied Mathematics
+2012
+
+This thesis for the Doctor of Philosophy degree by
+Morgan J. Rodgers
+has been approved
+by
+
+Stanley E. Payne, Advisor and Chair
+William Cherowitzo
+Timothy Penttila
+Diana White
+Jason Williford
+
+Date
+ii
+
+Rodgers, Morgan J. (Ph.D., Applied Mathematics)
+On some new examples of Cameron-Liebler line classes
+Thesis directed by Professor Stanley E. Payne
+
+ABSTRACT
+Cameron-Liebler line classes are sets of lines in PG(3, q) having many nice combinatorial properties; among them, a Cameron-Liebler line class L shares precisely
+x lines with any spread of the space for some non-negative integer x, called the
+parameter of the set. These objects were originally studied as generalizations of
+symmetric tactical decompositions of PG(3, q), as well as of subgroups of PΓL(4, q)
+having equally many orbits on points and lines of PG(3, q). They have connections to
+many other combinatorial objects, including blocking sets in PG(2, q), certain errorcorrecting codes, and strongly regular graphs.
+We construct many new examples of Cameron-Liebler line classes, each stabilized
+by a cyclic group of order q 2 + q + 1 having a semi-regular action on the lines. In
+particular, new examples are constructed in PG(3, q) having parameter 12 (q 2 − 1) for
+all values of q ≡ 5 or 9 mod 12 with q < 200; with parameter 31 (q + 1)2 (found in
+collaboration with Jan de Beule, Klaus Metsch, and Jeroen Demeyer) for all values
+of q ≡ 2 mod 3 with 2 < q ≤ 128; with parameter 336 in PG(3, 27); and with
+parameter 495 in PG(3, 32). The new examples with parameter 21 (q 2 − 1) when q ≡
+9 mod 12 are of particular interest. These induce a symmetric tactical decomposition
+of PG(3, q) having four classes on points and lines, one of the line classes being the set
+of lines in a common plane. This decomposition can be used to construct examples
+of two-intersection sets in the affine plane AG(2, q). Since the only previously known
+examples of two-intersection sets in affine planes of odd order are in planes of order
+9, our example in AG(2, 81) is new.
+iii
+
+The form and content of this abstract are approved. I recommend its publication.
+
+Approved: Stanley E. Payne
+
+iv
+
+ACKNOWLEDGMENTS
+
+This thesis would not have been possible without the help of many people. I
+owe part of my success as a graduate student to every member of my committee,
+and I would like to thank them all for their time and support. In particular, I
+would like to thank my advisor Stan Payne, whose dedication to mathematics has
+truly been inspiring, and Tim Penttila, who generously suggested this problem to
+work on. Tim’s help in learning to program with Magma was truly indispensible in
+conducting this research, and he also brought a few key articles to my attention that
+were instrumental in filling in some details of this work. Bill Cherowitzo has also
+offered constant support and assistance; most notably, he convinced the department
+to give me an office to work in when I was a first year student with no other form of
+departmental support. Much of the computational work involved in this thesis was
+done on the University of Wyoming cluster, and I thank Jason Williford for going out
+of his way to set me up with this access. My survival in academia would have been
+much more difficult without the help and advice of these people and many others,
+especially Diana White, Mike Ferrara, and Oscar Vega.
+I also would like to thank the Bateman family for their financial support of the
+mathematics department; I have been fortunate to receive three semesters of support
+from the Lynn Bateman Memorial Fellowship, and the completion of this research
+would have been much more difficult without the relief from teaching duties this
+provided. I would like to extend thanks to Jan de Beule and the Universiteit Gent
+as well for supporting me as a visiting researcher. Part of the work of this thesis
+was conducted during that trip, in collaboration with Jan, Klaus Metsch, and Jeroen
+Demeyer.
+Most importantly, I thank my loving wife who has never lost faith in my ability
+to succeed, even when I questioned it myself. She helped more than she knows; I
+definitely would not have finished this thesis without her support.
+
+v
+
+TABLE OF CONTENTS
+Tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+viii
+
+Chapter
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+1
+
+1.1
+
+Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+1
+
+1.2
+
+Finite fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+2
+
+1.3
+
+The projective geometry PG(n, q) . . . . . . . . . . . . . . . . . . .
+
+4
+
+1.4
+
+Collineations and dualities . . . . . . . . . . . . . . . . . . . . . . .
+
+5
+
+1.5
+
+Combinatorics of PG(n, q) . . . . . . . . . . . . . . . . . . . . . . .
+
+7
+
+1.6
+
+Bilinear and quadratic forms . . . . . . . . . . . . . . . . . . . . . .
+
+9
+
+1.7
+
+Orthogonality and totally isotropic subspaces . . . . . . . . . . . . .
+
+10
+
+1.8
+
+Orthogonal polar spaces in PG(n, q) . . . . . . . . . . . . . . . . . .
+
+11
+
+1.9
+
+Q+ (5, q) and the Klein correspondence . . . . . . . . . . . . . . . . .
+
+14
+
+2. Cameron-Liebler line classes . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+18
+
+2.1
+
+Definitions and history . . . . . . . . . . . . . . . . . . . . . . . . .
+
+18
+
+2.2
+
+Tight sets of Q+ (5, q) . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+19
+
+2.3
+
+Two-intersection sets, two-weight codes, and strongly regular graphs
+
+21
+
+2.4
+
+Trivial examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+23
+
+2.5
+
+Non-existence results . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+24
+
+2.6
+
+Known examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+26
+
+2.6.1
+
+Bruen and Drudge examples . . . . . . . . . . . . . . . . . . .
+
+26
+
+2.6.2
+
+Penttila and Govaerts example in PG(3, 4) . . . . . . . . . . .
+
+27
+
+3. Methodology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+30
+
+3.1
+
+An eigenvector method for tight sets . . . . . . . . . . . . . . . . . .
+
+30
+
+3.2
+
+Tactical Decompositions . . . . . . . . . . . . . . . . . . . . . . . . .
+
+31
+
+3.3
+
+A model of Q+ (5, q) . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+33
+
+3.4
+
+The general method . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+34
+vi
+
+4. New examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+36
+
+New examples with parameter 12 (q 2 − 1) . . . . . . . . . . . . . . . .
+
+37
+
+4.1.1
+
+The construction . . . . . . . . . . . . . . . . . . . . . . . . .
+
+37
+
+4.1.2
+
+Some details of these examples . . . . . . . . . . . . . . . . .
+
+41
+
+4.2
+
+New examples with parameter 13 (q + 1)2 . . . . . . . . . . . . . . . .
+
+43
+
+4.3
+
+Some other new examples . . . . . . . . . . . . . . . . . . . . . . . .
+
+44
+
+5. Planar two-intersection sets . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+46
+
+4.1
+
+5.1
+
+Projective examples . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+46
+
+5.2
+
+Affine examples . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+48
+
+5.3
+
+Constructions from Cameron-Liebler line classes . . . . . . . . . . .
+
+50
+
+5.3.1
+
+A two-intersection set in AG(2, 9) . . . . . . . . . . . . . . . .
+
+50
+
+5.3.2
+
+A new two-intersection set in AG(2, 81) . . . . . . . . . . . .
+
+52
+
+5.3.3
+
+A family of examples in AG(2, 32e )? . . . . . . . . . . . . . .
+
+53
+
+A. Algorithms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+56
+
+A.1 CLaut Matrix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+56
+
+B. Programs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+58
+
+B.1 CLshell.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+58
+
+B.2 CLpreamble.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+60
+
+B.3 CLaut.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+62
+
+B.4 CLbcirc.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+65
+
+B.5 CLvspace.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+68
+
+B.6 CLpg3q.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+70
+
+B.7 CLint.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+71
+
+B.8 CL81int.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+72
+
+B.9 MNset.mgm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+73
+
+References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+76
+
+Appendix
+
+vii
+
+TABLES
+Table
+4.1
+
+Parameters and automorphism groups of the new examples of CameronLiebler line classes constructed. . . . . . . . . . . . . . . . . . . . . . . .
+
+4.2
+
+Intersection numbers of line classes with parameter 21 (q 2 − 1) with the
+planes of PG(3, q). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+4.3
+
+36
+
+42
+
+Intersection numbers of line classes with parameter 13 (q + 1)2 with the
+planes of PG(3, q). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+44
+
+4.4
+
+Intersection numbers of some other new line classes. . . . . . . . . . . .
+
+45
+
+5.1
+
+Lines per point for the symmetric tactical decomposition induced on
+PG(3, 9) by a Cameron-Liebler line class of parameter 40. . . . . . . . .
+
+5.2
+
+Points per line for the symmetric tactical decomposition induced on PG(3, 9)
+by a Cameron-Liebler line class of parameter 40. . . . . . . . . . . . . .
+
+5.3
+
+51
+
+Lines per point for the symmetric tactical decomposition induced on
+PG(3, 81) by a Cameron-Liebler line class of parameter 3280. . . . . . .
+
+5.4
+
+51
+
+53
+
+Points per line for the symmetric tactical decomposition induced on PG(3, 81)
+by a Cameron-Liebler line class of parameter 3280. . . . . . . . . . . . .
+
+53
+
+viii
+
+1. Introduction
+1.1 Overview
+The focus of this dissertation is to construct new examples of Cameron-Liebler
+line classes admitting a certain cyclic automorphism group. These line classes have
+many different characterizations. Most notably, a Cameron-Liebler line class L has the
+property that, for some integer x called the parameter, L shares precisely x lines with
+every spread of the space. Cameron-Liebler line classes are also of interest to other
+areas of mathematics including group theory and coding theory. These sets of lines
+were originally studied in relation to a group theory problem regarding collineation
+groups of PG(3, q) having the same number of orbits on points and on lines. They
+also serve as generalizations of the notion of a symmetric tactical decomposition
+of PG(3, q); i.e., a tactical decomposition having the same number of point classes
+and line classes. Through the Klein correspondence, a Cameron-Liebler line class is
+equivalent to a set of points of the hyperbolic quadric Q+ (5, q) called a tight set. Tight
+sets of this quadric often determine two-intersection sets of the underlying projective
+space PG(5, q), that is, sets of points having two intersection numbers with respect
+to hyperplanes. Two-intersection sets can then be used to construct error correcting
+codes with codewords having precisely two nonzero weights which, in turn, give rise
+to examples of strongly regular graphs.
+After reviewing the geometry of PG(3, q) and Q+ (5, q), as well as their relationship through the Klein correspondence, we survey the known results on CameronLiebler line classes, including the known examples as well as some non-existence
+results. We show the equivalence of these objects with tight sets of Q+ (5, q) and give
+results on when these sets determine two-intersection sets of the underlying PG(5, q).
+We also look at the construction of two-weight codes and strongly regular graphs
+from these two-intersection sets. Once we have developed this background material,
+we develop tools which are used to construct new examples. The main tools are
+1
+
+an eigenvector method for finding tight sets and results on tactical decompositions
+which facilitate this method. Since we are primarily working from the point of view
+of Q+ (5, q), an algebraic model for this space is introduced. This allows us to give
+a concise notation for a cyclic group of order q 2 + q + 1 acting semi-regularly on the
+space, which is contained in the stabilizer of each new example constructed.
+We use the tools we develop to construct several new examples of CameronLiebler line classes in PG(3, q), including many having parameters 21 (q 2 − 1) and
+1
+(q+1)2 . We also describe other examples in PG(3, 27) and PG(3, 32). For all of these
+3
+
+new examples, we detail structural information such as automorphism groups and
+intersection numbers with planes of PG(3, q), as well as the related two-intersection
+sets of PG(5, q), two-weight codes, and strongly regular graphs. Furthermore, when
+q = 9 or 81, the new examples with parameter 21 (q 2 − 1) are line partitions of a
+symmetric tactical decomposition of PG(3, q) having four parts on points and on lines;
+we give a construction from this decomposition of two-intersection sets in AG(2, q).
+Few examples of two-intersection sets of odd order affine planes are known; in fact,
+the only previously known examples are in planes of order 9. Thus, our example in
+AG(2, 81) is new.
+1.2 Finite fields
+A finite field always has order q = pe , where p is a prime. This field, which is
+P
+unique up to isomorphism, will be denoted Fq and has characteristic p; i.e., pi=1 x = 0
+for every x ∈ Fq (and p is the smallest integer for which this is true). The multiplicative group F∗q of nonzero elements of Fq is a cyclic group of order q − 1; an element
+α ∈ F∗q having order q − 1 is called a primitive element, and hαi = F∗q for such an
+element.
+Let K = Fq , where q = ph . A subset F of K which is also a field under the
+same operations is called a subfield of K; we write F ≤ K. K contains a unique
+e
+
+subfield isomorphic to Fpe for each e dividing h, consisting of {a ∈ K : ap = a}. The
+2
+
+intersection of all subfields of K is called the prime subfield of K and is isomorphic
+to Fp . We can construct a larger field E = Fqd from K by considering an irreducible
+polynomial f (x) in K[x] of degree d; in this case
+E = K[x]/(f (x)) = {a0 + a1 x + . . . + ad−1 xd−1 | ai ∈ K, f (x) = 0}
+is a finite field of order q d containing K as a subfield. We say that E is an extension
+field of K.
+A map σ : Fq → Fq is called an automorphism of Fq if σ is a permutation of
+the elements such that (x + y)σ = xσ + y σ , and (xy)σ = (xσ )(y σ ) for all x, y in Fq .
+We write Aut(Fq ) for the group of automorphisms of Fq . If q = pe , p prime, then
+Aut(Fq ) is cyclic, isomorphic to Ze , and is generated by the Frobenius automorphism
+φ : x 7→ xp .
+Let q = pe , F = Fq , and K = Fqh with F ≤ K; then Aut(K/F ), the group
+of automorphisms of K fixing every element of F , has order h and is generated by
+e
+
+φe : x 7→ xp = xq . We define the relative trace map from K to F , TK/F : K 7→ F , by
+TK/F (a) =
+
+X
+
+2
+
+aσ = a + aq + aq + . . . + aq
+
+(h−1)
+
+.
+
+σ∈Aut(K/F )
+
+This map has the following properties:
+1. TK/F (a + b) = TK/F (a) + TK/F (b) for all a, b ∈ K.
+2. TK/F (ca) = cTK/F (a) for all c ∈ F , a ∈ K.
+3. TK/F (a) = ha for all a ∈ F .
+4. TK/F (aσ ) = TK/F (a) for all a ∈ K and for all σ ∈ Aut(K/F ).
+Notice that the first two items imply that, if K is viewed as a vector space over
+F , then TK/F is a linear transformation from K to F . We actually have more; the
+map TK/F maps K onto F , and in fact, every linear map from K into F takes the
+form Lb (a) = TK/F (ba) for some b ∈ K.
+3
+
+1.3 The projective geometry PG(n, q)
+Much of this material is treated thoroughly in [25] or in [18]. There are also
+examples of projective planes which are not of the form PG(2, q); for details on these
+examples, see [19].
+Definition 1.1 Let F = Fq be a finite field of order q and V be a vector space of
+dimension n + 1 over F . We define the geometry PG(n, q) as follows:
+• The one-dimensional vector subspaces of V are the points of PG(n, q).
+• The (d + 1)-dimensional vector subspaces of V are the d-dimensional subspaces
+of PG(n, q).
+• Incidence is defined in terms of containment of the corresponding vector subspaces.
+The word “dimension” is used in two ways with a different meaning; when it is not
+clear which we mean from context, we will specify projective dimension when we
+are talking about the dimension in PG(n, q), or vector space dimension when we
+are talking about a subspace of V . This definition of a projective space allows us
+to associate vectors in V with points of PG(n, q); namely, a nonzero vector v ∈ V
+represents a point of PG(n, q), with nonzero vectors v, w representing the same point
+if and only if v = cw for some c ∈ F ∗ .
+We will call a subspace of PG(n, q) having dimension n − 1 a hyperplane; the
+set of points on a hyperplane can be described as those satisfying a homogeneous
+linear equation. We write the coefficients the equation describing a hyperplane H as
+h = [x0 , . . . , xn ], with the convention that a point u is in H if and only if uhT = 0.
+We will speak of a set of points or of hyperplanes as being linearly independent if the
+corresponding vectors are linearly independent in the vector space.
+It is frequently useful to describe a subspace U of PG(n, q) as either the intersection or the span of other subspaces. Given two subspaces U1 and U2 of PG(n, q), the
+4
+
+intersection U1 ∩ U2 is again a subspace of PG(n, q). We define the span of U1 and U2
+to be the smallest subspace of PG(n, q) containing both U1 and U2 ; we denote this
+by hU1 , U2 i. In general, the projective dimension of hU1 , U2 i is given by
+dim hU1 , U2 i = dim U1 + dim U2 − dim (U1 ∩ U2 ).
+The span of two distinct points, for example, is the line containing both of them.
+Given a subspace U of dimension d and a hyperplane H, we have that U ∩ H is
+either equal to U , or has dimension d − 1. Thus we can describe a d-dimensional
+subspace U of PG(n, q) as either the span of d + 1 linearly independent points, or as
+the intersection of n − d linearly independent hyperplanes. If h1 , . . . , hn−d are the
+vectors containing the coefficients of the equations for these hyperplanes, then we can
+associate U with the left null space of the matrix
+
+
+
+hT1 . . . hTn−d .
+
+1.4 Collineations and dualities
+A bijection on the points of PG(n, q) which preserves the lines is called a
+collineation; that is, a map θ : PG(n, q) → PG(n, q) such that for all lines ` of
+PG(n, q), the image θ(`) is also a line of PG(n, q). This necessarily implies that any
+d-dimensional subspace of PG(n, q) gets mapped by θ to another d-dimensional subspace. Since we view the subspaces of PG(n, q) as corresponding to subspaces of an
+(n + 1)-dimensional vector space V over Fq , we can describe a collineation of PG(n, q)
+in terms of its action on V . In particular, any matrix A ∈ GL(n + 1, q) can be used
+to define a collineation LA : x 7→ xA of PG(n, q). Collineations of this type are called
+homographies. Note that, for any λ ∈ F∗q , the matrices A and λA define the same
+map on PG(n, q); we say these two maps are projectively equivalent. The group
+P GL(n + 1, q) = GL(n + 1, q)/Z(GL(n + 1, q))
+5
+
+is called the projective linear group, and acts faithfully on PG(n, q). It is worth noting
+that, for a hyperplane H represented by h and a matrix A ∈ P GL(n + 1, q), we have
+that x ∈ H if and only if (xA)(A−1 hT ) = 0, so the hyperplane H gets mapped by LA
+to a new hyperplane defined by A−1 hT . Automorphisms of Fq also give examples of
+collineations of PG(n, q). Given σ ∈ Aut(Fq ), the map on PG(n, q) induced by
+σ : V → V : (x0 , . . . , xn ) 7→ (xσ0 , . . . , xσn )
+is called an automorphic collineation.
+The Fundamental Theorem of Projective Geometry tells us that any collineation
+of PG(n, q) can be obtained by composing an automorphic collineation with a homography. Such a map is of the form
+LA ◦ σ : x 7→ LA (xσ ) = xσ A,
+where σ ∈ Aut(Fq ) and A ∈ P GL(n + 1, q), and is called a projective semilinear map.
+The group of these maps is denoted
+P ΓL(n + 1, q) = P GL(n + 1, q) o Aut(Fq ).
+Associated with a projective geometry S is the so-called dual geometry S ∗ ; this
+geometry’s points and hyperplanes are, respectively, the hyperplanes and points of
+S. A projective geometry of the form PG(n, q) is isomorphic to its dual geometry,
+and we call an isomorphism from the points of PG(n, q) onto the hyperplanes a
+reciprocity. One important example is the map sending a point x to the hyperplane
+determined by xT . By our earlier comments about the Fundamental Theorem of
+Projective Geometry, any reciprocity can be written in the form x → (xσ A)T , where
+σ ∈ Aut(Fq ) and A ∈ P GL(n + 1, q). If we have a reciprocity θ that is an involution,
+that is, if θ2 = 1, then we call θ a polarity.
+1.5 Combinatorics of PG(n, q)
+6
+
+Theorem 1.2 [18] In PG(n, q), there are
+(q n+1 −1)
+(q−1)
+(q n+1 −1)(q n −1)
+(q−1)2 (q+1)
+Qn+1
+i
+i=n−d+1 (q −1)
+Qr+1 i
+i=1 (q −1)
+
+points,
+lines, and
+d-dimensional subspaces.
+
+Given d < s, the number of s dimensional subspaces containing a fixed d-dimensional
+subspace is given by
+n−d
+Y
+
+(q i − 1)
+
+i=s−d+1
+n−s
+Y
+
+(q i − 1)
+
+i=1
+
+It is useful to note that, since PG(n, q) is self dual, the number of d-dimensional
+subspaces is the same as the number of (n − d)-dimensional subspaces. In particular,
+there are the same number of hyperplanes as there are points. Also, the number of
+hyperplanes through a fixed point is the same as the number of points in a fixed
+hyperplane.
+We now give some consideration to the orders of various groups associated with
+PG(n, q) [16].
+Theorem 1.3 If q = pe , then
+GL(n + 1, q) has order
+P GL(n + 1, q) has order
+
+q
+
+1
+n(n+1)
+2
+
+1
+
+q 2 n(n+1)
+
+P ΓL(n + 1, q) has order eq
+
+1
+n(n+1)
+2
+
+n+1
+Y
+
+(q k − 1),
+
+k=1
+n+1
+Y
+
+(q k − 1), and
+
+k=2
+n+1
+Y
+
+(q k − 1).
+
+k=2
+
+The projective space we will be primarily interested in will be PG(3, q). Specializing the above results to this specific case, we see that PG(3, q) contains q 3 +q 2 +q +1
+points as well as planes, and (q 2 + q + 1)(q 2 + 1) lines. Through each point there
+are q 2 + q + 1 lines and q 2 + q + 1 planes; also, given a line, there are q + 1 planes
+containing that line.
+7
+
+The groups acting on PG(3, q) are P GL(4, q) and P ΓL(4, q); if q = pe , the orders
+of these are
+P GL(4, q) has order q 6 (q 2 − 1)(q 3 − 1)(q 4 − 1) and
+P ΓL(4, q) has order eq 6 (q 2 − 1)(q 3 − 1)(q 4 − 1) .
+A set R of q + 1 mutually skew lines in PG(3, q) is called a regulus provided
+1. through every point of every line of R there is a transversal of the lines of R
+(that is, a line meeting each of the lines of R); and,
+2. through every point of every transversal there is a line of R.
+It is clear that the set of transversals of R is also a regulus which we call Ropp , the
+opposite regulus of R. Any three skew lines in PG(3, q) determine a unique regulus.
+A spread of PG(3, q) is a set of q 2 + 1 lines of the space that partitions the points. A
+spread S is called regular if, given any three skew lines in S, the regulus determined by
+those three lines is also contained in S. Spreads can be defined in higher dimensional
+spaces as well, and are of considerable interest, as they can be used to construct
+examples of projective planes. Their classification is an important problem in finite
+geometry that is beyond the scope of this thesis.
+A k-arc K of PG(2, q) (or any projective plane of order q) is a set of k points such
+that no three are collinear. Thus any line ` of PG(2, q) meets K in 0, 1, or 2 points;
+we call these lines external, tangent, or secant to K respectively. A k-arc must have
+k ≤ q + 2. A k-arc K which is not contained in any (k + 1)-arc is called maximal. A
+(q + 1)-arc is called an oval, and if q is odd, any (q + 1)-arc is maximal. However, if
+q is even, every tangent line to an oval K passes through a common point N which
+we call the nucleus of K. In this situation, K ∪ {N } is a (q + 2)-arc, which we call
+a hyperoval. Given a plane π embedded in PG(3, q) containing an oval or hyperoval
+O, and a point p not in π, we define a cone over O to be the set of points on the
+8
+
+lines joining p to points of O. The lines are called the generators of the cone, and p
+is called the vertex of the cone.
+1.6 Bilinear and quadratic forms
+Let V be a vector space of dimension n + 1 over F = Fq A bilinear form on V is
+a function B : V × V → F that is linear in each argument; that is,
+B(au + v, w) = aB(u, w) + B(v, w) and
+B(u, av + w) = aB(u, v) + B(u, w)
+for all u, v, w ∈ V and all a ∈ F .
+A bilinear form B is said to be symmetric if B(u, v) = B(v, u) for all u, v ∈ V ,
+and alternating if B(u, u) = 0 for all u ∈ V . We are strictly interested in reflexive
+bilinear forms, that is, those for which B(u, v) = 0 implies B(v, u) = 0. Every
+reflexive bilinear form is either symmetric or alternating.
+A quadratic form on a vector space V is a map Q : V → F defined by a homogeneous degree 2 polynomial in the coordinates of V relative to some basis. Equivalently,
+we call Q : V → F a quadratic form if
+Q(au) = a2 Q(u) for all a ∈ F and u ∈ V and
+B : (u, v) 7→ Q(u + v) − Q(u) − Q(v) gives a bilinear form on V .
+It is clear that B is symmetric if q is odd and alternating if q is even. This associated
+bilinear form, B, is called the polar form of Q. A vector space equipped with a
+quadratic form is called an orthogonal space.
+Given a bilinear form B and an ordered basis B = {v0 , . . . , vn } for V , we put
+bij = B(vi , vj ). The Gram matrix relative to B is then defined by B̂ = [bij ]. This
+matrix has the property that, if [u]B and [v]B are coordinate vectors of u and v
+relative to B, then B(u, v) = [u]B B̂[v]TB . Any two Gram matrices of a bilinear form
+B have the same rank, which we define to be the rank of B. If Q is a quadratic form
+9
+
+on V , we define the upper triangular matrix
+
+
+
+B(vi , vj ), i < j;
+
+
+
+A = (aij ), where aij =
+Q(vi ), i = j;
+
+
+
+
+
+0
+i > j.
+We then have that Q(u) = [u]B A[u]TB , and the Gram matrix for the polar form of Q
+with respect to B is then B̂ = A + AT .
+1.7 Orthogonality and totally isotropic subspaces
+Let B be a reflexive bilinear form on PG(n, q). We define an orthogonality relationship on the points of PG(n, q) by u ⊥ v if B(u, v) = 0. If S ⊂ V , we define S
+“perp” to be
+S ⊥ = {v ∈ V | v ⊥ s ∀s ∈ S}.
+A point v of PG(n, q) is called singular with respect to a bilinear form B if v⊥ = V ;
+it is called singular with respect to a quadratic form Q if it is singular with respect
+to the associated bilinear form and Q(v) = 0. We say B or Q is degenerate if there is
+a singular point, and nondegenerate otherwise.
+We place a special significance on points v for which B(v, v) = 0 or Q(v) = 0.
+Such a point v is called isotropic with respect to to bilinear form B or the quadratic
+form Q, respectively. We call a subspace W of V isotropic if it contains an isotropic
+point, anisotropic otherwise, and totally isotropic if B(u, v) = 0 for all u, v ∈ W (for
+a bilinear form), or if Q(v) = 0 for all v ∈ W (for a quadratic form). If a subspace is
+totally isotropic with respect to a quadratic form Q, then it is also totally isotropic
+with respect to the associated bilinear form, though the converse only holds if q is
+odd. The set of isotropic points in PG(n, q) with respect to a nondegenerate quadratic
+form is called a quadric, and has the property that any line of PG(n, q) containing
+more than two points of a quadric must be completely contained in the quadric.
+If B is nondegenerate form, the orthogonality relation can be used to define a
+polarity σ : U 7→ U ⊥ of PG(n, q). In this case, if U and W are subspaces of V with
+10
+
+U ≤ W , then W ⊥ ≤ U ⊥ ; furthermore, for any subspace U of V , dim U + dim U ⊥ =
+dim V . A point x is said to be isotropic with respect to the polarity if x ⊂ x⊥ , and a
+subspace U is said to be totally isotropic with respect to the polarity if U ≤ U ⊥ . This
+is in agreement with the notions of being isotropic or totally isotropic with respect to
+the bilinear form. When q is odd, the polar form of a nondegenerate quadratic form
+is necessarily nondegenerate. Thus in this case the notions of being (totally) isotropic
+with respect to the quadratic form, the bilinear form, and the associated polarity all
+agree.
+The situation is more complicated when q is even, since it is possible for the
+polar form of Q to be degenerate even when Q is nondegenerate. In this case, we
+do not have a polarity associated with the quadratic form. Even if the polar form B
+of Q is nondegenerate, we have B(u, u) = 0 for every u ∈ PG(n, q), so every point
+of PG(n, q) is incident with its image under the induced polarity (such a polarity is
+called a null polarity). Thus the set of points which are isotropic with respect to this
+polarity does not agree with the set of points which are isotropic with respect to the
+quadratic form.
+1.8 Orthogonal polar spaces in PG(n, q)
+Definition 1.4 A polar space of rank r is an incidence geometry consisting of a set
+of points, lines, projective planes, . . . , (r − 1)-dimensional projective spaces called
+subspaces such that
+1. Any two subspaces intersect in a subspace.
+2. If U is a subspace of dimension r −1 and p is a point not in U , there is a unique
+subspace W containing p with U ∩ W having dimension r − 2; it consists of all
+points of U which are joined to p by some line.
+3. There are two disjoint subspaces of dimension r − 1.
+11
+
+The (r − 1)-dimensional subspaces are called maximals of the polar space.
+The finite classical polar spaces are the examples naturally embedded in a projective
+space PG(n, q); they are defined by a nondegenerate quadratic or sesquilinear form
+on the space. A result of Tits [33] proved that any polar space with rank at least
+3 is classical. Rank 2 polar spaces are a special case. They are called generalized
+quadrangles, and there are nonclassical examples of these; see [26] for a detailed
+treatment.
+Let F = Fq , and V be a (n + 1)-dimensional vector space over F . Take Q to be
+a nondegenerate quadratic form on V with polar form B. The geometry consisting
+of the totally isotropic subspaces of PG(n, q) with respect to Q is an example of a
+classical polar space; we call an example arising in this way an orthogonal polar space.
+Note: We have now introduced three very closely related terms, an orthogonal
+space, a quadric, and an orthogonal polar space.
+• The vector space V along with a nondegenerate quadratic form is an orthogonal space.
+• The set of isotropic points of PG(n, q) with respect to the quadratic form is
+called a quadric.
+• The geometry of totally isotropic subspaces with respect to the quadratic form
+is called an orthogonal polar space, in this context the polar space can either
+be considered as embedded in PG(n, q) or as a geometry in its own right.
+The most general collineation of PG(n, q) preserving a quadric is called a semisimilarity; this is a map σ such that, for some a ∈ F∗q and some τ ∈ Aut(Fq ),
+Q(σ(x)) = a(Q(x))τ .
+We call σ a similarity if τ = 1, and we call σ an isometry if a = 1 and τ = 1. The
+following important theorem is known as Witt’s Extension Theorem:
+12
+
+Theorem 1.5 If U , W ≤ V , and σ : U → W an isometry, then there is an isometry
+τ : V → V such that τ |U = σ.
+Corollary 1.6 Any two maximals of V have the same dimension.
+The vector space dimension of a maximal is called the Witt index of the polar space.
+The Witt index of a nondegenerate form is less than or equal to 21 dim V , since a
+totally isotropic subspace W is contained in W ⊥ .
+We define two distinct points u, v of the quadric to be a hyperbolic pair if
+B(u, v) = 1. We then call hu, vi a hyperbolic line. Note that this is a line of PG(n, q)
+containing precisely two points of the quadric.
+Theorem 1.7 Any nondegenerate orthogonal space of Witt index r over Fq is isometric to one of the following:
+1. A hyperbolic quadric Q+ (2r − 1, q) is the orthogonal direct sum of r hyperbolic
+lines.
+2. A parabolic quadric Q(2r, q) is the orthogonal direct sum of r hyperbolic lines
+and a one-dimensional anisotropic space. These fall into two isometry classes
+and one similarity class when q is odd, and one isometry class when q is even.
+3. An elliptic quadric Q− (2r + 1, q) is the orthogonal direct sum of r hyperbolic
+lines and a two-dimensional anisotropic space.
+The group of isometries of Q+ (2r−1, q), Q(2r, q), or Q− (2r+1, q) is denoted O+ (2r, q),
+O(2r +1, q), or O− (2r +2, q), respectively. For the projective versions of these groups,
+we prefix this with P , P G, or P Γ depending on whether we want the group of
+isometries, similarities, or semi-similarities, respectively.
+If we have a set of points O in a polar space such that every maximal of the polar
+space meets O in a unique point, then we call O an ovoid of the polar space. The
+13
+
+classification of ovoids in classical polar spaces is an important open problem in finite
+geometry; we are primarily interested in these objects because of how they interact
+with other objects in the space.
+1.9 Q+ (5, q) and the Klein correspondence
+The 5-dimensional hyperbolic orthogonal space Q+ (5, q) plays an important role,
+as this geometry is closely related to PG(3, q). This quadric is made up of the orthogonal direct sum of three hyperbolic lines, and the standard associated quadratic
+form is given by
+Q : (x0 , x1 , x2 , x3 , x4 , x5 ) 7→ x0 x1 + x2 x3 + x4 x5 ,
+which is described by the matrix
+
+ 0
+
+ 0
+
+
+
+ 0
+A=
+
+ 0
+
+
+ 0
+
+
+0
+
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0 
+
+0 
+
+
+
+0 
+.
+
+0 
+
+
+1 
+
+
+0
+
+The Gram matrix for the polar form B with respect to the standard basis is then
+B̂ = A + AT .
+Another way to think of the structure of this polar space is given by taking
+one point from each of the three hyperbolic pairs. Since the hyperbolic lines they
+determine are pairwise orthogonal, these three points are also pairwise orthogonal
+and so span a totally isotropic plane π1 , necessarily a maximal of the polar space.
+The three remaining points from the hyperbolic pairs then span a totally isotropic
+plane π2 which is disjoint from π1 .
+The geometries PG(3, q) and Q+ (5, q) are closely related through a mapping
+known as the Klein correspondence. This refers to a bijection from the lines of PG(3, q)
+14
+
+to the points of Q+ (5, q) such that two lines of PG(3, q) intersect if and only if their
+images are collinear in Q+ (5, q). To define the bijection, we will first establish a way
+to describe lines of PG(3, q) using Plücker coordinates. Let x = (x0 , x1 , x2 , x3 )
+and y = (y0 , y1 , y2 , y3 ) be distinct points on a line ` of PG(3, q). Define G(`) =
+(p01 , p23 , p02 , p31 , p03 , p12 ), where
+pij =
+
+xi xj
+
+for 0 ≤ i < j ≤ 3.
+
+yi yj
+If we consider G(`) ∈ PG(5, q), any choice of two points on ` determine the same
+point. Furthermore, it can be seen that p01 p23 + p02 p31 + p03 p12 = 0. Thus, G takes
+lines of PG(3, q) to points of Q+ (5, q).
+Now, given a point a = (a0 , a1 , a2 , a3 , a4 , a5 ) ∈ Q+ (5, q), so a0 a1 +a2 a3 +a4 a5 = 0,
+the matrix
+
+
+
+
+0
+a1 a3 a5
+
+
+
+
+
+ −a1 0
+a
+−a
+4
+2
+
+
+
+
+
+
+a0 
+ −a3 −a4 0
+
+
+−a5 a2 −a0 0
+has rank two. Therefore the map
+
+
+
+
+0
+a1 a3 a5
+
+
+
+
+ −a1 0
+
+a
+−a
+4
+2
+
+
+H(a) = row 
+
+
+
+a0 
+ −a3 −a4 0
+
+
+−a5 a2 −a0 0
+takes the point a to a line of PG(3, q). It can be verified that H(G(`)) = `. Thus G
+and H give a bijection between the lines of PG(3, q) and the points of Q+ (5, q). We
+refer to this bijection as the Klein correspondence.
+Here we detail some important properties of the Klein correspondence.
+Theorem 1.8 Two lines ` and `0 of PG(3, q) are concurrent if and only if their
+corresponding points L and L0 are collinear in Q+ (5, q).
+15
+
+Corollary 1.9 The set of lines in a spread of PG(3, q) correspond to an ovoid of
+Q+ (5, q).
+Corollary 1.10 Let ` and `0 be two concurrent lines in PG(3, q) with corresponding
+points L and L0 in Q+ (5, q). Then the lines of the flat pencil of lines in PG(3, q) determined by ` and `0 correspond to the line of Q+ (5, q) through L and L0 . Conversely,
+each line of Q+ (5, q) corresponds to a set of lines in PG(3, q) lying in a flat pencil.
+Corollary 1.11 The set of points in a totally isotropic plane of Q+ (5, q) corresponds
+to a set of q 2 + q + 1 lines in PG(3, q), any two of which are concurrent. Thus, they
+correspond to either the set of lines through a common point p, denoted star(p), or
+the set of lines in a common plane π, denoted line(π).
+We call a totally isotropic plane of Q+ (5, q) a Latin plane if it corresponds to star(p)
+for some point p ∈ PG(3, q), and a Greek plane if it corresponds to line(π) for some
+plane π of PG(3, q).
+Corollary 1.12 Any two distinct planes of the same type in Q+ (5, q) intersect in a
+0-dimensional subspace (a single point). Any two planes of different types are either
+disjoint, or meet in a line of Q+ (5, q). Thus two planes are of the same type if and
+only if their intersection has even dimension.
+These correspondences allow us to count the following:
+Corollary 1.13 Q+ (5, q) contains
+1. (q 2 + 1)(q 2 + q + 1) points;
+2. (q 3 + q 2 + q + 1)(q 2 + q + 1) lines;
+3. 2(q 3 + q 2 + q + 1) planes;
+4. q(q + 1)2 points collinear to a given point;
+16
+
+5. (q + 1)2 lines containing a given point;
+6. 2(q + 1) planes containing a given point;
+7. 2 planes containing a given line.
+The Klein correspondence also gives us a connection between the groups P ΓL(4, q)
+acting on PG(3, q) and P ΓO+ (6, q) acting on Q+ (5, q). Specifically, any element of
+P ΓL(4, q) induces an action on the points of Q+ (5, q) preserving collinearity, and so
+P ΓO+ (6, q) has a subgroup isomorphic to P ΓL(4, q). Any map on Q+ (5, q) arising
+in this fashion maps Greek planes to Greek planes and Latin planes to Latin planes.
+Any correlation of PG(3, q) sends lines to lines, and so also induces an action on the
+points of Q+ (5, q) preserving collinearity. A map arising in this fashion interchanges
+the Greek and Latin planes. These are known to be the only automorphisms of
+Q+ (5, q).
+Theorem 1.14 The structure of the projective similarity and semi-similarity groups
+of Q+ (5, q) are as follows:
+• P GO+ (6, q) ≃ P GL(4, q) o Z2 .
+• P ΓO+ (6, q) ≃ P ΓL(4, q) o Z2 .
+Using this connection between the lines of PG(3, q) and the points of Q+ (5, q)
+can be helpful, especially when dealing with combinatorics of sets of lines in PG(3, q).
+In addition to having many theoretical results to apply, it is more computationally
+convenient to deal with sets of points. For this reason, much of our work in this thesis
+is done in the context of Q+ (5, q).
+
+17
+
+2. Cameron-Liebler line classes
+In this chapter, we will survey many of the known results on Cameron-Liebler line
+classes. This includes non-existence results, known constructions, and a discussion of
+the images of these line sets in Q+ (5, q) under the Klein correspondence.
+2.1 Definitions and history
+Here we detail sets of lines in PG(3, q) having some special combinatorial properties. These sets of lines were originally studied by Cameron and Liebler [8], who
+called them “special” line classes, in connection with the study of collineation groups
+of PG(3, q) having the same number of orbits on points and lines. Such a group
+induces a symmetric tactical decomposition of the incidence structure of points and
+lines in PG(3, q), and they showed that a line class from such a decomposition has
+nice intersection properties with respect to reguli and spreads of the space. They
+abstracted the concept of sets of lines with these properties, hoping it would lead
+to the classification of symmetric tactical decompositions and collineation groups of
+PG(3, q) with this orbit structure. However, this problem proved interesting in a
+more general setting than originally envisioned.
+Definition 2.1 Let A be the point-line incidence matrix of PG(3, q) with respect to
+some ordering of the points and lines, and let L be a set of lines in PG(3, q) with
+characteristic vector χ = χL . We will write (χ)` for the entry of χ corresponding
+to the line `. The following statements are all equivalent; if they hold, L is called a
+Cameron-Liebler line class [8], [27].
+1. χL ∈ row(A).
+2. χL ∈ (null(AT ))⊥
+3. |R ∩ L| = |Ropp ∩ L| for every regulus R and its opposite Ropp .
+4. There exists x ∈ Z+ such that |L ∩ S| = x for every spread S.
+18
+
+5. There exists x ∈ Z+ such that |L ∩ S| = x for every regular spread S.
+6. There exists x ∈ Z+ such that, for every incident point-plane pair (p, π),
+|star(p) ∩ L| + |line(π) ∩ L| = x + (q + 1)|pencil(p, π) ∩ L|.
+7. There exists x ∈ Z+ such that, for every line ` in PG(3, q),
+|{lines m ∈ L meeting `, m 6= `}| = x(q + 1) + (q 2 + 1)(χ)` .
+8. There exists x ∈ Z+ such that, for every pair `, m of skew lines in PG(3, q),
+|{n ∈ L : n is a transversal to `, m}| = x + q[(χ)` + (χ)m ].
+The value x must satisfy 0 ≤ x ≤ q 2 + 1, and will necessarily be the same in each
+instance; we call x the parameter of the line class. If L is a Cameron-Liebler line class
+with parameter x, then |L| = x(q 2 + q + 1). The complement L0 of a Cameron-Liebler
+line class L with parameter x is also a Cameron-Liebler line class having parameter
+q 2 + 1 − x, and the union of two disjoint Cameron-Liebler line classes with parameters
+x1 and x2 is a Cameron-Liebler line class with parameter x1 + x2 . A Cameron-Liebler
+line class is said to be irreducible if it does not properly contain any other line class
+as a subset.
+2.2 Tight sets of Q+ (5, q)
+To investigate the existence of Cameron-Liebler line classes, it is frequently useful
+to translate their definition to the setting of Q+ (5, q) using the Klein correspondence.
+In this context, part 7 of Definition 2.1 has an especially interesting interpretation; L
+is a Cameron-Liebler line class if and only if its image M in Q+ (5, q) has the following
+property:
+There exists x ∈ Z+ such that, for every point p in Q+ (5, q),
+|p⊥ ∩ M | = x(q + 1) + q 2 (χ)p ,
+where χ = χM is the characteristic vector of M .
+19
+
+Definition 2.2 Let S be a polar space of rank r ≥ 3 over Fq . Then a set T of points
+in S is an x-tight set if for all points p ∈ S
+
+
+ x qr−1 −1 + q r−1 if p ∈ T
+q−1
+⊥
+|p ∩ T | =
+r−1
+
+ x q −1
+if p 6∈ T
+q−1
+Adapting this definition for the rank 3 polar space Q+ (5, q), we see that a CameronLiebler line class with parameter x is equivalent to an x-tight set of Q+ (5, q).
+Point sets in polar spaces having precisely two intersection numbers with respect
+to perps of points are called intriguing by Bamberg, Kelly, Law and Penttila [2]. There
+are two types of intriguing sets in finite polar spaces, and they can be characterized in
+terms of their intersection numbers. If I is an intriguing set of a polar space having
+intersection numbers h1 for perps of points inside I and h2 for perps of points outside
+I, then I is a tight set if h1 > h2 . A tight set of points in a finite polar space can
+also be defined as a set of points T such that each point of the space is, on average,
+collinear with as many points in T as possible. These sets were originally studied
+in generalized quadrangles by Payne [24] and their definition was later extended to
+more general polar spaces by Drudge [12]. An intriguing set with h1 < h2 is called an
+m-ovoid for some m. These are generalizations of the concept of an ovoid in a polar
+space. The study of intriguing sets in finite polar spaces is an active area of research
+with many open problems; for details, see [2].
+In addition to the equivalent characterizations of Cameron-Liebler line classes
+carrying over under the Klein correspondence, we have a few additional properties in
+this context that do not have a good interpretation in PG(3, q).
+Theorem 2.3 Let M be a set of points in Q+ (5, q) ⊂ PG(5, q). The following are
+equivalent [22].
+1. M corresponds to a Cameron-Liebler line class of PG(3, q) with parameter x.
+2. M is an x-tight set of Q+ (5, q).
+20
+
+3. There exists x ∈ Z+ such that |M | = x(q 2 + q + 1), every tangent hyperplane
+to Q+ (5, q) at a point of M meets M in q 2 + x(q + 1) points, and every other
+hyperplane of PG(5, q) meets M in x(q + 1) points.
+4. There exists x ∈ Z+ such that |`⊥ ∩ M | = q|` ∩ M | + x for every line ` of
+PG(5, q).
+5. There exists x ∈ Z+ such that |`⊥ ∩ M | = q|` ∩ M | + x for every line ` of one
+of the four line types in PG(3, q) (external, tangent, secant, totally isotropic).
+It is important to note that the last three characterizations are stronger than their
+related versions in PG(3, q). Part 3 in particular states that, in addition to knowing
+the intersection numbers for tangent hyperplanes of Q+ (5, q), we also know that every
+nontangent hyperplane section of Q+ (5, q) meets an x-tight set in x(q + 1) points.
+This property is important enough that we state it on its own, as it will be used in
+the next section to construct related combinatorial objects.
+Theorem 2.4 Let T be a proper x-tight set of Q+ (5, q) that spans the ambient projective space. Then the set of points covered by T has two intersection numbers with
+respect to hyperplanes of PG(5, q). These numbers are
+h1 = (q 2 + 1) + x(q + 1) and
+h2 = x(q + 1).
+2.3 Two-intersection sets, two-weight codes, and strongly regular graphs
+Tight sets of Q+ (5, q) are related to many other combinatorial objects; here we
+investigate some properties of these objects.
+Definition 2.5 A set of points S of PG(n, q) is called a two-intersection set with
+intersection numbers h1 and h2 if every hyperplane of PG(n, q) intersects S in either
+h1 or h2 points. Such a set is also sometimes called a set of type (h1 , h2 ).
+21
+
+From the previous theorem, an x-tight set of Q+ (5, q) whose points span PG(5, q) is
+a two-intersection set of PG(5, q). These sets are related to a wide range of other
+combinatorial objects. We begin by detailing results on an important class of linear
+codes.
+An [n, k]q code C is a k-dimensional subspace of the vector space V = Fnq . Vectors
+in C are called codewords, and the weight wt(v) of a codeword v is the number of
+nonzero entries of v. A two-weight code C is a code whose codewords have precisely
+two nonzero weights. Given a code C, we define the dual code
+C ⊥ = {v ∈ V | vcT = 0 ∀c ∈ C}.
+We have that C ⊥ is an [n, n − k]q code.
+Let C be an [n, k]q code; there exist linear functionals fi : Fkq → Fq such that
+C = {(f1 (v), . . . , fn (v)) : v ∈ Fkq }. Since (u, v) 7→ uvT is a nondegenerate bilinear
+form, there exist u1 , . . ., un ∈ Fkq such that fi (v) = vuTi for all v ∈ Fkq . Thus, we
+have that C = {(vuT1 , . . . , vuTn )| v ∈ V }, and since dim(C) = k, the ui span Fkq .
+We say C is projective if no two of the ui represent the same point in PG(k − 1, q).
+Let Ω ⊂ V \ {0}. We say Ω is a {λ1 , λ2 } difference set if, for every v ∈ V \ {0},
+the number of pairs (x, y) ∈ Ω2 such that x − y = v is λ1 if v ∈ Ω, and λ2 if v 6∈ Ω.
+If −Ω = Ω, we define a graph G(Ω) whose vertices are the vectors in V , with u and
+v adjacent if and only if u − v ∈ Ω.
+Definition 2.6 A strongly regular graph with parameters (v, k, λ, µ) is a connected
+k-regular (simple, undirected) graph on v vertices, not null or complete, such that any
+two adjacent vertices share λ common neighbors, and any two nonadjacent vertices
+share µ common neighbors.
+We now give a result connecting the concepts of two intersection sets, two-weight
+codes, {λ1 , λ2 } difference sets, and strongly regular graphs due to Calderbank and
+Kantor [7].
+22
+
+Theorem 2.7 Let V = Fn+1
+, O = {yi | 1 ≤ i ≤ r} be a set of vectors which span V
+q
+(so r ≥ n + 1) and are pairwise independent, and let Ω = {cyi | c ∈ F∗q } be the set of
+nonzero scalar multiples of the yi ; then the following statements are equivalent:
+1. O is a set of type (r − w1 , r − w2 ) in PG(n, q) for some w1 , w2 ;
+2. C = {(x · y1 , . . . , x · yk )| x ∈ V } is a projective two-weight [r, n + 1]q code with
+nonzero weights w1 and w2 ;
+3. Ω is a {λ1 , λ2 } difference set for some λ1 , λ2 ;
+4. G(Ω) is a strongly regular graph with parameters (q n+1 , r(q − 1), λ, µ), where for
+some w1 , w2 we have
+λ = r2 (q − 1)2 + 3r(q − 1) − qw1 w2 − r(q − 1)(w1 + w2 ) + q 2 (w1 + w2 ) and
+2
+
+1 w2
+.
+µ = q qwn+1
+
+This means that if L = {y1 , . . . , yx(q2 +q+1) } is an x-tight set of Q+ (5, q) which
+spans PG(5, q), then
+1. L is a set of type ((q 2 + 1) + x(q + 1), x(q + 1)) in PG(5, q);
+2. the points of L define a projective two-weight [x(q 2 +q+1), 6]q code with weights
+(q − 1)q 2 − 1 and xq 2 ;
+3. Ω = {cyi | c ∈ F∗q } is a {λ1 , λ2 } difference set for some λ1 , λ2 ; and
+4. G(Ω) is strongly regular with parameters
+(q 6 , x(q 3 − 1), x(x − 3) + q 3 , x(x − 1)).
+
+2.4 Trivial examples
+There are a few examples which trivially satisfy the necessary requirements to be
+a Cameron-Liebler line class.
+23
+
+1. The empty set ∅ is a Cameron-Liebler line class with parameter 0.
+2. The set star(p) of lines through a common point p of PG(3, q) is a CameronLiebler line class with parameter 1 corresponding to a 1-tight set of Q+ (5, q)
+consisting of the set of points in a (Latin) plane.
+3. The set line(π) of lines in a plane π of PG(3, q) is a Cameron-Liebler line class
+with parameter 1 corresponding to a 1-tight set of Q+ (5, q) consisting of the
+set of points in a (Greek) plane (this is equivalent to the previous example in
+Q+ (5, q)).
+4. The set star(p)∪line(π), where π is a plane of PG(3, q) and p is a point not in π,
+is a Cameron-Liebler line class with parameter 2 corresponding to a 2-tight set
+of Q+ (5, q) which is a union of two disjoint planes (one Latin and one Greek).
+5. The complements of the above sets are Cameron-Liebler line classes with parameters q 2 + 1, q 2 , q 2 , q 2 − 1 respectively.
+We call the Cameron-Liebler line classes in this list trivial.
+2.5 Non-existence results
+Cameron and Liebler conjectured that there were no nontrivial examples of these
+line classes, and proved this conjecture for classes with parameter ≤ 2. Many other
+results followed, leading to some interesting connections with various geometric objects.
+Many of the early non-existence results relied strictly on counting arguments;
+specifically, we can think of sets of the type star(p) or line(π) for a point p or a
+plane π as being essentially the same, and refer to these as cliques. The equivalent
+definitions for a Cameron-Liebler line class allow us to perform some analysis on the
+potential intersection numbers with respect to cliques of a hypothetical line class
+with a given parameter x. Using these arguments, Penttila [27] was able to rule out
+24
+
+several parameters in specific cases, and Bruen and Drudge [5] were able to rule out
+√
+the existence of line classes with parameter 2 < x ≤ q.
+These methods were greatly improved in 1999 by Drudge [13] when he showed that
+if the intersection of an indecomposable Cameron-Liebler line class L with parameter
+x > 2 and some clique C has x < |L ∩ C| ≤ x + q then L ∩ C forms a blocking
+set in C (in this context, a set of lines not containing any pencil, such that every
+point is on at least one of the lines; the normal definition is dual to this). Blocking
+sets are well studied, and there are many results on their minimum possible size.
+This gives a powerful tool for investigating the feasibility of certain parameters for
+Cameron-Liebler line classes. Drudge used this method to rule out the case where
+2 < x ≤ 21 (q + 1) when q is prime, and also gave the first nontrivial example of a
+Cameron-Liebler line class having parameter 5 in PG(3, 3). Soon after, he and Bruen
+[6] constructed an infinite family of examples of line classes having parameter 12 (q 2 +1)
+for any odd q.
+In 2004, Govaerts and Storme [15] used these blocking set techniques to improve
+the nonexistence result, eliminating the possibility of 2 < x ≤ q when q was an odd
+prime. Soon after, Govaerts and Penttila [14] were able to rule out a few parameters
+in PG(3, 4) by considering intersections with multiple blocking sets. In this same
+paper, they constructed the first example of a Cameron-Liebler line class for even q,
+an example with parameter 7 in PG(3, q). Multiple blocking sets can also be viewed
+as a special case of a more general class of combinatorial objects called minihypers.
+De Beule, Hallez, and Storme [10] used known results on these objects in Q+ (5, q) to
+show that, when q is not prime, we cannot have 2 < x < 2q .
+While the previous results are of considerable interest, in that they relate
+Cameron-Liebler line classes to other well-studied objects, the most recent and
+strongest nonexistence result is notable in that it uses primarily geometric arguments.
+In 2010, Metsch [22] looked at how an x-tight set of Q+ (5, q) could potentially inter25
+
+sect a parabolic Q(4, q) embedded in the quadric. He was able to use this technique
+to show the following:
+Theorem 2.8 A Cameron-Liebler line class L with parameter x ≤ q exists only for
+x ≤ 2, and corresponds in Q+ (5, q) to the union of x skew planes.
+This shows that any nontrivial example must have parameter q < x ≤ q 2 − q.
+2.6 Known examples
+We now give constructions for the known examples of Cameron-Liebler line
+classes.
+2.6.1 Bruen and Drudge examples
+Drudge constructed the first known nontrivial example of a Cameron-Liebler line
+class in his 1998 doctoral dissertation [12]. His original example was in PG(3, 3) and
+had parameter x = 5. Not long after, he and Bruen [6] generalized this construction
+to an infinite family of examples in PG(3, q) having parameter x = 21 (q 2 + 1) for every
+odd q. Here we describe their construction.
+Let q be odd, and O = Q− (3, q) ⊂ PG(3, q) be an elliptic quadric with quadratic
+form Q. The rank 1 geometry O has q 2 + 1 isotropic points and no totally isotropic
+lines, so no three points of the quadric are collinear; therefore every line of PG(3, q)
+contains 0, 1, or 2 points of O. These lines are called external, tangent, or secant,
+respectively. Each point p ∈ O lies on q 2 secants to O, and so lies on q + 1 tangent
+lines. Let Lp be a set of 21 (q + 1) of the tangent lines to O through p, and let S be
+the set of secant lines to O; then
+L = (∪p∈O Lp ) ∪ S
+is a set of
+1
+1
+1 2
+(q + 1)(q + 1) + (q 2 + 1)(q 2 ) = (q 2 + 1)(q 2 + q + 1)
+2
+2
+2
+26
+
+lines of PG(3, q), which is the number of lines in a Cameron-Liebler line class with
+parameter 21 (q 2 + 1). The goal is to select the sets Lp in such a way that L is in fact
+a Cameron-Liebler line class.
+Every plane of PG(3, q) is either tangent to O, and so contains a unique point of
+O, or else intersects O in a conic. The nontangent plane sections of O can be used
+to associate the points and nontangent plane sections of O with points and circles of
+the inversive plane IP(q) [23], so that each circle of IP(q) corresponds to a section
+of O by a nontangent plane π containing q + 1 tangent lines to O. An intersecting
+pencil of circles is the set of (q + 1) circles through two common points of IP(q), and
+a tangent pencil of circles is a (maximal) set of q mutually tangent circles on a given
+point of IP(q).
+An equivalence relation ∼ can be defined on the circles of IP(q) by
+C1 ∼ C2 ⇐⇒ ∃C such that C is tangent to both C1 and C2 .
+The circles of IP(q) fall into precisely two equivalence classes under this relation
+according to whether Q(π ⊥ ) is a square or nonsquare, where π is the plane containing
+the circle in question. Let A be one of these equivalence classes; A contains exactly
+1
+of the circles in each intersecting pencil and either all or none of the circles in each
+2
+
+tangent pencil. Thus if we define Lp to be the set of tangent lines at p contained in a
+plane section which corresponds to a circle in A, Lp contains 12 (q + 1) of the tangent
+lines to O at p.
+Bruen and Drudge show that L is a Cameron-Liebler line class with parameter
+1 2
+(q + 1) by showing the set of lines in L has a certain “matching” property with
+2
+
+respect to the external lines to O which are the intersection of two tangent planes.
+2.6.2 Penttila and Govaerts example in PG(3, 4)
+Another known example of a nontrivial Cameron-Liebler was constructed by Penttila and Govaerts [14]. This is an example in PG(3, 4) with parameter x = 7, and
+27
+
+was the first known nontrivial example when q is even. So far there has not been a
+generalization of this construction.
+Let π be a plane in PG(3, 4) containing a hyperoval O and let p be a point not
+in π. Define C to be the cone with base O and vertex p, with G the set of generators
+of C, S the set of secants to C which do not contain a point of O, and E the set of
+lines in π which are external to O.
+Theorem 2.9 The set L = G ∪ S ∪ E is a Cameron-Liebler line class with parameter
+7.
+Proof:
+
+There are seven types of lines in PG(3, 4) with respect to the cone C and
+
+the distinguished plane π containing O.
+1. Generators of C; this is the set G ⊂ L.
+2. Secants to C which are skew to O; this is the set S ⊂ L.
+3. Lines in π which are skew to O; this is the set E ⊂ L.
+4. Lines through p not contained in C.
+5. Secants to C which meet a single point of O.
+6. Secants to O.
+7. Lines skew to C which are not contained in π.
+The points are of 5 types. Here we count the number of lines of each type through a
+point of each type.
+1. {p}; of the 21 lines through p, 6 are of type 1, and 15 are of type 4.
+2. Points on C \ ({p} ∪ π); of the 21 lines through such a point, 1 is of type 1, 15
+are of type 2, and 5 are of type 5.
+28
+
+3. Points on O; of the 21 lines through such a point, 1 is of type 1, 15 are of type
+5, and 5 are of type 6.
+4. Points on π \ O; of the 21 lines through such a point, 9 are of type 2, 2 are of
+type 3, 1 is of type 4, 3 are of type 6, and 6 are of type 7.
+5. Points on PG(3, 4) \ (C ∪ π); of the 21 lines on such a point, 9 are of type 2, 1
+is of type 4, 6 are of type 5, and 5 are of type 7.
+From this, we can count that a line in L meets 50 other lines of L, and a line not in
+L meets 35 lines of L. Thus L is a Cameron-Liebler line class with parameter 7.
+Unfortunately this construction does not generalize to other values of q in any
+obvious way, as we do not get the correct number of lines for a Cameron-Liebler line
+class unless q = 4.
+
+29
+
+3. Methodology
+Here we describe some algebraic techniques which we will use to search for new
+examples of Cameron-Liebler line classes of PG(3, q). We will search for these as
+tight sets of Q+ (5, q); as such, we will develop a model of this quadric which will be
+convenient for our computational work.
+3.1 An eigenvector method for tight sets
+Our search for new Cameron-Liebler line classes will be conducted in the context
+of searching for new x-tight sets of Q+ (5, q). An eigenvector method will be used to
+search for these objects, which is due to the following result of Bamberg, Kelly, Law
+and Penttila [2].
+Theorem 3.1 Let L be a set of points in Q+ (5, q) with characteristic vector χ and
+let A be the collinearity matrix of Q+ (5, q). Then L is an x-tight set if and only if
+(χ −
+
+x
+q2 + 1
+
+j)A = (q 2 − 1)(χ −
+
+x
+q2 + 1
+
+j),
+
+where j is the all-ones vector.
+Proof: By definition, L is an x-tight set if and only if, for p ∈ L, p is collinear with
+(q 2 − 1) + (q + 1)x other points of Q+ (5, q) and, for p 6∈ L, p is collinear with (q + 1)x
+points of Q+ (5, q). Thus L is an x-tight set if and only if
+χA = (q 2 − 1)χ + x(q + 1)j.
+Since jA = q(q + 1)2 j, the above formula follows immediately.
+In Q+ (5, q), there exist two disjoint totally isotropic planes π1 and π2 ; our goal
+is to find tight sets which are disjoint from (π1 ∪ π2 ). The above method will be
+slightly modified to account for this. We will let A0 be the submatrix of A obtained
+by throwing away the rows and columns corresponding to points in (π1 ∪ π2 ).
+Theorem 3.2 Let L be a set of points of Q+ (5, q) disjoint from π1 and π2 and let
+χ0 be the vector obtained from the characteristic vector of L by removing entries
+30
+
+corresponding to points of π1 and π2 . Then L is an x-tight set of Q+ (5, q) if and only
+if
+(χ0 −
+
+x
+x
+0
+2
+j)A
+=
+(q
+−
+1)(χ
+−
+j).
+q2 − 1
+q2 − 1
+
+Proof: Denote the eigenspace of A corresponding to the eigenvalue (q 2 − 1) by E,
+and the eigenspace of A0 corresponding to the eigenvalue (q 2 − 1) by E 0 . Since π1 ∪ π2
+is a 2-tight set,
+µ = χ(π1 ∪π2 ) −
+
+2
+j ∈ E.
+q2 + 1
+
+Let L be a set of points of Q+ (5, q) disjoint from π1 and π2 with characteristic vector
+χ; then L is a x-tight set if and only if
+χ−
+
+x
+x
+x
+j
+∈
+E
+⇐⇒
+v
+=
+(χ
+−
+j)
++
+µ ∈ E.
+q2 + 1
+q2 + 1
+q2 − q
+
+The entries of v corresponding to points of (π1 ∪π2 ) are 0, and the entry corresponding
+to a point p 6∈ (π1 ∪ π2 ) is given by
+(χ)p −
+
+x
+x
+2
+x
+−
+=
+(χ)
+−
+.
+p
+q2 + 1 q2 − 1 q2 + 1
+q2 − 1
+
+Thus if we obtain a new vector v0 from v by throwing away entries corresponding to
+points in (π1 ∪ π2 ), and a new vector χ0 from χ in the same manner,
+v 0 = χ0 −
+
+x
+x
+0
+j
+∈
+E
+⇐⇒
+χ
+−
+j ∈ E ⇐⇒ L is an x-tight set.
+q2 − 1
+q2 + 1
+
+3.2 Tactical Decompositions
+For any incidence structure, a tactical decomposition is a partition of the points
+into point classes and the blocks into block classes such that the number of points
+in a point class which lie on a block depends only on the class in which the block
+lies, and similarly with points and blocks interchanged. Examples can be obtained
+by taking as point and block classes the orbits of some collineation group acting on
+the structure.
+31
+
+The idea of a tactical decomposition can also be extended to matrices. Let
+A = [aij ] be a matrix, along with a partition of the row indices into subsets R1 , . . .,
+Rt and a partition of the column indices into subsets C1 , . . ., Ct0 . We will call this
+a tactical decomposition of A if for every (i, j), 1 ≤ i ≤ t, 1 ≤ j ≤ t0 , the submatrix
+[ah,` ] (h ∈ Ri , ` ∈ Cj ) has constant column sums cij and row sums rij . A tactical
+decomposition of an incidence structure corresponds to a tactical decomposition of
+its incidence matrix. The row and column sum matrices of A are defined to to be
+RA = [rij ] and CA = [cij ] respectively.
+Utilizing a tactical decomposition makes finding eigenvectors corresponding to
+x-tight sets easier, as an eigenvector of the column sum matrix CA obtained from the
+decomposition can be used to recover an eigenvector of A. The following result comes
+from the theory of the interlacing of eigenvalues, which was introduced by Higman and
+Sims, used by Payne in the study of generalized quadrangles, and further developed
+by Haemers; see [17] for a detailed survey.
+Theorem 3.3 Suppose the matrix A can be partitioned as
+
+
+ A11 · · · A1k 
+ . .
+
+.. . . ... 
+A=
+
+
+
+
+Ak1 · · · Akk
+
+(3.1)
+
+with each Aii square, 1 ≤ i ≤ k, and each Aij having constant column sum cij ; then
+any eigenvalue of the column sum matrix CA = [cij ] is also an eigenvalue of A.
+Proof: An eigenvector of CA can be expanded according to the partition of A (by
+duplicating the entries corresponding to each part) to construct an eigenvector of A.
+
+To apply this theorem to the task of finding eigenvectors of the collinearity matrix
+of Q+ (5, q), we define an incidence structure H with both “points” and “blocks” being
+given by the points of Q+ (5, q), and incidence being given by collinearity. Thus the
+32
+
+incidence matrix A of H is given by the collinearity matrix of Q+ (5, q). Furthermore,
+any automorphism of Q+ (5, q) determines an automorphism of H in an obvious way.
+The matrix A is symmetric, and any tactical decomposition arising from an automorphism group of Q+ (5, q) will induce the same partition on the rows of A and the
+columns of A. The following theorem gives us a nice relationship between the row
+and column sums in arising from such a tactical decomposition.
+Theorem 3.4 Let A be a symmetric matrix and let O1 , . . ., Ok be the parts of a
+tactical decomposition of A (so the row and column partition is the same) with |Oi | =
+oi ; then rij = cji , and oi rij = oj cij .
+Proof: If Aij is the submatrix associated with the row part corresponding to Oi and
+the column part corresponding to Oj , then Aij = ATji , thus rij = cji for all i, j. Also,
+each of the oi rows of Aij has row sum rij , and each of the oj columns has column
+sum cij . Summing over all entries of Aij in two ways gives oi rij = oj cij .
+Corollary 3.5 Let A be a symmetric matrix with a tactical decomposition having the
+same parts for rows and columns, with part i containing oi rows/columns; then we
+have the following relationship between the row and column sum matrices:
+T
+RA
+= [rji ] = [cij ] = [
+
+oi
+rij ] = CA .
+oj
+
+3.3 A model of Q+ (5, q)
+We now describe a model for Q+ (5, q) which gives us a range of algebraic tools
+to use in searching for tight sets. Let F = Fq , E = Fq3 , and
+2
+
+T = TE/F : x 7→ xq + xq + x.
+We consider Q+ (5, q) to have V = E 2 as its underlying vector space, considered over
+F and equipped with the quadratic form
+Q : (x, y) 7→ T(xy).
+33
+
+The polar form B of Q is then given by
+B((u1 , u2 ), (v1 , v2 )) = T(u1 v2 ) + T(u2 v1 ).
+This form is nondegenerate, since if (v1 , v2 ) ∈ V has B((v1 , v2 ), (x, y)) = 0 for all
+(x, y) ∈ V , then T(v1 y) + T(v2 x) = 0 for all (x, y) ∈ V . Setting x = 0 forces
+2
+
+2
+
+T(v1 y) = v1 y + v1q y q + v1q y q = 0 for all y ∈ E ∗ ,
+thus v1 = 0. Likewise, setting y = 0 can be seen to force v2 = 0, and so (v1 , v2 ) =
+(0, 0).
+It can be also be seen that
+π1 = {(x, 0) : x ∈ E ∗ } and
+π2 = {(0, y) : y ∈ E ∗ }
+are totally isotropic planes with respect to this form. This shows that the quadric
+defined by Q has Witt index 3, and so is hyperbolic.
+3.4 The general method
+Theorem 3.6 Let q 6≡ 1 mod 3. Take µ ∈ E ∗ with |µ| = q 2 + q + 1, and define the
+map g on Q+ (5, q) by
+g : (x, y) 7→ (µx, µ−1 y);
+then the group C = hgi ≤ P GO+ (6, q) and has |C| = q 2 + q + 1. This group acts
+semi-regularly on the points of Q+ (5, q) and stabilizes the totally isotropic planes π1
+and π2 .
+Proof: It is clear that g is an isometry of Q+ (5, q) having order q 2 + q + 1. To see
+that C acts semi-regularly on the points of Q+ (5, q), notice that g i ((x, y)) = (x, y)
+implies that µi ∈ F . But
+(q 2 + q + 1, q − 1) = (q − 1, 3) = 1,
+34
+
+since q 6≡ 1 mod 3. Thus this can only happen when µi = 1, and so the identity is
+the only element of this group fixing a point.
+If α is a primitive element of E, we can without loss of generality assume that
+µ = αq−1 . The semi-regular action of C on Q+ (5, q) gives us the following result.
+Theorem 3.7 Let A be the collinearity matrix of Q+ (5, q), q 6≡ 1 mod 3, with a tactical decomposition induced by the action of the cyclic group C defined above; then
+the row of each submatrix of the decomposition is the same as the column sum. Thus
+the decomposition matrix (which is the same for row sums and column sums) is symmetric.
+Proof: This follows directly from 3.4 since all orbits have the same size.
+Since each orbit has size q 2 + q + 1, a union of x orbits contains the right number
+of points to be an x-tight set of Q+ (5, q). Our goal will be to find ways of combining
+these orbits which will result in an x-tight set. We accomplish this by considering large
+subgroups G ≤ NP ΓO+ (6,q) (C) having relatively few orbits on the points of Q+ (5, q).
+The orbits of such a group are unions of orbits of C. We use such a group G to induce
+a tactical decomposition on the points of Q+ (5, q), and then use this decomposition to
+form the column sum matrix B of the collinearity matrix A, after throwing away the
+entries corresponding to points in π1 and π2 . The eigenspace of B for the eigenvalue
+q 2 − 1 is then searched for eigenvectors having a form corresponding to an x-tight set
+of Q+ (5, q). Whenever new examples show a pattern, e.g. a common formula for x
+in terms of q or a similar stabilizing group, algebraic, geometric, and combinatorial
+details are analyzed in an attempt to find a construction for a new infinite family of
+tight sets.
+
+35
+
+4. New examples
+Throughout this chapter, we let q 6≡ 1 mod 3, E = Fq3 with E ∗ = hαi, and
+2
+
+F = Fq ≤ E with F ∗ = hωi where ω = αq +q+1 . The hyperbolic quadric Q+ (5, q) is
+defined over the vector space V = E 2 (considered over F ) and has quadratic form
+Q((x, y)) = T (xy), where T = TF/E , and polar form B(u, v) = T (u1 v2 ) + T (u2 v1 ) as
+described in Chapter 3. Put µ = αq−1 , and define the cyclic group C = hgi, where
+g : (x, y) 7→ (µx, µ−1 y);
+then C acts semi-regularly on the points of Q+ (5, q) and stabilizes the disjoint totally
+isotropic planes π1 = {(x, 0) : x ∈ E ∗ } and π2 = {(0, y) : y ∈ E ∗ }.
+Below is a summary of the new examples of Cameron-Liebler line classes which
+are described in this chapter. Notice that here we consider the parameter of the line
+class to be smaller than that of its complement, and we take the line class to be
+disjoint from (π1 ∪ π2 ); thus a new example with parameter x described below also
+gives new line classes with parameter x + 1, x + 2, (q 2 + 1) − x, q 2 − x, and (q 2 − 1) − x.
+
+x
+
+q
+
+Aut(L)
+
+1 2
+(q − 1)
+2
+
+q ≡ 5 or 9 mod 12
+
+(Zq2 +q+1 × Z 1 (q−1) ) o Z3
+4
+
+and q < 200
+1
+(q + 1)2
+3
+
+q ≡ 2 mod 3
+
+Zq2 +q+1 o Z3
+
+and q < 150
+336
+
+q = 27
+
+(Zq2 +q+1 × Z2 ) o Z9
+
+495
+
+q = 32
+
+Zq2 +q+1 o Z15
+
+Table 4.1: Parameters and automorphism groups of the new examples of CameronLiebler line classes constructed.
+
+36
+
+4.1 New examples with parameter 12 (q 2 − 1)
+Here we describe a construction giving many new examples of tight sets in
+Q+ (5, q) having parameter 12 (q 2 − 1). This construction requires us to have q ≡
+5 or 9 mod 12, and has resulted in new tight sets for all such q < 200.
+4.1.1 The construction
+Let S = {x : x ∈ E ∗ | T (x) = 0}; then the orbits of C on the points of Q+ (5, q)
+are π1 = (1, 0)C , π2 = (0, 1)C , and (1, x)C for each x ∈ S. We also let the group
+H = hhi, where
+h : (x, y) 7→ (x, ω 4 y),
+act on the space, and put G = hC, Hi.
+Lemma 4.1 The group H defined above centralizes C, and intersects C trivially.
+Proof: To show that H centralizes C, we only need to show that g and h commute;
+we have that
+h(g((x, y))) = h((µx, µ−1 y)) = (µx, µ−1 ω 4 y) and
+g(h((x, y))) = g((x, ω 4 y))
+
+= (µx, µ−1 ω 4 y).
+
+Since the powers of µ are pairwise independent over F , it is clear that H ∩ C contains
+only the identity.
+Corollary 4.2 The group G defined above is equal to C × H, and so |G| = 41 (q −
+1)(q 2 + q + 1).
+Furthermore, it can be seen that G acts semiregularly on the points of Q+ (5, q)\(π1 ∪
+π2 ), as H acts semi-regularly on those points, and induces a semi-regular action on
+those orbits of C as well.
+
+37
+
+Let Sk be the subset of S containing the elements with logα (x) ≡ k mod 4 for
+0 ≤ k ≤ 3. For x ∈ S, put x̄ = {ω 4t x : 0 ≤ t < (q − 1)/4}; for shorthand we will
+write (1, x̄) = {(1, x0 ) : x0 ∈ x̄}. Now we define
+κ(x, y) := (1, x)⊥ ∩ (1, ȳ)C .
+In terms of the tactical decomposition induced by G on Q+ (5, q), κ(x, y) is the number
+of points in (1, ȳ)C collinear with any given point of (1, x̄)C . Thus κ(x0 , y 0 ) = κ(x, y)
+for all x0 ∈ x̄ and y 0 ∈ ȳ.
+Let A be the matrix obtained from the tactical decomposition induced by G on
+the collinearity matrix of Q+ (5, q) after throwing away the entries corresponding to
+points in π1 ∪ π2 . We use a specific ordering of the orbits of G to define A. Notice
+that S0 contains 14 (q 2 − 1) elements of E ∗ , and so contains q + 1 equivalence classes
+of the form x̄. Let x0 , . . ., xq be representatives from these q + 1 orbits. We order the
+orbits as
+(1, x̄0 )C , . . . , (1, x̄q )C , (1, ωx̄0 )C , . . . , (1, ωx̄q )C ,
+(1, ω 2 x̄0 )C , . . . , (1, ω 2 x̄q )C , (1, ω 3 x̄0 )C , . . . , (1, ω 3 x̄q )C .
+Now A can be described as follows:
+
+
+A A A A
+ 0 1 2 3
+
+
+ A3 A0 A1 A2 
+
+
+A=
+,
+
+
+ A2 A3 A0 A1 
+
+
+A1 A2 A3 A0
+
+where Ak = κ(xi , ω k xj ) 0≤i,j≤q for 0 ≤ k ≤ 3. This matrix is block-circulant, which
+allows us to apply the following result on eigenvectors of block-circulant matrices due
+to Garry Tee [30].
+Theorem 4.3 Let ζ be any fourth root of unity, and A be a block-circulant matrix
+as defined above, with blocks A0 , A1 , A2 , A3 each having size n/4. Take a vector
+n
+
+v ∈ R 4 . Then the vector
+w = [ v ζv ζ 2 v ζ 3 v ]
+38
+
+is an eigenvector of A for λ if and only if v is an eigenvector of A0 +ζA1 +ζ 2 A2 +ζ 3 a3
+for λ.
+We now investigate some properties of κ in order to better understand the structure of A.
+Lemma 4.4 For x, y ∈ S (not necessarily distinct), κ(x, y) = κ(y, x).
+Proof: This follows directly from Theorem 3.4, along with the fact that (1, x̄)C and
+(1, ȳ)C are the same size.
+Corollary 4.5 A is symmetric; thus A0 and A2 are symmetric, and A1 = AT3 .
+Lemma 4.6 For x, y ∈ S0 (not necessarily distinct), κ(x, ω k y) = κ(y, ω k x) for 0 ≤
+k ≤ 3.
+Proof:
+
+First we notice that hµi contains q 2 + q + 1 distinct elements of E ∗ , no
+
+two differing by a multiple in F . Thus, for any z ∈ E ∗ , there exists an integer
+0 ≤ j < q 2 + q + 1 such that µj = ω s z for some 0 ≤ s < (q − 1). Since µ = αq−1 and
+q ≡ 1 mod 4,
+logα (ω s z) = logα (µj ) = logα (αj(q−1) ) ≡ 0 mod 4.
+Now take x, y in S0 ; we have that
+κ(x, ω k y) =
+
+X
+
+|{i : 0 ≤ i < q 2 + q + 1| T (µi x + µ−i ω 4t ω k y) = 0}|.
+
+0≤t<(q−1)/4
+
+There exists (a unique) j with 0 ≤ j < q 2 + q + 1 such that µj = ω 4s x−1 y for some s
+(since logα (xy −1 ) ≡ 0 mod 4), and so
+µi+j x + µ−(i+j) ω 4t ω k y = µi ω 4s y + µ−i ω 4(t−s) ω k x.
+
+39
+
+From this we can see (by relabeling indices) that
+κ(x, ω k y) =
+
+X
+
+|{i : 0 ≤ i < q 2 + q + 1| T (µi x + µ−i ω 4t ω k y) = 0}|
+
+0≤t<(q−1)/4
+
+=
+
+X
+
+|{i : 0 ≤ i < q 2 + q + 1| T (µi ω 4s y + µ−i ω 4t ω k x) = 0}|
+
+0≤t<(q−1)/4
+
+= κ(ω 4s y, ω k x) = κ(y, ω k x).
+
+Lemma 4.7 For x, y ∈ S0 (not necessarily distinct), κ(x, ωy) = κ(x, ω 3 y).
+Proof: We have that κ(x, ω 3 y) = κ(ωx, ω 4 y) = κ(ωx, y) = κ(y, ωx) = κ(x, ωy).
+Corollary 4.8 A1 = A3 , and so all blocks of A are symmetric.
+The following two lemmas have been verified computationally. It seems reasonable
+to attempt to prove that they will hold true for all values of q ≡ 5 or 9 mod 12,
+although it is not clear why this would occur.
+Lemma 4.9 If q < 200, then for all x ∈ S0 , κ(x, x) − κ(x, ω 2 x) = −1.
+Proof: Computed with Magma, see Appendix B.
+Lemma 4.10 If x < 200, then for all x, y ∈ S0 with x 6= y, κ(x, y) − κ(x, ω 2 y) = ±q.
+Proof: Computed with Magma, see Appendix B.
+Lemma 4.11 If x < 200, then for x, y, z ∈ S0 , distinct, κ(x, y) − κ(x, ω 2 y) =
+κ(x, z) − κ(x, ω 2 z) if and only if κ(y, z) − κ(y, ω 2 z) = q.
+Proof: Computed with Magma, see Appendix B.
+Theorem 4.12 If q < 200 is a prime power congruent to either 5 or 9 mod 12, then
+there exists an x-tight set L in Q+ (5, q) with x = 21 (q 2 − 1) in PG(3, q) stabilized by
+a cyclic group of order q 2 + q + 1 acting semi-regularly on the points. We also have
+40
+
+that L is disjoint from a trivial 2-tight set consisting of a union of two skew totally
+isotropic planes.
+Proof: We have that i is a fourth root of unity. The matrix
+H = A0 + iA1 + i2 A2 + i3 A3 = A0 + iA1 − A2 − iA3 = A0 − A2
+has a nice form; all of the diagonal entries are −1, and all other entries are ±q.
+Furthermore, there is some partition of {x0 , . . . , xq }, into parts L1 and L2 such that
+Hij = q if and only if i 6= j and xi , xj are in the same part; say |L1 | = a and |L2 | = b,
+with a + b = q + 1. If we take K to be the adjacency matrix of the graph KL1 ⊕ KL2
+(where KL1 and KL2 are the complete graphs on the sets L1 and L2 , respectively) and
+K 0 be the adjacency matrix of the complement of this graph, then H = qK − qK 0 − I.
+We will form the vector v = χL1 − 21 j = 12 χL1 − 21 χL2 . Notice that (q2x−1) = 12 if we let
+2
+
+x = q 2−1 . Now we have that
+(χL1 − χL2 )H = (χL1 − χL2 )(qK − qK 0 − I)
+= ((a − 1)qχL1 − aqχL2 − χL1 ) − ((b − 1)qχL2 − bqχL1 − χL2 )
+= ((a + b − 1)q − 1) χL1 − ((a + b − 1)q − 1) χL2
+= (q 2 − 1)(χL1 − χL2 ),
+thus v is an eigenvector of H having the desired form. We can use v to construct an
+eigenvector of A in four different ways, namely
+±[ v −v −v
+±[ v
+
+v]
+
+v −v −v ]
+
+each of which in turn can be used to construct an eigenvector of the collinearity matrix
+M of Q+ (5, q) corresponding to a 21 (q 2 − 1)-tight set.
+4.1.2 Some details of these examples
+Our examples with parameter 12 (q 2 − 1) have a group isomorphic to Zq2 +q+1 ×
+Z 1 (q−1) acting on them, by construction. By observing details about the orbits used
+4
+
+41
+
+in the construction, we notice that these examples are also stabilized by Aut(Fq3 ),
+thus they are stabilized by a group isomorphic to (Zq2 +q+1 × Z 1 (q−1) ) o Z3 . For those
+4
+
+examples small enough to compute their full stabilizer in P ΓL(4, q), which are those
+with q ≤ 41, this is in fact the full group.
+We can also compute intersection numbers of these line classes in PG(3, q) with
+respect to planes and point stars of PG(3, q); this becomes prohibitively expensive,
+computationally, when q > 32. Here we include details for some small values of q,
+as well as q = 81; this special case was of particular interest, see Chapter 5, so a
+considerable amount of time was dedicated to computing these values.
+In this table, we include the intersection numbers with respect to planes of
+PG(3, q); the examples considered here are all isomorphic to their dual, and so have
+the same intersection numbers with the same multiplicities with respect to the point
+stars of PG(3, q).
+
+q
+
+x Intersection numbers, with multiplicity; we have r = q 2 + q + 1
+
+5
+
+12 0(1) , 6(r) , 12(2r) , 18(r) , 24(r)
+
+9
+
+40 0(1) , 30(4r) , 40(r) , 60(4r)
+
+17
+
+144 0(1) , 108(4r) , 126(4r) , 144(r) , 180(4r) , 198(4r)
+
+29
+
+420 0(1) , 330(7r) , 390(7r) , 420(r) , 480(7r) , 540(7r)
+
+81 3280 0(1) , 2952(40r) , 3280(r) , 3690(40r)
+Table 4.2: Intersection numbers of line classes with parameter 12 (q 2 − 1) with the
+planes of PG(3, q).
+
+The numbers in bold represent the intersection numbers for the plane corresponding
+to π1 in Q+ (5, q), which is disjoint from our line class, and the planes through the
+point which corresponds to π2 in Q+ (5, q), which shares 12 (q 2 − 1) lines with our line
+class. It is worth noting that the number of lines shared by each plane with the line
+42
+
+class is divisible by (q + 1). The multiplicities being divisible by q 2 + q + 1 is a side
+effect of C acting semi-regularly on the planes of PG(3, q) not corresponding to π1 .
+The new examples of tight sets in Q+ (5, q) give examples of two-intersection sets,
+two-weight codes, and strongly regular graphs, as detailed in Chapter 2. While there
+are tables of known strongly regular graphs, these examples on q 6 vertices are too
+large to appear. Furthermore, if there were known examples, checking isomorphism
+would most likely be unreasonable.
+4.2 New examples with parameter 13 (q + 1)2
+Here we give details on many new examples which have been constructed in
+joint work with Jan De Beule, Klaus Metsch, and Jeroen Demeyer, having parameter
+1
+(q + 1)2 .
+3
+
+These examples have been constructed for all values of q ≡ 2 mod 3
+
+which are computationally feasible. Unfortunately, in general these examples do not
+exhibit much symmetry; all of the examples found have C o Aut(Fq3 ) as their full
+stabilizing group. When q is prime, this does not give much to work with. These are
+found through more of a search than a construction; first we put together the tactical
+decomposition matrix for Q+ (5, q)\(π1 ∪π2 ) with respect to the group, then we search
+over the eigenspace for appropriate eigenvectors (see Appendix A for details about
+the algorithms used). With a small stabilizer, there are lots of orbits; for example,
+if q is prime, there are 31 (q 2 − 1) orbits to consider. As such, forming the matrix for
+the tactical decomposition is a large task. Furthermore, we do not currently have a
+good method for reducing the size of the eigenspace to search over, so finding these
+examples is computationally infeasible if the eigenspace of the tactical decomposition
+matrix is too large (12 dimensions starts to push the limits of our computing power).
+An important subcase of these examples occurs when q = 2e , where e > 1 and
+odd. In this case, we have a slightly larger stabilizing group to work with. These
+examples are also of particular interest since there is only one previously known
+Cameron-Liebler line class in PG(3, q) for q even (see Chapter 2 for this construc43
+
+tion). New examples with this parameter have been found for q ∈ {8, 32, 128}, as
+well as for odd primes q ≤ 100 which are congruent to 2 mod 3, and for q = 125. In
+all of the cases where it is feasible to compute the stabilizer group (q ≤ 32), we have
+that C o Aut(Fq3 ) is the full group. Below, we describe how some of these line classes
+intersect planes of PG(3, q). All of the examples considered below are isomorphic to
+their dual, and so have the same intersection numbers with the same multiplicities
+with respect to point stars of PG(3, q).
+q
+
+x Intersection numbers, with multiplicity; we have r = q 2 + q + 1
+
+5
+
+12 0(1) , 6(r) , 12(2r) , 18(r) , 24(r)
+
+8
+
+27 0(1) , 18(3r) , 27(r) , 36(3r) , 54(3r)
+
+11
+
+48 0(1) , 24(r) , 36(2r) , 48(4r) , 60(2r) , 72(r) , 96(r)
+
+17 108 0(1) , 72(3r) , 90(3r) , 108(4r) , 126(3r) , 144(3r) , 216(r)
+23 192 0(1) , 120(r) , 144(4r) , 168(3r) , 192(6r) , 216(3r) , 240(4r) , 264(r) , 384(r)
+32 363 0(1) , 264(5r) , 330(10r) , 363(r) , 396(10r) , 462(5r) , 726(r)
+Table 4.3: Intersection numbers of line classes with parameter 13 (q + 1)2 with the
+planes of PG(3, q).
+
+4.3 Some other new examples
+We also have a couple of other new examples which do not currently seem to fit
+into a nice grouping. These examples have been found by assuming a group acting
+on the points of Q+ (5, q) (usually a subgroup of NO+ (6,q) (C)), forming the orbits of
+Q+ (5, q) \ (π1 ∪ π2 ) and the associated matrix for the tactical decomposition, and
+searching over all possible parameters. The number of possible parameters can be
+very large, especially if the orbits are not all the same size. It was computationally
+feasible when q ≤ 23 to assume that the examples we were looking for admitted the
+44
+
+group C o Aut(Fq3 /Fq ) as a stabilizer, though these searches did not yield any new
+examples.
+For q = 27, the variation in the orbit sizes gives a large number of possible
+parameters, and there is a relatively large eigenspace to consider. Thus, considering
+a small stabilizing group was not feasible. By assuming the group C o Aut(Fq3 )
+stabilized the examples, we were able to find a new tight set with parameter 336.
+This example is also stabilized by the map (x, y) 7→ (x, −y), and so has full stabilizer
+isomorphic to (Zq2 +q+1 × Z2 ) o Z9 . Restricting our first search with C o Aut(Fq3 /Fq )
+by assuming our parameter was divisible by q + 1, we found no other new examples.
+With q = 32, all of the point orbits of the group C o Aut(Fq3 ) on Q+ (5, q) have
+the same size, so the search is feasible assuming this stabilizer. We are able to find
+two new examples having parameter 495, each having C o Aut(F323 /F2 ) as their full
+stabilizer. In this case, these two examples are isomorphic as tight sets, but not as
+Cameron-Liebler line classes. In PG(3, q), they are dual to one another.
+Below we detail how these examples intersect the planes of PG(3, q). Note that
+only the first example is self-dual; in this case, the intersection numbers and multiplicities for point stars of PG(3, q) are the same as for planes. For the two examples
+with q = 32, the plane intersection numbers of one example are the point star intersection numbers for the other, and vice-versa.
+q
+
+x Intersection numbers, with multiplicity; we have r = q 2 + q + 1
+
+27 336 0(1) , 252(6r) , 336(13r) , 420(6r) , 504(2r)
+32 495 0(1) , 330(r) , 396(5r) , 462(10r) , 495(r) , 528(5r) , 594(5r)
+32 495 0(1) , 396(10r) , 495(r) , 528(15r) , 660(6r)
+
+Table 4.4: Intersection numbers of some other new line classes.
+
+45
+
+5. Planar two-intersection sets
+A set of type (m, n) in a projective or affine plane is a set K of points such that
+every line of the plane contains either m or n points of K; we require that m < n,
+and we want both values to occur. For projective planes, there are many examples of
+these types of sets with q both even and odd, however the situation is quite different
+for affine planes. When q is even, we obtain a set of type (0, 2) in AG(2, q) from a
+hyperoval of the corresponding projective plane, and similarly a set of type (0, n) from
+a maximal arc of degree n. Examples of sets of type (m, n) in affine planes of odd
+order, on the other hand, are extremely scarce; the only previously known examples
+exist in affine planes of order 9 [28].
+Here we examine some combinatorial properties of these point sets in both affine
+and projective planes, and review the current state of the art for the affine situation.
+We then look at how affine sets of type (m, n) can be constructed from some of the
+Cameron-Liebler line classes found in Chapter 3.
+5.1 Projective examples
+We can deduce some information about sets of type (m, n) in projective planes
+through elementary counting.
+Lemma 5.1 Let K be a set of type (m, n) in a projective plane π of order q. Let tm
+and tn be the number of m-secants and n-secants to K, and let k = |K|; then
+tm + tn = q 2 + q + 1,
+
+(5.1)
+
+mtm + ntn = k(q + 1), and
+
+(5.2)
+
+m(m − 1)tm + n(n − 1)tn = k(k − 1).
+
+(5.3)
+
+Proof: Each of the q 2 + q + 1 lines in π is either a m-secant or an n-secant, giving
+us (5.1). Counting over all secants, tm meet m points of K, and tn meet n points of
+K; this counts each of the k points of K q + 1 times, giving (5.2). To obtain (5.3),
+we notice that each of the tm m-secants contains m(m − 1) ordered pairs of points in
+46
+
+K, and each of the tn n-secants contains n(n − 1) such pairs. Each of the k(k − 1)
+ordered pairs of points in K is counted once in this manner.
+Corollary 5.2 If we have a set K of type (m, n) in a projective plane of order q,
+then k = |K| must satisfy
+k 2 − k(q(n + m − 1) + n + m) + mn(q 2 + q + 1) = 0.
+
+(5.4)
+
+If we take a fixed point p ∈ K, and let ρm and ρn be the number of m-secants
+and n-secants through p, respectively, we see that
+ρm + ρn = q + 1 and
+(m − 1)ρm + (n − 1)ρn = k − 1.
+From this, we see that
+ρm = (n(q + 1) − k − q)/(n − m) and
+ρn = (k + q − m(q + 1))/(n − m),
+and so ρm and ρn do not depend on our choice of p. Likewise, if we take a fixed point
+q 6∈ K, and let σm and σn be the number of m-secants and n-secants through q, we
+see that
+σm + σn = q + 1 and
+mσm + nσn = k.
+Again, these values can be seen to be independent of our choice of q; we have that
+σm = (n(q + 1) − k)/(n − m) and
+σn = (k − m(q + 1))/(n − m).
+From these numbers we see that, given a set of type (m, n) in a projective plane of
+order q, we can construct three other related sets with two intersection numbers (for
+a proof, see [18]).
+47
+
+Theorem 5.3 Let K be a set of type (m, n) in a projective plane π of order q, with
+|K| = k.
+1. The complement of K is a set of type (q + 1 − n, q + 1 − m) in π containing
+q 2 + q + 1 − k points.
+2. The set of m-secants to K is a set of type (ρm , σm ) in the dual plane to π
+containing tm points.
+3. The set of n-secants to K is a set of type (ρm , σm ) in the dual plane to π containing tn points.
+Notice that ρn − σn = q/(n − m) and so it is necessary for n − m to divide q. If
+n − m = q, then K can be seen to be either the set of points on a common line, or
+the complement of this; the examples having n − m = 1 are dual to these, and we
+consider the examples in either of these situations to be trivial.
+One major class of examples are the sets of type (0, n). These examples are also
+known as maximal arcs of degree n, or as (qn − q + n, n)-arcs (as they necessarily
+contain qn − q + n points). The prototypical examples are given by hyperovals, which
+are sets of type (0, 2); other families of maximal arcs of degree larger than 2 have
+been described by Denniston [11], Thas [31] [32], and Mathon [21]. Maximal arcs of
+degree 2a are known to exist in PG(2, 2e ) for all pairs (a, e) with 0 < a < e, and it
+was proven by Ball, Blokhuis and Mazzoca [1] that there are no examples in PG(2, q)
+for odd q.
+5.2 Affine examples
+We will be concerned with sets of type (m, n) in affine planes. Through elementary
+counting, we get formulas very similar to those in Lemma 5.1, but giving different
+results.
+
+48
+
+Lemma 5.4 Let K be a set of type (m, n) in an affine plane π of order q. Let tm
+and tn be the number or m-secants and n-secants to K, and let k = |K|; then
+tm + tn = q 2 + q,
+mtm + ntn = k(q + 1), and
+m(m − 1)tm + n(n − 1)tn = k(k − 1).
+
+(5.5)
+(5.6)
+(5.7)
+
+These modified formulas lead to the following alternate version of Corollary 5.2.
+Corollary 5.5 If we have a set K of type (m, n) in an affine plane of order q, then
+k = |K| must satisfy
+k 2 − k(q(n + m − 1) + n + m) + mnq(q + 1) = 0.
+We again get constant values ρm and ρn for the number of m-secants and n-secants
+through a point in K, and σm and σn for the number of m-secants and n-secants
+through a point not in K, given by the formulas
+ρm = (n(q + 1) − k − q)/(n − m),
+ρn = (k + q − m(q + 1))/(n − m),
+σm = (n(q + 1) − k)/(n − m), and
+σn = (k − m(q + 1))/(n − m).
+This tells us that, as for the projective case, we must have n − m dividing q. However,
+since the dual of an affine plane is not again an affine plane, we do not have results
+about the m-secants or n-secants forming another planar set with two intersection
+numbers.
+There are very few known examples of sets of type (m, n) in affine planes. For
+planes of even order, we can obtain an example from a set of type (0, n) in a projective
+plane, by choosing an external line to the set as the line at infinity to form the affine
+plane. However, sets of this type do not exist in projective planes of odd order.
+49
+
+In affine planes of odd order, the only previously known examples of sets of type
+(m, n) are sets of type (3, 6) in planes of order 9. These sets were found through an
+exhaustive computer search, see [28], and examples were found in each of the four
+projective planes of order 9.
+The size k of a set of type (3, 6) in a plane of order 9 must satisfy
+k 2 − 81k + 1620 = 0
+which has solutions k1 = 36 and k2 = 45. The complement of a set of type (3, 6) in a
+plane of order 9 will again be a set of type (3, 6), and the complement of a set of size
+k1 will contain k2 points. The 45-sets of type (3, 6) have ρ3 = 2, ρ6 = 8, σ3 = 5, and
+σ6 = 5.
+5.3 Constructions from Cameron-Liebler line classes
+We now describe a method of constructing some of the known sets of type (3, 6)
+in AG(2, 9) starting with a Cameron-Liebler line class with parameter 40 in PG(3, 9).
+We then generalize this method to give a new example in AG(2, 81).
+5.3.1 A two-intersection set in AG(2, 9)
+Take a Cameron-Liebler line class L1 of parameter 40 in PG(3, 9), as constructed
+in the Chapter 4. This set of lines is disjoint from a trivial Cameron-Liebler line class
+with parameter 2, which we will consider to be star(p) ∪ line(π), where p is a point
+in PG(3, q) and π is a plane not containing p. This line class induces a symmetric
+tactical decomposition on PG(3, 9) having four classes of points and lines, as follows:
+the four line classes are
+1. star(p),
+2. line(π),
+3. L1 , and
+4. L2 = line(PG(3, q)) \ (line(π) ∪ star(p) ∪ L1 ).
+50
+
+Each point of PG(3, q) \ ({p} ∪ π) lies on either 30 or 60 lines of L1 (see Table 4.2),
+and so the four point classes of the tactical decomposition are
+1. {p},
+2. π,
+3. P1 = {u ∈ PG(3, q) : star(u) ∩ L1 = 30}, and
+4. P2 = {v ∈ PG(3, q) : star(v) ∩ L1 = 60}.
+The numbers of lines in each given line class through a fixed point in each given point
+class can be found in Table 5.1, and the numbers of points in each given point class
+on a fixed line in each given line class can be found in Table 5.2.
+star(p)
+
+line(π) L1
+
+L2
+
+{p}
+
+91
+
+0
+
+0
+
+0
+
+π
+
+1
+
+10
+
+40
+
+40
+
+P1
+
+1
+
+0
+
+30
+
+60
+
+P2
+
+1
+
+0
+
+60
+
+30
+
+Table 5.1: Lines per point for the symmetric tactical decomposition induced on
+PG(3, 9) by a Cameron-Liebler line class of parameter 40.
+
+star(p)
+
+line(π) L1
+
+L2
+
+{p}
+
+1
+
+0
+
+0
+
+0
+
+π
+
+1
+
+10
+
+1
+
+1
+
+P1
+
+4
+
+0
+
+3
+
+6
+
+P2
+
+4
+
+0
+
+6
+
+3
+
+Table 5.2: Points per line for the symmetric tactical decomposition induced on
+PG(3, 9) by a Cameron-Liebler line class of parameter 40.
+51
+
+Now, if we take a plane π 0 of PG(3, 9) not equal to π and not containing p,
+π 0 contains precisely one line of line(π) and no lines of star(p). Furthermore, π 0 will
+contain either 30 or 60 lines of L1 , and so 60 or 30 lines of L2 (see Table 4.2). Without
+loss of generality, we may assume that π 0 contains 30 lines of L1 and 60 lines of L2 .
+As for the various point classes, π 0 does not contain p, and contains 10 points of π,
+all on a common line. Under our assumptions, π 0 also contains 30 points of P1 and
+60 points of P2 . In fact, we have a symmetric tactical decomposition of π 0 having 3
+classes on points and lines induced by our tactical decomposition of the larger space.
+By taking π 0 ∩ π to be the line at infinity and removing it (along with all of its points)
+from π 0 , we obtain an affine plane AG(2, 9). All of the points of this affine plane are
+in P1 or P2 , and all of the lines are in L1 or L2 . It can be easily verified that π ∩ P1
+is a set of type (3, 6) in this plane containing 30 points. This set admits a stabilizer
+isomorphic to Z3 . As the sets of type (m, n) in AG(2, 9) were completely classified in
+[28], this set is not new.
+5.3.2 A new two-intersection set in AG(2, 81)
+We are also able to follow the above procedure with a Cameron-Liebler line class
+L1 of parameter 3280 in PG(3, 81) constructed as in Chapter 4. In this case, the
+line classes are formed as before. As for the point classes, each point of PG(3, 81)
+is on either 2952 lines of L1 , or on 3690 points of L1 . We define P1 to be the set
+of points on 2952 lines of L1 . These point and line classes give a symmetric tactical
+decomposition of PG(3, 81); the numbers of lines in each given line class through a
+fixed point in each given point class can be found in Table 5.3, and the numbers of
+points in each given point class on a fixed line in each given line class can be found
+in Table 5.4.
+We let π 0 be a plane of PG(3, 81) not equal to π, and not containing p. Then π 0
+contains one line of line(π) and no lines of star(p). Also, π 0 will contain either 2952
+lines of L1 or 3690 lines of L1 (see Table 4.2); without loss of generality, assume π 0
+52
+
+star(p)
+
+line(π)
+
+L1
+
+L2
+
+{p}
+
+6643
+
+0
+
+0
+
+0
+
+π
+
+1
+
+82
+
+3280
+
+3280
+
+P1
+
+1
+
+0
+
+2952 3690
+
+P2
+
+1
+
+0
+
+3690 2952
+
+Table 5.3: Lines per point for the symmetric tactical decomposition induced on
+PG(3, 81) by a Cameron-Liebler line class of parameter 3280.
+star(p)
+
+line(π) L1
+
+L2
+
+{p}
+
+1
+
+0
+
+0
+
+0
+
+π
+
+1
+
+82
+
+1
+
+1
+
+P1
+
+40
+
+0
+
+36
+
+45
+
+P2
+
+40
+
+0
+
+45
+
+36
+
+Table 5.4: Points per line for the symmetric tactical decomposition induced on
+PG(3, 81) by a Cameron-Liebler line class of parameter 3280.
+contains 2952 lines of L1 . The point set of π 0 is again disjoint from {p}, and contains
+82 points of π, all on a common line. By taking this line, which is π 0 ∩ π, to be the
+line at infinity and removing it along with all of its points from π 0 , we obtain an affine
+plane AG(2, 81). All of the points of this affine plane are in P1 or P2 , and all of the
+lines are in L1 or L2 . It is clear that P1 is a set of type (36, 45) containing 2952
+points. There are no previously known examples of sets of type (m, n) in AG(2, 81),
+so this example is new. Using Magma, the stabilizer of this set is computed and is
+isomorphic to Z6 .
+5.3.3 A family of examples in AG(2, 32e )?
+The combinatorics of our Cameron-Liebler line classes of parameter 12 (q 2 − 1)
+seem to be especially nice over fields of order 32e , inducing a symmetric tactical
+decomposition on the space having four classes of lines and of points. A future
+53
+
+direction of research related to this observation is to focus on proving the existence
+of an infinite family of Cameron-Liebler line classes having this parameter in the
+specific case where q = 32e , and examining the intersection numbers with respect
+to the planes and point stars of PG(3, q). If these line classes always induce such a
+tactical decomposition, with one of the classes being a plane and another a point star,
+then we will be able to construct an infinite family of sets of type (m, n) in AG(2, 32e ).
+Assume we have a Cameron-Liebler line class L1 with parameter 12 (36e − 1) in
+PG(3, 32e ) which is disjoint from a trivial Cameron-Liebler line class star(p) ∪ line(π)
+with parameter 2 (so p 6∈ π), and that this line class induces a symmetric tactical
+decomposition of PG(3, q) as above having point classes {p}, π, P1 , P2 , and line
+classes star(p), line(π), L1 , L2 . Take a plane π 0 distinct from π and not containing p.
+The points in the affine plane π 0 \ (π 0 ∩ π) are all in P1 or P2 , and the lines are all in
+L1 or L2 . If we let K = P1 ∩ π 0 , then the lines of the affine plane have precisely two
+intersection numbers with K depending on whether they are in L1 or L2 . Without
+loss of generality we will assume that each line of L1 ∩ star(π 0 ) meets m points of K.
+Let A and B be such that each point in P1 is on A lines of L1 and B lines of L2 ; thus
+each point in P2 is on B lines of L1 and A lines of L2 .
+The most likely possibility for n − m, and the situation for our earlier examples,
+is that n − m = 3e . Assume that this is the case, so that n = m + 3e . By Definition
+2.1, we have
+1 6e
+(3 − 1) + (32e + 1)ρm = |L1 ∩ π 0 | + A and
+2
+1 6e
+(3 − 1) + (32e + 1)σm = |L2 ∩ π 0 | + A,
+2
+by applying the result to L1 using the incident point-plane pair (u, π 0 ) with u ∈ P1 ,
+and to L2 using the incident point-plane pair (v, π 0 ) with v ∈ P2 . Since σm −ρm = 3e ,
+we see that
+|L2 ∩ π 0 | − |L1 ∩ π 0 | = (32e + 1)(σ − ρ) = (32e + 1)3e
+54
+
+which, along with the fact that
+|L2 ∩ π 0 | + |L1 ∩ π 0 | = 34e + 32e = (32e + 1)32e ,
+tells us that
+1
+|L1 ∩ π 0 | = (32e − 3e )(32e + 1) and
+2
+1
+|L2 ∩ π 0 | = (32e + 3e )(32e + 1).
+2
+This allows us to solve for
+1
+m = (32e − 3e ) and
+2
+1
+n = (32e + 3e ).
+2
+Conjecture 5.6 For any e ≥ 1, there exist sets of type ( 12 (32e − 3e ), 21 (32e + 3e )) in
+AG(2, 32e ).
+Our hope is that, in the future, we will be able to prove that we have an infinite
+family of Cameron-Liebler line classes in PG(3, 32e ) which induce tactical decompositions of the space, allowing us to show the existence of these two-intersection sets.
+
+55
+
+APPENDIX A. Algorithms
+Here we detail some of the algorithms that facilitate our findings.
+A.1 CLaut Matrix
+• We have
+– C is our cyclic group of order q 2 + q + 1 whose orbits on Q+ (5, q) \ (π1 ∪ π2 )
+are represented by elements of OREP= {x : x ∈ F∗q3 | T (x) = 0} (considered
+as an ordered set for consistency).
+– Z 1 = Aut(Fq3 /Fp ) and Z 2 = F∗q ; these groups, considered on Q+ (5, q),
+normalize C, so we only consider their action on OREP). Z 1 is assumed to
+stabilize our tight set but Z 2 is not.
+– XBLOCK and XO are the orbits of Z 1 and Z 2 , respectively; the elements of
+each orbit are also ordered.
+• Want to store, for each x ∈OREP, indexed pairs <i 1 , j 1 > and <i 2 , j 2 > so that
+x =XBLOCK[i 1 ][j 1 ]=XO[i 2 ][j 2 ].
+• We now form a set R such that, for each x ∈OREP, we have a unique r ∈R such
+k
+
+that ω i rp = x for some i, k.
+• Form the structure S = [sr ], where sr = [|(1, r)⊥ ∩ (1, x)C | : x ∈OREP].
+• Form the array O1P , where O1P [i ][j ] =k, where k is such that ω j ri ∈XBLOCK[k ].
+• Each row and column of our matrix A corresponds to an orbit on Q+ (5, q) \
+(π1 ∪ π2 ) under G =<C , Z 1 >. We consider them to be ordered according to
+the ordering of the orbits XBLOCK of Z 1 . We find Aij as follows:
+56
+
+– Let a, b be such that ω a rb ∈Z 1 [i ].
+– Then Aij is formed by summing over srb [k] as k ranges over the values
+satisfying O1P [a ][k ]= j.
+In other words, for each Z 1 [i ], we can find an x in Z 1 [i ], an r in R , and an integer
+a such that x = ω a r. We know how many elements of (1, y)C are collinear with (1, r),
+so we consider how the map y 7→ ω a y on OREP permutes the associated orbits of C ,
+and consider which of these orbits have their representatives in Z 1 [j ], and add them
+up.
+
+57
+
+APPENDIX B. Programs
+We have structured the code to examine tight sets of Q+ (5, q) in a modular
+fashion. That is, we have a shell program that contains the parameters we may wish
+to modify, and from there we load the files containing specific methods, and then
+call the specific functions we are interested in. Here is the code for our basic shell
+program; we comment out any parts we are not interested in before submitting the
+job to the cluster. Any restrictions for the parameters, either from the requirements
+of the algorithms or for the sake of computational speed, will be mentioned when we
+discuss the individual pieces of the code.
+B.1 CLshell.mgm
+We have variables p, h, and t which can be modified; p does not need to be prime.
+The idea is that we will have q = ph , and /Au(Fp3 h /Fp ) will be assumed to act on a
+t-tight set found by the search. We usually define t in terms of q, but we must take
+care that t is an integer.
+p := 81 ;
+h := 1 ;
+
+CLpreamble.mgm sets up our basic infrastructure.
+load “CLpreamble.mgm” ;
+t := RATIONALS() ! (1/2)∗(q 2 −1) ;
+
+CLaut.mgm holds the basic search algorithm; when h = 1, it will find any of our
+examples having parameter t, although it is very slow. Using larger values of h (while
+leaving q fixed) makes things much faster, but will only find examples stabilized by
+this larger group.
+load “CLaut.mgm” ;
+FindL (t , ∼L ) ;
+
+58
+
+CLbcirc.mgm is specialized for h = 1, p ≡ 1 mod 4, and t = (1/2)(q 2 − 1). It is very
+fast and memory efficient.
+load “CLbcirc.mgm” ;
+
+We have that L contains the set of orbit representatives for each tight set found.
+print “There were”, #L,
+“line classes found with parameter”, t ;
+
+CLvspace.mgm contains definitions for the vector spaces V = E 2 , W = F 6 , and the
+map φ : V → W . This map uses a basis for W which gives the standard orthogonal
+form. The vector space U = F 4 is also defined, along with maps δ : U → W and
+γ : W → U which map a point to a line of PG(3, q) via the Klein correspondence.
+load “CLvspace.mgm” ;
+
+CLpg3q.mgm defines the function LU (), which maps a set of trace zero elements of E ∗
+to the set of lines of PG(3, q) corresponding to their orbits under C. Also defines the
+groups GL = P ΓL(4, q) and CU ≃ C acting on lines of PG(3, q).
+load “CLpg3q.mgm” ;
+S := STABILIZER(GL, LU (L [1])) ;
+print “The stabilizer of L is as follows:\n”, S ;
+
+CLint.mgm is used to compute intersection numbers. The orbit representatives are
+expanded to the full pointset throuth LW (), and intersection numbers with stars and
+planes are computed using intPlane () and intStar (), respectively.
+load “CLint.mgm” ;
+LL := LW (L [1]) ;
+print “The intersection numbers (with multiplicity) of L
+
+with point stars of the space are as follows:\n”,
+intStar (LL ) ;
+print “The intersection numbers with respect to
+
+59
+
+planes of the space are as follows:\n”,
+intPlane (LL ) ;
+
+CLint81.mgm gives an alternate way to compute intersection numbers. It is much
+slower, but more memory efficient. We use it for the case where p = 81, since the
+computations are impossible otherwise.
+load “CL81int.mgm” ;
+print “The intersection numbers (with multiplicity) of L
+
+with point stars of the space are as follows:\n”,
+intStar (LW (L [1])) ;
+print “The intersection numbers with respect to
+
+planes of the space are as follows:\n”,
+intStar (LWd (L [1])) ;
+
+MNset.mgm will give the intersection of the set in PG(3, q) with a plane piPrime
+as described in Chapter 5. The set K will also be given, which should be a twointersection set of AG(2, q) when q = 32e .
+load “MNsetTH2.mgm” ;
+K := MN (L [1]) ;
+S := KStab (K ) ;
+print “The stabilizer of K is as follows:\n”, S ;
+
+B.2 CLpreamble.mgm
+This code is required for everything that follows.
+We let F = Fq and E = Fq3 , with primitive elements ω and α, respectively, and
+view V as E 2 , with bilinear form (x, y) 7→ T (xy), where T = Tr(E/F ).
+q := p h ;
+
+λ := (q 2 −1) ;
+60
+
+F <ω> := FINITEFIELD(q ) ;
+if not ISPRIMITIVE(ω) then
+
+ω := PRIMITIVEELEMENT(F ) ;
+end if ;
+E <α> := ext<F |3> ;
+T := func<x | TRACE(E ! x , F )> ;
+
+It is useful to have these ordered. This ordering makes Fstar [i ]= ω (i+1) , likewise
+Estar [i ]= α(i+1)
+Fstar := {@ ω i : i in [0. . q −2]@} ;
+Estar := {@ α i : i in [0. . q 3 −2]@} ;
+
+µ is a element of E with order r = q 2 + q + 1.
+µ := α (q −1) ;
+r := q 2 +q +1 ;
+ORep is the set of nonzero elements with trace 0; fills the role of S in the thesis.
+ORep := {@ x : x in Estar | T (x ) eq 0 @} ;
+L is a placeholder sequence; it will contain subsets of ORep corresponding to t-tight
+
+sets of the quadric.
+L := [POWERSET(ORep )|] ;
+
+Instead of defining our cyclic group acting on V = E 2 , we define C to be a permutation
+group on Estar , generated by C .1: x 7→ µ ∗ x.
+C := PERMUTATIONGROUP<Estar | [µ∗x : x in Estar ]> ;
+
+We define the group Z 1 = Aut(E/Fp ); to save memory, we define this group acting on
+just the trace zero elements ORep ⊂ Estar . This requires some consideration to the
+order in which we apply groups to look at orbits.
+Gr := SYM(ORep ) ;
+Z 1 := sub<Gr | [x p : x in ORep ]> ;
+
+61
+
+o := Z 1 .1 ;
+
+The group Z 2 generated by z : x 7→ ω ∗ x permutes the orbits of C ; the orbits of
+this group on the trace zero elements of Estar are used to efficiently form the tactical
+decomposition.
+Z 2 := sub<Gr | [ω∗x : x in ORep ]> ;
+z := Z 2 .1 ;
+
+B.3 CLaut.mgm
+The method used here is the most general search technique. Forming the matrix
+for the tactical decomposition can be very computationally expensive.
+Xblock := ORBITS(Z 1 ) ;
+XO := ORBITS(Z 2 ) ;
+n := #Xblock ;
+
+The following record format is used to keep track of important information about the
+trace zero elements of Estar , such as their location in the cycles induced by specific
+group elements on representative trace zero elements. See Appendix A for details.
+TZERO := recformat
+
+<rep : ORep,
+O 1 : car<{i : i in [1..#Xblock ]}, {j : j in [1. . (3∗h )]}>,
+O 2 : car<{i : i in [1..#XO ]}, {j : j in [1. . (q −1)]}>> ;
+TZ := [rec<TZERO | rep := ORep [i ]> : i in [1..#ORep ]] ;
+for i in [1..#Xblock ] do
+for j in [1..#Xblock [i ]] do
+TZ [INDEX(ORep, Xblock [i ][j ])]`O 1 := <i , j > ;
+end for ;
+end for ;
+for i in [1..#XO ] do
+
+62
+
+for j in [1..#XO [i ]] do
+TZ [INDEX(ORep, XO [i ][j ])]`O 2 := <i , j > ;
+end for ;
+end for ;
+
+It is efficient to sort the records according to the size of the orbit of the trace zero
+element under Z 1 ; we maintain separate sequences of the trace zero elements, and the
+records associated with them, each in the same order. The memory used to store this
+redundant information is made up for in the time saved accessing the information.
+forward m ;
+SORT(∼TZ, func<x , y | #Xblock [x `O 1 [1]] − #Xblock [y `O 1 [1]]>, ∼m ) ;
+ORep := {@ ORep [i m ] : i in [1..#ORep ]@} ;
+
+For details on the formation of A, see Appendix A.
+O2block := {@{@ TZ [j ]`O 1 [1]
+
+: j in [INDEX(ORep, x ) : x in XO [TZ [i ]`O 2 [1]]]@}
+: i in [1..#ORep ] @} ;
+R := {@ INDEX(ORep, Xblock [O2block [i ][1]][1]) : i in [1..#O2block ]@} ;
+Cy := [[TRACE(E ! x , F ) : x in CYCLE(C .1, XO [i ][1])] : i in [1..#XO ]] ;
+yC := [ROTATE(REVERSE(Cy [i ]), 1): i in [1..#Cy ]] ;
+OO2 := [[Fstar [x [2]]∗yC [x [1]][j ] : j in [1..#Cy [x [1]]]]
+where x := TZ [R [i ]]`O 2 : i in [1..#R ]] ;
+M2 := func<i , j | #{k : k in [1. . r ]
+
+| OO2[i ][k ] + Fstar [x [2]]∗Cy [x [1]][k ] eq 0
+where x := TZ [j ]`O 2 }> ;
+S := [POWERSEQUENCE(RATIONALS())| ] ;
+for i in [1..#R ] do
+s := [M2 (i , j ) : j in [1..#ORep ]] ;
+APPEND(∼S, s ) ;
+
+63
+
+end for ;
+O1P := [ [TZ [INDEX(ORep, x ∗ORep [j ])]`O 1 [1]: j in [1..#ORep ]]: x in Fstar ] ;
+M := function(i , j )
+d := exists(k , s )
+
+{<m, n > : m in [1..#R ], n in [1..#Fstar ]
+| TZ [INDEX(ORep, ORep [R [m ]]∗Fstar [n ])]`O 1 [1] eq i } ;
+return &+[ S [k ][x ] : x in [1..#O1P [s ]] | O1P [s ][x ] eq j ] ;
+end function ;
+A := SYMMETRICMATRIX(RATIONALS(), &cat [[M (i , j ) :i in [1. . j ]] : j in [1. . n ]])
+
+− SCALARMATRIX(RATIONALS(), n, 1) ;
+This loop adjusts the values of the matrix if the orbits are not all the same size, which
+occurs when q ≡ 0 mod 3 or when 3 divides h.
+s := [#Xblock [i ] : i in [1..#Xblock ]] ;
+for i in [1. . (n −1)] do
+for j in [(i +1). . n ] do
+A [i , j ] := A [i , j ]/(s [j ]/s [i ]) ;
+end for ;
+end for ;
+
+We now find the eigenspace for λ, and define a function FindL () which will search for
+a tight set with a given parameter t and return the sets of orbit representatives (trace
+zero elements of Estar ) corresponding to any tight sets found.
+Ba := BASIS(EIGENSPACE(A, λ)) ;
+FindL := procedure(t , ∼L )
+
+ρ := RATIONALS() ! t /(q 2 −1) ;
+e := (1−ρ) ;
+f := −ρ ;
+
+64
+
+Since the basis vectors for the eigenspace for λ are normalized, a vector with all entries
+equal to e or f must be a linear combination of these basis vectors with all weights
+equal to e or f ; we search over all such linear combinations for tight sets.
+for c in CARTESIANPOWER({0, 1}, #Ba ) do
+s := [ (c [i ] eq 1) select e else f : i in [1..#Ba ]] ;
+v := &+[s [i ] ∗ Ba [i ] : i in [1..#Ba ]] ;
+if forall{i :i in [1. . n ] | v [i ] in {e, f }} then
+APPEND(∼L, &join{Xblock [i ]: i in [1. . n ] | v [i ] eq e }) ;
+print v ;
+end if ;
+end for ;
+end procedure ;
+
+B.4 CLbcirc.mgm
+This code searches for tight sets of Q+ (5, q) as described in Chapter 4 when
+q ≡ 1 mod 4, by forming a block circulant matrix for the tactical decomposition. The
+requirements for the parameters in the shell are as follows:
+p ≡ 1 mod 4,
+e = 1, and
+t = Rationals((1/2) ∗ (q 2 − 1)).
+We must also have loaded the CLpreamble.mgm file.
+We define the subgroup Z 3 = hz 4 i ≤Z 2 ; groups are defined to act on the trace
+zero elements of E to save memory.
+Z 3 := sub<Z 2 | z 4 > ;
+Xblock contains the orbits on the trace zero elements under h Z 1 , Z 3 i. We order
+
+these orbits according to whether logα x ≡ 0, 1, 2, 3 mod 4, as described in Chapter 4.
+65
+
+This way, XO [i ][k ] is the orbit given by ω (k−1) ∗ XO [i ][1] for 1 ≤ k ≤ 4, where XO [i ][1]
+is an orbit containing elements with logα x ≡ 0 mod 4.
+Xblock := ORBITS(sub<Gr | Z 1 , Z 3 >) ;
+n := #Xblock ;
+SORT(∼Xblock, func<x , y | #x − #y >) ;
+SORT(∼Xblock, func<x , y | (LOG(x [1]) mod 4) − (LOG(y [1]) mod 4)>) ;
+XO := {@ Xblock [i ] Z 2 : i in [1. . n ]@} ;
+n := n div 4 ;
+
+The following algorithm is used to generate the matrix corresponding to the tactical
+decomposition of Q+ (5, q) induced by the group h C , Z 1 , Z 3 i; see the details in
+Appendix A.
+Cy := [[[TRACE(E ! x , F ) : x in CYCLE(C .1, y )] :
+y in XO [i ][1]] : i in [1..#XO ]] ;
+OO2 := [ROTATE(REVERSE(Cy [i ][1]), 1) : i in [1. . n ]] ;
+M := func<i , j , k | &+[#{z : z in [1. . r ]
+
+| OO2[i ][z ] + Fstar [k ]∗Cy [j ][x ][z ] eq 0}
+: x in [1..#Cy [j ]] ] > ;
+Ablock := [ SYMMETRICMATRIX
+
+(RATIONALS(), &cat [[M (i , j , k ): i in [1. . j ]] : j in [1. . n ]])
+: k in [1. . 3] ] ;
+if ((q mod 3) eq 0) then
+s := 3 ;
+for i in [1. . 3] do
+for j in [2. . n ] do
+Ablock [i ][1, j ] := Ablock [i ][1, j ]/s ;
+end for ;
+end for ;
+
+66
+
+end if ;
+Ablock [1] := Ablock [1] − SCALARMATRIX(RATIONALS(), n, 1) ;
+Ablock [4] := Ablock [2] ;
+
+The eigenvectors of the block symmetric matrix are now constructed over the cyclotomic field R [ζ] :=Q[i]. We are only interested in real valued eigenvectors. For
+these examples, for all values of q which are feasible computationally, we get a onedimensional eigenspace of H [1] = Ablock [1]−Ablock [3], giving eigenvectors which correspond to (1/2)(q 2 − 1)-tight sets (in essentially four equivalent ways).
+R <ζ> := CYCLOTOMICFIELD(4) ;
+H := [&+[(ζ j ) (i −1) ∗ Ablock [i ] : i in [1. . 4]]: j in [1. . 4]] ;
+H [1] ;
+v := BASIS(EIGENSPACE(H [1], (q 2 −1)))[1] ;
+A := HORIZONTALJOIN([VERTICALJOIN([Ablock [1 + ((i −j ) mod 4)]
+
+: i in [0. . 3]]) : j in [0. . 3]]) ;
+This loop puts together a set of the orbit representatives for each of the four t-tight
+sets. (Need some explanation of the method, which is based on conjecture.) The
+sequence L consists of a sequence of sets of orbit representatives, each corresponding
+to a t-tight set.
+ρ := RATIONALS() ! t /(q 2 −1) ;
+e := (1−ρ) ;
+f := −ρ ;
+Sp := &cat ([[<j , k > : k in [1. . n ]]: j in [1. . 4]]) ;
+v := VECTOR([RATIONALS() | (INTEGERS() ! Ablock [2][i , 1] mod 2) − ρ
+
+: i in [1. . n ]]) ;
+for c in CARTESIANPOWER({1, 2}, 2) do
+u := VECTOR(&cat ([ ELTSEQ(((−1) c [1] )∗v ),
+
+67
+
+ELTSEQ(((−1) c [2] )∗v ),
+ELTSEQ(((−1) (c [1]+1) )∗v ),
+ELTSEQ(((−1) (c [2]+1) )∗v )])) ;
+if (u ∗A eq λ∗u ) then
+APPEND(∼L, &join{XO [Sp [i ][2]][Sp [i ][1]]
+
+: i in [1..#Xblock ] | u [i ] eq e }) ;
+print u ;
+end if ;
+end for ;
+
+B.5 CLvspace.mgm
+This code includes definitions of various vector spaces, as well as maps to implement the Klein correspondence. It is required for all of the code in the proceeding
+sections.
+We begin by defining our vector spaces V and W , and our bilinear form.
+V := VECTORSPACE(E , 2) ;
+W , φ := VECTORSPACE(V , F ) ;
+B := func<u, v | T (u [1]∗v [2]) + T (u [2]∗v [1])> ;
+Q := func<v | T (v [1]∗v [2])> ;
+BW := func<u, v | B ((φ −1 )(u ), (φ −1 )(v ))> ;
+QW := func<v | Q ((φ −1 )(v ))> ;
+OForm := MATRIX(F , [[BW (BASIS(W )[i ], BASIS(W )[j ])
+
+: i in [1. . 6]]: j in [1. . 6]]) ;
+We now find a basis for W under which we can use the standard Plucker coordinates
+for the Klein correspondence.
+Ba := [BASIS(W )[1]] ;
+
+68
+
+Ba := APPEND(Ba, a ) where a := rep{x : x in W
+
+| QW (x ) eq 0 and BW (Ba [1], x ) ne 0} ;
+for i in [1. . 3] do
+Ba [2∗i −1] := (BW (Ba [2∗i −1], Ba [2∗i ])) (−1) ∗Ba [2∗i −1] ;
+Ba [2∗i ] := QW (Ba [2∗i ])∗Ba [2∗i −1] + Ba [2∗i ] ;
+if (i ne 3) then
+Ba := APPEND(Ba, a )
+where a := rep{x : x in NULLSPACE
+
+(OForm ∗TRANSPOSE(MATRIX([Ba [k ] : k in [1. . 2∗i ]])))
+| x ne 0 and QW (x ) eq 0} ;
+Ba := APPEND(Ba, a )
+where a := rep{x : x in NULLSPACE
+
+(OForm ∗TRANSPOSE(MATRIX([Ba [k ] : k in [1. . 2∗i ]])))
+| x ne 0 and QW (x ) eq 0
+and BW (Ba [2∗i +1], x ) ne 0} ;
+end if ;
+end for ;
+Ba := [Ba [1], Ba [3], Ba [5], Ba [6], Ba [4], Ba [2]] ;
+WBa := (MATRIX(F , 6, 6, Ba )) (−1) ;
+
+We redefine φ to map V → W in such a way that we can use the standard orthogonal
+form for the quadric.
+φ := map<V → W | v 7→ φ(v )∗WBa, w 7→ (φ −1 )(w ∗WBa −1 )> ;
+WForm := MATRIX(F , [[BW (Ba [i ], Ba [j ]): i in [1. . 6]] : j in [1. . 6]]) ;
+BW := func<u, v | B ((φ −1 )(u ), (φ −1 )(v ))> ;
+QW := func<v | Q ((φ −1 )(v ))> ;
+
+We now define the vector space U which will underlie PG(3, q); δ : U → W and
+γ : W → U give the Klein correspondence.
+69
+
+U := VECTORSPACE(F , 4) ;
+
+δ := func<x | ROWSPACE(MATRIX(F , 4, 4, [[ 0, x [1], x [2], x [3]],
+[−x [1], 0, x [4], −x [5]],
+[−x [2], −x [4], 0, x [6]],
+[−x [3], x [5], −x [6], 0]]))> ;
+pK := func<line, j , k | DETERMINANT(MATRIX(F , 2, 2,
+
+[[BASIS(line )[1][j +1], BASIS(line )[1][k +1]],
+[BASIS(line )[2][j +1], BASIS(line )[2][k +1]]]))> ;
+γ := func<line | BASIS(sub<W |
+[pK(line, 0, 1), pK(line, 0, 2), pK(line, 0, 3),
+pK(line, 1, 2), pK(line, 3, 1), pK(line, 2, 3)]>)[1]> ;
+
+B.6 CLpg3q.mgm
+This code requires CLvspace.mgm in order to run.
+We set up the group acting on PG(3, q), and it’s action on the lines.
+G, P := PGAMMAL(U ) ;
+PointsU := func<line |
+
+{INDEX(P , NORMALIZE(BASIS(line )[2]))} join
+{INDEX(P , NORMALIZE(BASIS(line )[1] + x ∗BASIS(line )[2]))
+: x in F }> ;
+Lines := PointsU (sub<U | P [1], P [2]>) G ;
+Lines := GSET(G, Lines ) ;
+
+ρ , GL := ACTION(G, Lines ) ;
+Here we define the action of our cyclic group on PG(3, q).
+CU := (ρ −1 )(sub<GL | [PointsU (δ(φ(V !
+
+[ v [1] ne 0 select v [1] C .1 else 0,
+v [2] ne 0 select v [2] C .−1 else 0])))
+
+70
+
+where v is (φ −1 )(γ(sub<U | P [l [1]], P [l [2]]>))
+where l is rep{<a, b > : a, b in Lines [i ] | a ne b }
+
+: i in [1..#Lines ]]>) ;
+The function LU () maps our orbit representatives to a set of lines in PG(3, q).
+LU := func<L | &join{@ (PointsU (δ(φ(V ! [1, x ])))) CU : x in L @} > ;
+
+B.7 CLint.mgm
+This code requires CLvspace.mgm in order to run.
+H , N := PGOPLUS(W ) ;
+Hprime := SUBGROUPS(H : INDEXEQUAL := 2)[1]`subgroup ;
+CW := sub<H | [INDEX(N , NORMALIZE(φ(V ! [µ∗z [1], (µ −1 )∗z [2]])))
+where z is (φ −1 )(x ) : x in N ]> ;
+LW := func< L | &join{ INDEX(N , NORMALIZE(φ(V ! [1, x ]))) CW : x in L }> ;
+intStar := function(WCL )
+
+π1 := { INDEX(N , NORMALIZE(φ(V ! [x , 0]))) : x in Estar } ;
+Stars := π1 Hprime ;
+return {∗ #(WCL meet π) : π in Stars ∗} ;
+end function ;
+intPlane := function(WCL )
+
+π2 := { INDEX(N , NORMALIZE(φ(V ! [0, y ]))) : y in Estar } ;
+Planes := π2 Hprime ;
+return {∗ #(WCL meet π) : π in Planes ∗} ;
+end function ;
+
+B.8 CL81int.mgm
+
+71
+
+This code requires CLvspace.mgm in order to run.
+G, P := PGAMMAL(U ) ;
+aC := [µ k : k in [1. . r ]] ;
+Ca := REVERSE(aC ) ;
+ROTATE(∼aC, 1) ;
+CW := func<x | {@ V ! [aC [i ], Ca [i ] ∗x ] : i in [1. . r ] @} > ;
+ULines := PARENT(δ(φ(V ! [1, ORep [1]])∗WBa )) ;
+LW := function(LRep )
+LL := [ ULines |] ;
+for x in LRep do
+for v in CW (x ) do
+APPEND(∼LL, δ(φ(v ))) ;
+end for ;
+end for ;
+return LL ;
+end function ;
+LWd := function(LRep )
+LL := [ ULines |] ;
+for x in LRep do
+for v in CW (x ) do
+APPEND(∼LL, δ(φ(V ! [v [2], v [1]]))) ;
+end for ;
+end for ;
+return LL ;
+end function ;
+
+72
+
+intStar := function(UCL )
+INT := {∗ INTEGERS()| ∗} ;
+for x in P do
+xINT := #{v : v in UCL | x in v } ;
+INCLUDE(∼INT, xINT ) ;
+end for ;
+return INT ;
+end function ;
+intPlane := function(UCL )
+INT := {∗ INTEGERS()| ∗} ;
+NV := [NULLSPACE(TRANSPOSE(MATRIX([BASIS(v )[1], BASIS(v )[2]])))
+
+: v in UCL ] ;
+for x in P do
+xINT := #{i : i in [1..#NV] | x in NV[i ]} ;
+INCLUDE(∼INT, xINT ) ;
+end for ;
+return INT ;
+end function ;
+
+B.9 MNset.mgm
+This code requires CLvspace.mgm in order to run.
+aC := [µ k : k in [1. . r ]] ;
+Ca := REVERSE(aC ) ;
+ROTATE(∼aC, 1) ;
+CW := func<x | {@ φ(V ! [aC [i ], Ca [i ] ∗x ]) : i in [1. . r ] @} > ;
+ULines := PARENT(δ(φ(V ! [1, ORep [1]])∗WBa )) ;
+
+73
+
+π := NULLSPACE(TRANSPOSE(MATRIX(U ! [1, 0, 0, 0]))) ;
+piW := sub<W | γ(sub<U | BASIS(π)[1], BASIS(π)[2]>),
+
+γ(sub<U | BASIS(π)[1], BASIS(π)[3]>),
+γ(sub<U | BASIS(π)[2], BASIS(π)[3]>)> ;
+LWpi := function(LRep )
+LL := [ ULines |] ;
+for x in LRep do
+for v in CW (x ) do
+if v in piW then
+APPEND(∼LL, δ(v )) ;
+end if ;
+end for ;
+end for ;
+return LL ;
+end function ;
+MN := function(UCL )
+UCLpi := LWpi (UCL ) ;
+l := {x : x in π |
+#{v : v in UCLpi | x in v } eq (#UCLpi div (q +1))} ;
+l := sub< π | l > ;
+Bp := EXTENDBASIS(l , π) ;
+Bp := [Bp [3], Bp [1], Bp [2]] ;
+H , N := PGL(3, q ) ;
+mn := {∗ #{v : v in UCLpi | x in v } : x in π∗} ;
+m := MIN(mn ) ;
+
+74
+
+K := {NORMALIZE(
+VECTOR(F , COORDINATES(VECTORSPACEWITHBASIS(Bp ), x )))
+
+: x in π |#{v : v in UCLpi | x in v } eq m } ;
+K := {[x [2], x [3]] : x in K } ;
+return K ;
+end function ;
+KStab := function(mnSet )
+H , J := AGAMMAL(2, q ) ;
+K := {INDEX(J , x ) : x in mnSet } ;
+S := STABILIZER(H , K ) ;
+return S ;
+end function ;
+
+75
+
+REFERENCES
+[1] S. Ball, A. Blokhuis, and F. Mazzocca. Maximal arcs in desarguesian planes of
+odd order do not exist. Combinatorica, 17:31–41, 1997. 10.1007/BF01196129.
+[2] J. Bamberg, S. Kelly, M. Law, and T. Penttila. Tight sets and m-ovoids of finite
+polar spaces. Journal of Combinatorial Theory, Series A, 114(7):1293–1314,
+2007.
+[3] J. Bamberg, M. Law, and T. Penttila. Tight sets and m-ovoids of generalised
+quadrangles. Combinatorica, 29(1):1–17, 2009.
+[4] W. Bosma, J. Cannon, and C. Playoust. The Magma algebra system. I. The user
+language. J. Symbolic Comput., 24(3-4):235–265, 1997. Computational algebra
+and number theory (London, 1993).
+[5] A.A. Bruen and K. Drudge. On the non-existence of certain Cameron–Liebler
+line classes in PG(3, q). Designs, Codes and Cryptography, 14(2):127–132, 1998.
+[6] A.A. Bruen and K. Drudge. The construction of Cameron–Liebler line classes in
+PG(3, q). Finite Fields and Their Applications, 5(1):35–45, 1999.
+[7] R. Calderbank and W. M. Kantor. The geometry of two-weight codes. Bulletin
+of the London Mathematical Society, 18(2):97–122, 1986.
+[8] P.J. Cameron and R.A. Liebler. Tactical decompositions and orbits of projective
+groups. Linear Algebra and its Applications, 46:91–102, 1982.
+[9] J. De Beule, P. Govaerts, A. Hallez, and L. Storme. Tight sets, weighted mcovers, weighted m-ovoids, and minihypers. Designs, Codes and Cryptography,
+50(2):187–201, 2009.
+[10] J. De Beule, A. Hallez, and L. Storme. A non-existence result on Cameron–
+Liebler line classes. Journal of Combinatorial Designs, 16(4):342–349, 2008.
+[11] R.H.F. Denniston. Some maximal arcs in finite projective planes. Journal of
+Combinatorial Theory, 6(3):317 – 319, 1969.
+[12] K. Drudge. Extremal sets in projective and polar spaces. PhD thesis, University
+of Western Ontario, 1998.
+[13] K. Drudge. On a conjecture of Cameron and Liebler. European Journal of
+Combinatorics, 20(4):263–269, 1999.
+[14] P. Govaerts and T. Penttila. Cameron–Liebler line classes in PG(3, 4). Bulletin
+of the Belgian Mathematical Society – Simon Stevin, 12(5):793–804, 2005.
+76
+
+[15] P. Govaerts and L. Storme. On Cameron–Liebler line classes. Advances in
+Geometry, 4(3):279–286, 2004.
+[16] L.C. Grove. Classical Groups and Geometric Algebra. American Mathematical
+Society, 2002.
+[17] W.H. Haemers. Interlacing eigenvalues and graphs. Linear Algebra and its Applications, 226–228(0):593 – 616, 1995.
+[18] J. Hirschfeld. Projective Geometries over Finite Fields (Oxford Mathematical
+Monographs). Oxford University Press, USA, 2 edition, 1998.
+[19] D. R. Hughes and F. C. Piper. Projective Planes. Springer-Verlag New York,,
+1973.
+[20] R. Lidl and H. Niederreiter. Finite Fields (Encyclopedia of Mathematics and its
+Applications). Cambridge University Press, 1996.
+[21] R. Mathon. New maximal arcs in desarguesian planes. Journal of Combinatorial
+Theory, Series A, 97(2):353 – 368, 2002.
+[22] K. Metsch. The non-existence of Cameron–Liebler line classes with parameter
+2 < x ≤ q. Bulletin of the London Mathematical Society, 42(6):991–996, 2010.
+[23] W.F. Orr. The Miquelian inversive plane IP(q) and the associated projective
+planes. PhD thesis, University of Wisconsin, 1973.
+[24] S. Payne. Tight pointsets in finite generalized quadrangles. Congressus Numerantium, 60:243–260, 1987.
+[25] S. Payne. Topics in Finite Geometry: Ovals, Ovoids, and Generalized
+Quadrangles. UC Denver Course Notes, 2009. For a draft version, see
+http://math.ucdenver.edu/∼spayne/classnotes/topics.pdf.
+[26] S. Payne and J. Thas. Finite Generalized Quadrangles. European Mathematical
+Society, 2nd edition, 2009.
+[27] T. Penttila. Cameron–Liebler line classes in PG(3, q). Geometriae Dedicata,
+37(3):245–252, 1991.
+[28] T. Penttila and G.F. Royle. Sets of type (m, n) in the affine and projective planes
+of order nine. Designs, Codes and Cryptography, 6(3):229–245, 1995.
+[29] T. Penttila and B. Williams. Regular packings of PG(3, q). European Journal of
+Combinatorics, 19(6):713 – 720, 1998.
+[30] G. Tee. Eigenvectors of block circulant and alternating circulant matrices. New
+Zealand Journal of Mathematics, 36:195–211, 2007.
+
+77
+
+[31] J. Thas. Construction of maximal arcs and partial geometries. Geometriae
+Dedicata, 3:61–64, 1974.
+[32] J. Thas. Construction of maximal arcs and dual ovals in translation planes.
+European Journal of Combinatorics, 1:189–192, 1980.
+[33] J. Tits. Buildings of Spherical Type and Finite BN-pairs. Springer-Verlag, 1974.
+
+78
+
+

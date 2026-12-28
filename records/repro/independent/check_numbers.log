@@ -1,0 +1,25 @@
+q=5: nU=8 tested=5625 two=528 one=1093 T_lines=528 direct=1 comps=[] errors=0
+q=8: nU=21 tested=77824 two=5026 one=6550 T_lines=5026 direct=2 comps=[] errors=0
+   Thm1.2 checks: {'small_pair': True}
+q=9: nU=48 tested=557685 two=392 one=41509 T_lines=392 direct=1 comps=[] errors=0
+q=11: nU=40 tested=219615 two=450 one=16605 T_lines=450 direct=2 comps=[] errors=0
+   Thm1.2 checks: {'small_pair': True}
+q=17: nU=96 tested=1753941 two=120 one=90773 T_lines=120 direct=3 comps=[180] errors=0
+   Thm1.2 checks: {'q17_E_split': True, 'q17_first_kind_8': True}
+q=23: nU=176 tested=7555707 two=110 one=297885 T_lines=110 direct=3 comps=[336] errors=0
+   Thm1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True, 'Dq_exact_sets': True}
+q=27: nU=468 tested=389546253 two=52 one=8198780 T_lines=52 direct=2 comps=[] errors=0
+   Thm1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'Dq_exact_sets': True}
+q=29: nU=280 tested=23340273 two=140 one=743489 T_lines=140 direct=3 comps=[540] errors=0
+   Thm1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True, 'Dq_exact_sets': True}
+q=32: nU=341 tested=70254592 two=1014971 one=1099730 T_lines=1014971 direct=5 comps=[660] errors=0
+   Thm1.2 checks: {'shifts': True, 'F_n_T3': True, 'Dq_exact_sets': True, 'E2_T4T5_split': True, 'ss_T1_T2': True}
+q=41: nU=560 tested=127159245 two=200 one=2928365 T_lines=200 direct=3 comps=[1092] errors=0
+   Thm1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True, 'Dq_exact_sets': True}
+q=47: nU=736 tested=248863731 two=230 one=5034429 T_lines=230 direct=3 comps=[1440] errors=0
+   Thm1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True, 'Dq_exact_sets': True}
+q=53: nU=936 tested=449757417 two=260 one=8112473 T_lines=260 direct=3 comps=[1836] errors=0
+   Thm1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True, 'Dq_exact_sets': True}
+q=59: nU=1160 tested=763393743 two=290 one=12423837 T_lines=290 direct=3 comps=[2280] errors=0
+   Thm1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True, 'Dq_exact_sets': True}
+ALL_OK

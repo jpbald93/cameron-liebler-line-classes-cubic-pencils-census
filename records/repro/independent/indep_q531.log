@@ -1,0 +1,10 @@
+# indep: q=53 nU=936
+INDEP_TOTAL type 1 tested=7890481 two=156 one=1
+INDEP_TOTAL type 2 tested=7890481 two=52 one=5565
+INDEP_TOTAL type 3 tested=7890481 two=52 one=1
+INDEP_TOTAL type 4 tested=7890481 two=0 one=73113
+INDEP_TOTAL type 5 tested=418195493 two=0 one=8033793
+INDEP_CLASS x=1404 shifts=52 Dq=2 T1=0 T2=52 T3=0 T4=0 T5=0
+INDEP_CLASS x=1404 shifts=52 Dq=2 T1=156 T2=0 T3=0 T4=0 T5=0
+INDEP_CLASS x=972 shifts=52 Dq=3 T1=0 T2=0 T3=52 T4=0 T5=0
+INDEP_NCLASSES 3

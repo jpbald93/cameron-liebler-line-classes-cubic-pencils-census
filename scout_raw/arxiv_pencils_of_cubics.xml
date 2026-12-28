@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/cQ8U+FTHXc86Anq7yHwbMpQBGwk</id>
+  <title>arXiv Query: search_query=all:"pencils of cubics"&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-27T05:06:13Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22pencils+of+cubics%22&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>18</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2104.04756v1</id>
+    <title>On pencils of cubics on the projective line over finite fields of characteristic $&gt;3$</title>
+    <updated>2021-04-10T13:05:50Z</updated>
+    <link href="https://arxiv.org/abs/2104.04756v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.04756v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we study combinatorial invariants of the equivalence classes of pencils of cubics on $\mathrm{PG}(1,q)$, for $q$ odd and $q$ not divisible by 3. These equivalence classes are considered as orbits of lines in $\mathrm{PG}(3,q)$, under the action of the subgroup $G\cong \mathrm{PGL}(2,q)$ of $\mathrm{PGL}(4,q)$ which preserves the twisted cubic $\mathcal{C}$ in $\mathrm{PG}(3,q)$. In particular we determine the point orbit distributions and plane orbit distributions of all $G$-orbits of lines which are contained in an osculating plane of $\mathcal{C}$, have non-empty intersection with $\mathcal{C}$, or are imaginary chords or imaginary axes of $\mathcal{C}$.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-10T13:05:50Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Gülizar Günay</name>
+    </author>
+    <author>
+      <name>Michel Lavrauw</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.00372v5</id>
+    <title>Bourbaki degree of pairs of projective surfaces</title>
+    <updated>2026-09-20T23:11:20Z</updated>
+    <link href="https://arxiv.org/abs/2511.00372v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.00372v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The present work focuses on studying the logarithmic tangent sheaf associated with sequences of two homogeneous polynomials in four variables. We introduce two positive discrete invariants: the invariant m and the Bourbaki degree of a sequence, inspired by the framework of the Bourbaki degree recently developed for projective plane curves by Jardim-Nejad-Simis. The invariant m plays the role of the Tjurina number of plane projective curves and is bounded by a quadratic relation of the degrees. We establish results concerning the interplay of minimal degree for syzygies of the Jacobian matrix and the introduced discrete invariants. Our approach uses tools from foliation theory, taking advantage of the fact that the logarithmic sheaf is, up to a twist, the tangent sheaf of a codimension-one foliation in projective three-space. We provide examples and classification results for pencils of cubics and for pairs of a quadric and a cubic. In particular, one of the nearly-free examples induces an unstable, non-split tangent sheaf for a codimension-one foliation of degree 3, answering, in the negative, a conjecture of Calvo-Andrade, Correa and Jardim from 2018.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-01T02:53:26Z</published>
+    <arxiv:comment>33 pages, corrections about nearly-free pencils of cubics, added example</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Felipe Monteiro</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1303.4341v1</id>
+    <title>Totally real pencils of cubics with respect to sextics</title>
+    <updated>2013-03-18T17:56:33Z</updated>
+    <link href="https://arxiv.org/abs/1303.4341v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1303.4341v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A real algebraic plane curve $A$ is said to be dividing if its real part $\mathbb{R}A$ disconnects its complex part $\mathbb{C}A$. A pencil of curves is totally real with respect to $A$ if it has only real intersections with $\mathbb{C}A$. If there exists such a pencil, then $A$ is dividing, this is the case for the $M$-curves. Can conversely any dividing curve be endowed with a totally real pencil? We study here the case of $M-2$-sextics having 2 or 6 empty exterior ovals. Such sextics are always dividing. We prove that they may actually be endowed with a totally real pencil of cubics.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-03-18T17:56:33Z</published>
+    <arxiv:comment>9 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Séverine Fiedler-Le Touzé</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1012.2679v3</id>
+    <title>Pencils of cubics with eight base points lying in convex position in $\mathbb{R}P^2$</title>
+    <updated>2014-06-28T15:52:14Z</updated>
+    <link href="https://arxiv.org/abs/1012.2679v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1012.2679v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To a generic configuration of eight points in convex position in the plane, we associate a list consisting of the following information: for all of the 56 conics determined by five of the points, we specify the position of each remaining point, inside or outside. We prove that the number of possible lists, up to the action of $D_8$ on the set of points, is 47, and we give two possible ways of encoding these lists. A generic compex pencil of cubics has twelve singular (nodal) cubics and nine distinct base points, any eight of them determine the ninth one, hence the pencil. If the base points are real, exactly eight of these singular cubics are distinguished, that is to say real with a loop containing some base points. We call combinatorial cubic a topological type (cubic, base points), and combinatorial pencil the sequence of eight successive combinatorial distinguished cubics. Let us choose representants of the 47 orbits. In most cases, but four exceptions, a list determines a unique combinatorial pencil. We give a complete classification of the combinatorial pencils of cubics with eight base points in convex position. Up to the action of $D_8$ on the set of points, there are $43$ such pencils.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-12-13T10:07:33Z</published>
+    <arxiv:comment>54 pages, 48 figures, minor corrections, more detailed proofs</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Séverine Fiedler-Le Touzé</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/alg-geom/9611009v1</id>
+    <title>Birational automorphisms of algebraic varieties with a pencil of cubic surfaces</title>
+    <updated>1996-11-08T18:46:55Z</updated>
+    <link href="https://arxiv.org/abs/alg-geom/9611009v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/alg-geom/9611009v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  It is proved that on a smooth algebraic variety, fibered into cubic surfaces over the projective line and sufficiently ``twisted'' over the base, there is only one pencil of rational surfaces -- that is, this very pencil of cubics. In particular, this variety is non-rational; moreover, it can not be fibered into rational curves. The proof is obtained by means of the method of maximal singularities.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1996-11-08T18:46:55Z</published>
+    <arxiv:comment>29 pages, latex, to appear in Izvestia</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Aleksandr V. Pukhlikov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.07357v1</id>
+    <title>Quatroids and Rational Plane Cubics</title>
+    <updated>2023-09-14T00:00:34Z</updated>
+    <link href="https://arxiv.org/abs/2309.07357v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.07357v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is a classical result that there are $12$ (irreducible) rational cubic curves through $8$ generic points in $\mathbb{P}_{\mathbb{C}}^2$, but little is known about the non-generic cases. The space of $8$-point configurations is partitioned into strata depending on combinatorial objects we call quatroids, a higher-order version of representable matroids. We compute all $779777$ quatroids on eight distinct points in the plane, which produces a full description of the stratification. For each stratum, we generate several invariants, including the number of rational cubics through a generic configuration. As a byproduct of our investigation, we obtain a collection of results regarding the base loci of pencils of cubics and positive certificates for non-rationality.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-14T00:00:34Z</published>
+    <arxiv:comment>34 pages, 11 figures, 5 tables. Comments are welcome!</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Taylor Brysiewicz</name>
+    </author>
+    <author>
+      <name>Fulvio Gesmundo</name>
+    </author>
+    <author>
+      <name>Avi Steiner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1210.7146v4</id>
+    <title>Rational pencils of cubics and configurations of six or seven points in $\mathbb{R}P^2$</title>
+    <updated>2016-03-25T14:27:30Z</updated>
+    <link href="https://arxiv.org/abs/1210.7146v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1210.7146v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let six points $1, ...6$ lie in general position in the real projective plane and consider the pencil of nodal cubics based at these points, with node at one of them, say 1. This pencil has five reducible cubics. We call combinatorial cubic a topological type (cubic, points), and combinatorial pencil the cyclic sequence of five combinatorial reducible cubics. Up to the action of the symmetric group $S_5$ on $\{2, ...6\}$, there are seven possible combinatorial pencils with node at 1. Consider now the set of six pencils obtained, making the node to be $1, ...6$. Up to the action of S_6 on ${1, ...6}$, there are four possible lists of six combinatorial pencils. Let seven points $1, ...7$ lie in general position in the plane. Up to the action of $S_7$ on $\{1, ...7\}$, there are fourteen possible lists of seven nodal combinatorial cubics passing through the seven points, with respective nodes at $1, ...7$.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-10-26T13:49:40Z</published>
+    <arxiv:comment>55 pages, 50 figures, one change of terminology, new side-results, new figures and references</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Séverine Fiedler-Le Touzé</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1606.04858v1</id>
+    <title>On two pencils of cubic curves</title>
+    <updated>2016-06-15T16:47:56Z</updated>
+    <link href="https://arxiv.org/abs/1606.04858v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1606.04858v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We give two examples of plane curve arrangements of pencil type which are very close to line arrangements, though the action of the monodromy operator on the first cohomology group of the Milnor Fiber has eigenvalues of order 5 and 6, showing that surprising situations can occur for larger classes of curve arrangements than for line arrangements. Our computations rely on the algorithm given by A. Dimca and G. Sticlaru which detects the non trivial monodromy eigenspaces of free curves.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-06-15T16:47:56Z</published>
+    <arxiv:comment>11 pages</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Pauline Bailet</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.26396v1</id>
+    <title>Twelve common flex lines in a general pencil of cubics</title>
+    <updated>2026-07-29T02:12:05Z</updated>
+    <link href="https://arxiv.org/abs/2607.26396v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.26396v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove that a general pencil of plane cubics over $\mathbb C$ has exactly $12$ common flex lines. This answers a question of Ciliberto, Miranda, and Roé. The main result of this paper was obtained using generative AI, particularly ChatGPT 5.5 Pro and the Danus system.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-29T02:12:05Z</published>
+    <arxiv:comment>9 pages. Mostly AI-generated, human-verified</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Jihao Liu</name>
+    </author>
+    <author>
+      <name>Yanze Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1408.4063v3</id>
+    <title>Derived Equivalent Calabi-Yau 3-folds from Cubic 4-folds</title>
+    <updated>2015-09-10T16:22:59Z</updated>
+    <link href="https://arxiv.org/abs/1408.4063v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1408.4063v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We describe pretty examples of derived equivalences and autoequivalences of Calabi-Yau threefolds arising from pencils of cubic fourfolds. The cubic fourfolds are chosen to be special, so they have an associated K3 surface. Thus a pencil gives rise to two different Calabi-Yau threefolds: the associated pencil of K3 surfaces, and the baselocus of the original pencil - the intersection of two cubic fourfolds. They both have crepant resolutions which are derived equivalent.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-08-18T17:10:10Z</published>
+    <arxiv:comment>referee's corrections</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <arxiv:journal_ref>Math. Ann. 365, 155-172, 2016</arxiv:journal_ref>
+    <author>
+      <name>John Calabrese</name>
+    </author>
+    <author>
+      <name>Richard P. Thomas</name>
+    </author>
+    <arxiv:doi>10.1007/s00208-015-1260-6</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00208-015-1260-6" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/math/0308276v1</id>
+    <title>Symplectic tori in rational elliptic surfaces</title>
+    <updated>2003-08-28T14:19:25Z</updated>
+    <link href="https://arxiv.org/abs/math/0308276v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/math/0308276v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  Let E(1)_p denote the rational elliptic surface with a single multiple fiber f_p of multiplicity p. We construct an infinite family of homologous non-isotopic symplectic tori representing the primitive class [f_p] in E(1)_p when p&gt;1. As a consequence, we get infinitely many non-isotopic symplectic tori in the fiber class of the rational elliptic surface E(1) (complex projective plane blown-up at nine branch points of a generic pencil of cubic curves). We also show how these tori can be non-isotopically and symplectically embedded in many other symplectic 4-manifolds.</summary>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.SG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2003-08-28T14:19:25Z</published>
+    <arxiv:comment>8 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="math.GT"/>
+    <arxiv:journal_ref>Math. Ann. 334 (2006), 679-691</arxiv:journal_ref>
+    <author>
+      <name>Tolga Etgü</name>
+    </author>
+    <author>
+      <name>B. Doug Park</name>
+    </author>
+    <arxiv:doi>10.1007/s00208-005-0724-5</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s00208-005-0724-5" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1306.5193v1</id>
+    <title>Equivalence classes of subquotients of pseudodifferential operator modules</title>
+    <updated>2013-06-21T16:34:00Z</updated>
+    <link href="https://arxiv.org/abs/1306.5193v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1306.5193v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Consider the spaces of pseudodifferential operators between tensor density modules over the line as modules of the Lie algebra of vector fields on the line. We compute the equivalence classes of various subquotients of these modules. There is a 2-parameter family of subquotients with any given Jordan-Holder composition series. In the critical case of subquotients of length 5, the equivalence classes within each non-resonant 2-parameter family are specified by the intersections of a pencil of conics with a pencil of cubics. In the case of resonant subquotients of length 4 with self-dual composition series, as well as of lacunary subquotients of lengths 3 and 4, equivalence is specified by a single pencil of conics. Non-resonant subquotients of length exceeding 7 admit no non-obvious equivalences. The cases of lengths 6 and 7 are unresolved.</summary>
+    <category term="math.RT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-06-21T16:34:00Z</published>
+    <arxiv:comment>34 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="math.RT"/>
+    <arxiv:journal_ref>Trans. Amer. Math. Soc. 367 (2015), no. 12, 8809-8842</arxiv:journal_ref>
+    <author>
+      <name>Charles H. Conley</name>
+    </author>
+    <author>
+      <name>Jeannette M. Larsen</name>
+    </author>
+    <arxiv:doi>10.1090/S0002-9947-2014-06428-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1090/S0002-9947-2014-06428-3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1810.09928v2</id>
+    <title>Geometry of the Kahan discretizations of planar quadratic Hamiltonian systems</title>
+    <updated>2018-10-30T13:36:24Z</updated>
+    <link href="https://arxiv.org/abs/1810.09928v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1810.09928v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Kahan discretization is applicable to any quadratic vector field and produces a birational map which approximates the shift along the phase flow. For a planar quadratic Hamiltonian vector field, this map is known to be integrable and to preserve a pencil of cubic curves. Generically, the nine base points of this pencil include three points at infinity (corresponding to the asymptotic directions of cubic curves) and six finite points lying on a conic. We show that the Kahan discretization map can be represented in six different ways as a composition of two Manin involutions, corresponding to an infinite base point and to a finite base point. As a consequence, the finite base points can be ordered so that the resulting hexagon has three pairs of parallel sides which pass through the three base points at infinity. Moreover, this geometric condition on the base points turns out to be characteristic: if it is satisfied, then the cubic curves of the corresponding pencil are invariant under the Kahan discretization of a planar quadratic Hamiltonian vector field.</summary>
+    <category term="nlin.SI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-10-23T15:52:16Z</published>
+    <arxiv:comment>14 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nlin.SI"/>
+    <arxiv:journal_ref>Proc. Royal Soc. A, 2019, 475, 20180761, 13 pp</arxiv:journal_ref>
+    <author>
+      <name>Matteo Petrera</name>
+    </author>
+    <author>
+      <name>Jennifer Smirin</name>
+    </author>
+    <author>
+      <name>Yuri B. Suris</name>
+    </author>
+    <arxiv:doi>10.1098/rspa.2018.0761</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1098/rspa.2018.0761" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.18288v1</id>
+    <title>Geometry of autonomous discrete Painlevé equations related to the Weyl group $W(E_8^{(1)})$</title>
+    <updated>2025-12-20T09:28:00Z</updated>
+    <link href="https://arxiv.org/abs/2512.18288v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.18288v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Discrete Painlevé equations are integrable two-dimensional birational maps associated to a family of generalized Halphen surfaces. The latter can be seen either as $\mathbb P^2$ blown up at nine points or as $\mathbb P^1\times\mathbb P^1$ blown up at eight points. These maps become autonomous if the blow-up points are in a special position (support a pencil of cubic curves in $\mathbb P^2$, respectively a pencil of biquadratic curves in $\mathbb P^1\times\mathbb P^1$), so that the generalized Halphen surfaces become rational elliptic surfaces. In the generic case, the symmetry of a discrete Painlevé equation is the Weyl group $W(E_8^{(1)})$. One has a system of commuting maps which correspond to translational elements of $W(E_8^{(1)})$ associated to the roots of the lattice $E_8^{(1)}$. In the present note, we give a geometric construction of these commuting maps. For this, we use some novel birational involutions based on the above mentioned pencils of curves.</summary>
+    <category term="nlin.SI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-20T09:28:00Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="nlin.SI"/>
+    <author>
+      <name>Jaume Alonso</name>
+    </author>
+    <author>
+      <name>Yuri B. Suris</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1806.05340v2</id>
+    <title>Generalised Manin transformations and QRT maps</title>
+    <updated>2021-02-28T23:59:00Z</updated>
+    <link href="https://arxiv.org/abs/1806.05340v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1806.05340v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Manin transformations are maps of the plane that preserve a pencil of cubic curves. They are the composition of two involutions. Each involution is constructed in terms of an involution point that is required to be one of the base points of the pencil. We generalise this construction to explicit birational maps of the plane that preserve quadratic resp. certain quartic pencils, and show that they are measure-preserving and hence integrable. In the quartic construction the two involution points are required to be base points of the pencil of multiplicity 2. On the other hand, for the quadratic pencils the involution points can be any two distinct points in the plane (except for base points). We employ Pascal's theorem to show that the maps that preserve a quadratic pencil admit infinitely many symmetries. The full 18-parameter QRT map is obtained as a special instance of the quartic case in a limit where the two involution points go to infinity. We show by construction that each generalised Manin transformation can be brought to QRT form by a fractional affine transformation. We also specify classes of generalised Manin transformations which admit a root.</summary>
+    <category term="nlin.SI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-06-14T02:47:54Z</published>
+    <arxiv:comment>28 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="nlin.SI"/>
+    <author>
+      <name>Peter H. van der Kamp</name>
+    </author>
+    <author>
+      <name>David I. McLaren</name>
+    </author>
+    <author>
+      <name>G. R. W. Quispel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.08050v1</id>
+    <title>Construction and Applications of Trisections of Low Genus on Del Pezzo Surfaces of Degree One</title>
+    <updated>2025-04-10T18:08:49Z</updated>
+    <link href="https://arxiv.org/abs/2504.08050v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.08050v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Consider a rational elliptic surface over a field $k$ with characteristic $0$ given by $\mathcal{E}: y^2 = x^3 + f(t)x + g(t)$, with $f,g\in k[t]$, $\text{deg}(f) \leq 4$ and $\text{deg}(g) \leq 6$. If all the bad fibres are irreducible, such a surface comes from the blow-up of a del Pezzo surface of degree one. We are interested in studying multisections, curves which intersect each fibre a fixed number of times, specifically, trisections (three times). Many configurations of singularities on a trisection lead to a lower genus. Here, we focus on of several them: by specifying conditions on the coefficients $f,g$ of the surface $\mathcal{E}$, and looking at trisections which pass through a given point three times, we obtain a pencil of cubics on such surfaces. Our construction allows us to prove in several cases the Zariski density of the rational points. This is especially interesting since the results in this regard are partial for del Pezzo surfaces of degree one.</summary>
+    <category term="math.AG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-10T18:08:49Z</published>
+    <arxiv:comment>18 Pages, Code and Examples available at: https://drive.google.com/drive/folders/1eA5K63udWjmSaPtLolZpMH-4pJ0cI8oK?usp=drive_link</arxiv:comment>
+    <arxiv:primary_category term="math.AG"/>
+    <author>
+      <name>Julie Desjardins</name>
+    </author>
+    <author>
+      <name>Vojin Jovanovic</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.15332v1</id>
+    <title>Incidence of lines, points, and planes in $PG(3,q)$ with respect to the twisted cubic</title>
+    <updated>2025-09-18T18:24:59Z</updated>
+    <link href="https://arxiv.org/abs/2509.15332v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.15332v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the orbits of the group $G=PGL_2(q)$ on the points, lines and planes of the projective space $PG(3,q)$ over a finite field $\mathbb F_q$ of characteristic different from $2$ and $3$. The points of $PG(3,q)$ can be identified with projective space of binary cubic forms, and the set $\mathcal L$ of lines of $PG(3,q)$ can be thought of as pencils of cubic forms. The action of $G$ on $PG(1,q)$ naturally induces an action of $G$ on binary cubic forms $f(X,Y)$. The points of $PG(3, q)$ decompose into five $G$ orbits. The $G$ orbits on $\mathcal L$ were recently obtained by the authors. Let $\mathcal I$ be the subset of $\mathcal L \times PG(3,q)$ consisting of pairs $(L,P)$ where $L$ is a line incident with the point $P$. The decomposition of $\mathcal L \times PG(3,q)$ into $G \times G$ orbits yields a partition of $\mathcal I$. The problem that we solve in this work is to determine the sizes of the corresponding parts of $\mathcal I$.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-18T18:24:59Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Krishna Kaipa</name>
+    </author>
+    <author>
+      <name>Puspendu Pradhan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1003.2646v3</id>
+    <title>Complete Calabi-Yau metrics from P^2 # 9 \bar P^2</title>
+    <updated>2010-08-27T01:23:32Z</updated>
+    <link href="https://arxiv.org/abs/1003.2646v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1003.2646v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let $X$ denote the complex projective plane, blown up at the nine base points of a pencil of cubics, and let $D$ be any fiber of the resulting elliptic fibration on $X$. Using ansatz metrics inspired by work of Gross-Wilson and a PDE method due to Tian-Yau, we prove that $X \setminus D$ admits complete Ricci-flat Kähler metrics in most de Rham cohomology classes. If $D$ is smooth, the metrics converge to split flat cylinders $\R^+ \times S^1 \times D$ at an exponential rate. In this case, we also obtain a partial uniqueness result and a local description of the Einstein moduli space, which contains cylindrical metrics whose cross-section does not split off a circle. If $D$ is singular but of finite monodromy, they converge at least quadratically to flat $T^2$-submersions over flat 2-dimensional cones which need not be quotients of $\R^2$. If $D$ is singular of infinite monodromy, their volume growth rates are 4/3 and 2 for the Kodaira types ${\rm I}_b$ and ${{\rm I}_b}^*$, their injectivity radii decay like $r^{-1/3}$ and $(\log r)^{-1/2}$, and their curvature tensors decay like $r^{-2}$ and $r^{-2}(\log r)^{-1}$. In particular, the ${\rm I}_b$ examples show that the curvature estimate from Cheeger-Tian \cite{ct-einstein} cannot be improved in general.</summary>
+    <category term="math.DG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2010-03-12T22:06:37Z</published>
+    <arxiv:comment>57 pages; v2: decay theory in Section 3.4 now covers the I_b and I_b^* cases as well, various minor corrections; v3: corrected remarks on compactification of ALH spaces (Definition 1.9, Problem 6.1), rewrote Section 2.2, included references to recent work of Biquard and Minerbe (Remark 1.6(iv)), fixed a gap in Section 5.3 (see the new Step 3 there), additional minor corrections</arxiv:comment>
+    <arxiv:primary_category term="math.DG"/>
+    <author>
+      <name>Hans-Joachim Hein</name>
+    </author>
+  </entry>
+</feed>

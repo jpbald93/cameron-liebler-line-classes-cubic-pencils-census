@@ -1,0 +1,37 @@
+q=5 h1=958a4e: complement equals a shift of the class: True
+q=9 h1=3c14d0: complement equals a shift of the class: True
+q=17 h1=3a950c: complement equals a shift of the class: True
+q=17 h1=131410: complement equals a shift of the class: True
+q=17 h1=e3ecf1: complement equals a shift of the class: False
+q=8 h1=a6508e: Frobenius image is a shift of the class: True
+q=8 h1=070ac3: Frobenius image is a shift of the class: True
+q=8 FROB_ALL_OK True
+q=9 h1=3c14d0: Frobenius image is a shift of the class: True
+q=9 FROB_ALL_OK True
+q=27 h1=f21ae1: Frobenius image is a shift of the class: True
+q=27 h1=e7b5f4: Frobenius image is a shift of the class: True
+q=27 FROB_ALL_OK True
+q=32 h1=0c02a0: Frobenius image is a shift of the class: True
+q=32 h1=3ec7eb: Frobenius image is a shift of the class: True
+q=32 h1=f2e6cb: Frobenius image is a shift of the class: True
+q=32 h1=b8d3e7: Frobenius image is a shift of the class: True
+q=32 h1=b23652: Frobenius image is a shift of the class: True
+q=32 FROB_ALL_OK True
+== (2) one-valued weights at q=5 ==
+one-valued candidates (ty,a,b,d,v,R0): [(1, 0, 0, 0, 15, 13), (1, 0, 2, 0, 20, 9), (1, 0, 3, 0, 20, 9), (1, 1, 2, 0, 25, 5)]
+  one-valued ty=1 a=0 b=0 d=0 v=15 R0=13 mode=empty: sums=[(0, 806)] total(scaled q)=0 expect q*param=0 ok=True
+  one-valued ty=1 a=0 b=0 d=0 v=15 R0=13 mode=omega: sums=[(0, 62), (5, 744)] total(scaled q)=120 expect q*param=120 ok=True
+  one-valued ty=1 a=0 b=2 d=0 v=20 R0=9 mode=empty: sums=[(0, 806)] total(scaled q)=0 expect q*param=0 ok=True
+  one-valued ty=1 a=0 b=2 d=0 v=20 R0=9 mode=omega: sums=[(0, 62), (5, 744)] total(scaled q)=120 expect q*param=120 ok=True
+== (1) shift-only identification of known pencils ==
+  q=8 (F): shift-only MATCH=['1:a6508e7f238a25c2'] | aut MATCH=['1:a6508e7f238a25c2']
+  q=8 (E2) ord: shift-only MATCH=['1:a6508e7f238a25c2'] | aut MATCH=['1:a6508e7f238a25c2']
+  q=8 (E2) ss: shift-only MATCH=['1:a6508e7f238a25c2'] | aut MATCH=['1:a6508e7f238a25c2']
+  q=9 (E): shift-only MATCH=['1:3c14d00ce5dd579b'] | aut MATCH=['1:3c14d00ce5dd579b']
+  q=9 twist: shift-only MATCH=['1:3c14d00ce5dd579b'] | aut MATCH=['1:3c14d00ce5dd579b']
+  q=27 (E): shift-only MATCH=['1:f21ae15b4dbc0131'] | aut MATCH=['1:f21ae15b4dbc0131']
+  q=27 twist: shift-only MATCH=['2:e7b5f46b5fd2d4c1'] | aut MATCH=['2:e7b5f46b5fd2d4c1']
+  q=32 (F): shift-only MATCH=['3:f2e6cb09333458ca'] | aut MATCH=['3:f2e6cb09333458ca']
+  q=32 (E2) ord: shift-only MATCH=['4:b8d3e7eae7b8132a'] | aut MATCH=['4:b8d3e7eae7b8132a']
+  q=32 (E2) ss: shift-only MATCH=['1:0c02a023374c3c0a'] | aut MATCH=['1:0c02a023374c3c0a']
+SHIFT_ONLY_ALL_MATCH

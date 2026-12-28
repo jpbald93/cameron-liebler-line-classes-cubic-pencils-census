@@ -1,0 +1,14 @@
+FP32 h1: distinct fingerprints=5 col=0 samevec_diffhash=0 total=0
+  h1 fp=0c02a023374c3c0a count=93
+  h1 fp=3ec7ebbb1a6632d2 count=31
+  h1 fp=f2e6cb09333458ca count=31
+  h1 fp=b8d3e7eae7b8132a count=507408
+  h1 fp=b23652c21230d532 count=507408
+FP32 h2: distinct fingerprints=5 col=0 samevec_diffhash=0
+  h2 fp=3ec7ebbb1a6632d2 count=93
+  h2 fp=0c02a023374c3c0a count=31
+  h2 fp=e3603bc21d164ed2 count=31
+  h2 fp=b23652c21230d532 count=507408
+  h2 fp=b8d3e7eae7b8132a count=507408
+FP32 cross-orientation common fingerprints=4 vector-mismatch=0
+FP32_OK 1

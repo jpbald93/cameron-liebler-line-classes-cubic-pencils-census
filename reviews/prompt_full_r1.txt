@@ -1,0 +1,1496 @@
+You are reviewing a mathematics paper for a strict, careful referee report. Read everything below and then write the report only (no preamble).
+
+This is a full review of the current revision of the paper: the whole text below is the revision under review. The paper is a computational census with NO Lean formalisation; the computer programs are its evidence.
+
+THE PAPER (Markdown, house format):
+
+# Pencils of plane cubics and Cameron–Liebler line classes: a census for q ≤ 59
+
+*Final version, 2026-12-27. House format of the author's manuscript of 26 December 2026, with the AFM verification record applied: prior-art gate (§4), fresh reproduction on two independent machines and an independent re-implementation (§3), restatement audit and claim table. No Lean core (see §3.6). The text is pinned at `PAPER.md` sha256 `0000000` and the deposit is pinned by its SHA256SUMS.*
+
+## Abstract
+
+Let $q$ be a prime power with $q\not\equiv1\pmod3$, $F=\mathbb{F}_q$, $E=\mathbb{F}_{q^3}$ and $\mathrm{PG}(3,q)=\mathrm{PG}(E\oplus F)$. With the cyclic group of order $q^2+q+1$ acting by $(v,t)\mapsto(av,t)$ for $\mathrm{N} a=1$, a cubic polynomial $f(s,r)$ over $F$ defines a weight on the points through the counts $R_f(u)=\#\{(s,r):f(s,r)=u\}$, and for $q\not\equiv1\pmod3$ this weight gives a Cameron–Liebler line class exactly when the numbers $N_U(f)=\#\{(s,r,\lambda):f(s,r)=U(\lambda)\}$ take two values over the irreducible cubics $U$. The known cubic-surface families with this group — a line times a conic with an Eckardt point and its twist, the norm pencil, and the two pencils of ordinary and supersingular elliptic type for $q$ an odd power of $2$ — all come from a cubic $f$ and account for the parameters $(q^2-1)/2$, $(q+1)(q-3)/2$, $(q+1)(q-2)/2$ and $(q+1)^2/3$. We ask the converse question: which cubic polynomials $f$ have this property? We answer it by exhaustive computation for the thirteen prime powers $q\le59$ with $q\not\equiv1\pmod3$, $q\ge5$. For $q=23,27,29,32,41,47,53,59$ the only two-valued cubic polynomials are the known pencils: the line times a conic and its twist, the norm pencil, and for $q=32$ the ordinary and the supersingular pencil. For $q\le17$ there are more two-valued polynomials but no further classes; for $q=17$ the class of the first kind arises from cubic polynomials, which does not happen for $q=29,41,53$. We conjecture that the list is complete for all $q\ge23$. No proof is attempted beyond a reduction to normal forms.
+
+## 1. Introduction
+
+Throughout $q$ is a prime power with $q\not\equiv1\pmod3$, $F=\mathbb{F}_q$, $E=\mathbb{F}_{q^3}$, $\mathrm{N}$ is the norm of $E/F$, and $\mathrm{PG}(3,q)=\mathrm{PG}(E\oplus F)$ with the point $P=\langle(0,1)\rangle$ and the plane $\pi=\{t=0\}$. The maps $(v,t)\mapsto(av,t)$ with $\mathrm{N} a=1$ form a cyclic group of order $q^2+q+1$; $\Omega$ is the set of lines that miss $P$ and are not in $\pi$. We use the notation and results of [B26f]; a line $\ell$ of $\Omega$ through $\langle(v_0,1)\rangle$ with direction $d$ has the cubic $U_\ell(\lambda)=\mathrm{N}(v_0+\lambda d)$, which has no root in $F$, and every cubic without a root occurs.
+
+A *Cameron–Liebler line class* with parameter $x$ in $\mathrm{PG}(3,q)$ is a set $\mathcal{L}$ of lines whose characteristic vector lies in the row space of the point–line incidence matrix; equivalently there is a real function $c$ on the points with
+
+$$
+\mathbf 1_{\mathcal{L}}(\ell)=\sum_{Q\in\ell}c(Q)\quad\text{for every line }\ell,\qquad \sum_{Q}c(Q)=x.\tag{1}
+$$
+
+See [CL82; P91] and [B26f, §2] for the equivalences. The point of the model $\mathrm{PG}(E\oplus F)$ is that the cyclic group of order $q^2+q+1$ is visible and that the norm map writes the relevant line classes as weights built from a polynomial $f$ on the affine plane $F^2$.
+
+For a polynomial $f\in F[s,r]$ put $R_f(u)=\#\{(s,r)\in F^2:f(s,r)=u\}$ and, for a cubic $U$,
+
+$$
+N_U(f)=\sum_{\lambda\in F}R_f(U(\lambda))=\#\{(s,r,\lambda)\in F^3:f(s,r)=U(\lambda)\}.
+$$
+
+We call $f$ *two-valued* if $N_U(f)$ takes exactly two values $v_1<v_2$ as $U$ runs over the cubics without a root in $F$, and *one-valued* if it is constant. The cubic polynomials $f$ with this property are the subject of the paper.
+
+**Proposition 1.1.** Let $f$ be two-valued with values $v_1<v_2$ and $D=v_2-v_1$. Put $c(\langle(v,1)\rangle)=(v_2/q-R_f(\mathrm{N} v))/D$ for $v\ne0$, $c(\langle(v,0)\rangle)=0$, and choose $c(P)$ so that the lines through $P$ have sum $0$. Then every line has sum $0$ or $1$, and
+
+$$
+\sum_{Q\in\ell}c(Q)=\frac{v_2-N_{U_\ell}(f)}{D}\qquad(\ell\in\Omega).
+$$
+
+The lines with sum $1$ form a Cameron–Liebler line class contained in $\Omega$, namely $\{\ell\in\Omega:N_{U_\ell}(f)=v_1\}$, with parameter
+
+$$
+x=\frac{(q+1)\big((q-1)v_2+q(R_f(0)-q^2)\big)}{D}.
+$$
+
+The lines of $\Omega$ with $N_{U_\ell}(f)=v_2$ form the complementary class in $\Omega$, with parameter $q^2-1-x$. A one-valued $f$ gives the empty class or $\Omega$.
+
+*Proof.* For $\ell\in\Omega$ the sum is $(v_2-N_{U_\ell}(f))/D$ by the definition of $N_{U_\ell}(f)$ and $U_\ell$. A line through $P$ with direction $d$ has the affine points $\langle(\lambda d,1)\rangle$, and since cubing is a bijection of $F$ the norms $\lambda^3\mathrm{N} d$, $\lambda\ne0$, run once over $F^*$; so the sum over these points does not depend on the direction and $c(P)$ can be chosen. A function on the lines which is a sum of point weights and takes the values $0$ and $1$ is the characteristic function of a Cameron–Liebler line class [B26f, Lemma 2.1], and the parameter is the sum of all weights; with $\sum_u R_f(u)=q^2$ this gives the formula. The set $\Omega$ is itself a class with parameter $q^2-1$. *q.e.d.*
+
+Affine substitutions of $(s,r)$ do not change $R_f$. Replacing $f$ by $y_0f$ replaces the class by a *shift* (its image under a map $(v,t)\mapsto(bv,t)$), and a field automorphism applied to the coefficients gives an equivalent class. Adding a constant to $f$ is not an equivalence: it changes which values of $U$ matter. We ask for all two-valued $f$ of degree $3$, up to affine substitutions; scalar multiples are listed together.
+
+The known examples from the cubic polynomials of [B26f] are the following; $\nu$ is a non-square and $g$ a cubic permutation polynomial of $F$ with $g(0)=0$, which up to the equivalences is $s^3-3s^2+3s$ for $3\nmid q$ and $s^3+c_0s$ with $-c_0$ a non-square for $3\mid q$.
+
+- **(E)** $q$ odd: $f=g(s)-sr^2$, a line times a conic; the two values are $q^2-2q$, $q^2$, and $x=(q^2-1)/2$ or $(q+1)(q-3)/2$ for $q\equiv1,3\pmod4$. The twist $g(s)-\nu sr^2$ gives the complementary class in $\Omega$.
+- **(F)** $q\equiv2\pmod3$: the norm pencil, with $R_f(u)$ the number of elements of $E$ of trace $1$ and norm $u+1/27$; the two values are $q^2-2q$, $q^2+q$, and $x=(q+1)^2/3$, the parameter of [FMRXZ21].
+- **(E$_2$)** $q=2^k$, $k$ odd: $f=r(s^2+s+r)$ (ordinary type) and $f=s(r^2+sr+1)$ (supersingular type), both with $x=(q+1)(q-2)/2$.
+
+**Theorem 1.2** (census; computation). Let $q\in\{23,27,29,32,41,47,53,59\}$. Every two-valued cubic polynomial over $F_q$ gives one of the classes of (E), (F), (E$_2$) of [B26f], a shift of one, or the complement in $\Omega$ of one. More precisely, in the normal forms of Lemma 2.1 the two-valued polynomials are as in Table 1:
+
+- for $q$ odd the class (E) comes from $3n$ normal forms with three rational points at infinity (type T1) and its twist, the complementary class in $\Omega$, from $n$ normal forms with one rational point at infinity (type T2), all with $D=2q$;
+- for $q\equiv2\pmod3$ the norm pencil (F) comes from $n$ normal forms with no rational point at infinity (type T3), with $D=3q$;
+- for $q=32$ the supersingular class comes from $3n=93$ normal forms of type T1 and its complement from $n=31$ of type T2, with $D=2q$; the ordinary class and its complement come from the T4 and T5 normal forms ($30752$ T4 and $984064$ T5 in all), with $D=2q$; and the norm pencil from $n=31$ normal forms of type T3, with $D=3q$.
+
+Here $n=q-1$, except that $n=13$ for $q=27$, where $R_f(-u)=R_f(u)$. In Table 1 the bracketed counts of normal forms by type are totals over a class and its complement in $\Omega$.
+
+| $q$ | normal forms | two-valued | classes: parameter (shifts) [normal forms by type] |
+|---|---|---|---|
+| 5 | 5625 | 528 | 12 (4) |
+| 8 | 77824 | 5026 | 27 (7), 36 (7) |
+| 9 | 557685 | 392 | 40 (4) |
+| 11 | 219615 | 450 | 48 (10), 72 (10) |
+| 17 | 1753941 | 120 | 108 (16) [T3: 16]; 144 (16) [T1: 48, T2: 16+32]; 144 (4) [T2: 8]; 180 (16) |
+| 23 | 7555707 | 110 | 192 (22) [T3: 22]; 240 (22) [T1: 66, T2: 22]; 288; 336 |
+| 27 | 389546253 | 52 | 336 (13) [T1: 39, T2: 13]; 392 |
+| 29 | 23340273 | 140 | 300 (28) [T3: 28]; 420 (28) [T1: 84, T2: 28]; 420 (28); 540 |
+| 32 | 70254592 | 1014971 | 363 (31) [T3: 31]; 495 (31) [T1: 93, T2: 31]; 495 (31) [T4: 30752, T5: 984064]; 528, 528; 660 |
+| 41 | 127159245 | 200 | 588 (40) [T3: 40]; 840 (40) [T1: 120, T2: 40]; 840 (40); 1092 |
+| 47 | 248863731 | 230 | 768 (46) [T3: 46]; 1056 (46) [T1: 138, T2: 46]; 1152; 1440 |
+| 53 | 449757417 | 260 | 972 (52) [T3: 52]; 1404 (52) [T1: 156, T2: 52]; 1404 (52); 1836 |
+| 59 | 763393743 | 290 | 1200 (58) [T3: 58]; 1680 (58) [T1: 174, T2: 58]; 1800; 2280 |
+
+*Table 1.* The census. "Normal forms" is the number of normal forms tested, "two-valued" the number of them that are two-valued. A class and its complement in $\Omega$ come from the same polynomials; complements are listed by their parameter only, and the bracketed counts of normal forms by type are totals over the pair. T1–T5 are the types of Lemma 2.1. For $q\equiv1\pmod4$ the complement has the same parameter as the class.
+
+The counts fit the list exactly: the cubic form $sr(s+r)$ has a symmetry group of order $6$ under which a polynomial of type (E) has three images (the choice of the line), a twist has one normal form, and the norm pencil has one. Thus for $q$ odd with $q\ge23$ there are, per scalar multiple, three (E) normal forms, one twist form and, for $q\equiv2\pmod3$, one norm-pencil form, and nothing else; at $q=27$, where $R_f(-u)=R_f(u)$, there are half as many shifts; at $q=32$ the T4/T5 normal forms of the ordinary class are additional.
+
+**Theorem 1.3** (small fields; computation). For $q\in\{5,8,9,11,17\}$ every two-valued cubic polynomial gives a class that is in the census of all classes with this group in [B26e], but there are more two-valued polynomials than the list (E), (F), (E$_2$) gives (Table 1). In particular, for $q=17$:
+
+- the class of the first kind (parameter $144$, four shifts) comes from the eight polynomials $s(s^2+3r^2)+br$ with $b$ a non-square, for which the two values are $q^2$ and $q^2+q$;
+- the class of type (E) comes, besides the $64$ normal forms with $D=2q$, from $32$ normal forms with one rational point at infinity and $D=q$.
+
+For $q=5$ and $q=9$ the single class found is the class of the first kind, and for $q=8$ and $q=11$ a single pair of classes is found, because the parameters of (E)/(E$_2$) and (F) coincide there.
+
+**Conjecture 1.4.** For every prime power $q\ge23$ with $q\not\equiv1\pmod3$, every two-valued cubic polynomial over $F_q$ gives, up to affine substitutions and scalar multiples, only the classes of (E) and its twist for $q$ odd, of (F) for $q\equiv2\pmod3$, and for $q$ even the classes of the two pencils of (E$_2$) or their twists; that is, at the level of classes the list of Theorem 1.2 is complete.
+
+The conjecture is stated at the level of classes. At $q=32$ a proof of the polynomial-level statement would in addition require sorting the T4 and T5 normal forms of the ordinary class into affine classes, which was not done (Remark 1.6); at the class level the $q=32$ case is covered by Theorem 1.2. No proof is attempted beyond the reduction to normal forms of §2.
+
+**Remark 1.5** (what the census says about the other known classes). By [B26e] the classes with this group for $q\le53$ are those of Table 1 together with the first-kind class $\mathcal{L}_z$ for $q=29,41,53$ (at $q=5,9,17$ the first-kind class is already one of the classes of Table 1). For $q=29,41,53$ the first-kind class does not appear in Table 1, so it is not given by any cubic polynomial in the sense of Proposition 1.1, although for $q=5,9,17$ it is. For $q=29,41,53$ the two classes with parameter $(q^2-1)/2$ in Table 1 are the two orbits of the second kind of [B26e] (orbit sizes $28\leftrightarrow28$, $40\leftrightarrow40$, $52\leftrightarrow52$); they are complements of each other in $\Omega$, and by [B26f, Proposition 8.4] each is the image of a shift of the other under a correlation (checked for all lines at $q=5,11,17,23,29,41,53$ and $q=9,27$). At $q=17$ the two classes with parameter $144$ are $\mathcal{L}_z$ (four shifts) and the class of (E) (sixteen shifts); the class of (E) is the orbit of length $16$, the second kind of [B26e], and the complement in $\Omega$ of each of the two classes is a shift of it. At $q=5$ and $q=9$ there is a single class with parameter $(q^2-1)/2$, namely $\mathcal{L}_z$, whose complement in $\Omega$ is a shift of it.
+
+**Remark 1.6** (q even). For $q=32$ the class of the ordinary type comes from $30752+984064$ normal forms of the types T4 and T5, where the cubic form has a repeated factor; these were not sorted into affine classes, and in characteristic $2$ the normal forms of these two types are far from unique. The supersingular class comes from $93$ T1 and $31$ T2 normal forms with $D=2q$, and the norm pencil from $31$ T3 normal forms with $D=3q$, as for odd $q$.
+
+## 2. Method and normal forms
+
+**Lemma 2.1** (normal forms). Every cubic polynomial over $F$ is, after an affine substitution and multiplication by a scalar, of the form $f=f_3+f_2+as+br+d$, where $f_3$ is one of
+
+$$
+\mathrm{T1}\colon sr(s+r),\quad \mathrm{T2}\colon s\,n(s,r),\quad \mathrm{T3}\colon m(s,r),\quad \mathrm{T4}\colon s^2r,\quad \mathrm{T5}\colon s^3,
+$$
+
+with $n$ a fixed irreducible quadratic form and $m$ a fixed irreducible cubic form, and $f_2$ lies in a fixed complement, in the space of quadratic forms, of the span of $\partial f_3/\partial s$ and $\partial f_3/\partial r$.
+
+*Proof.* The group $\mathrm{PGL}_2(q)$ is transitive on the sets of three points of the projective line over $F$ of each of the three Galois types (three rational points; one rational and two conjugate; three conjugate), so a cubic form with distinct roots is a scalar multiple of T1, T2 or T3 after a linear substitution; forms with a repeated root give T4 and T5. A translation $(s,r)\mapsto(s+a',r+b')$ changes the quadratic part by $a'\partial f_3/\partial s+b'\partial f_3/\partial r$. *q.e.d.*
+
+The complement has dimension $1$ except for T4 in characteristic $2$ and T5 in characteristic $\ne3$ (dimension $2$) and T5 in characteristic $3$ (dimension $3$). The symmetry group of $f_3$ is not divided out, so a polynomial can have several normal forms.
+
+**Lemma 2.2.** $N_U(f)$ does not change if $U(\lambda)$ is replaced by $U(\kappa\lambda+\kappa')$. Every cubic is brought by such a substitution to the form $\lambda^3+a\lambda+b$ if $3\nmid q$, and to $\lambda^3+a\lambda^2+c$ with $a\ne0$ or $\lambda^3+b\lambda+c$ if $3\mid q$.
+
+*Proof.* The first statement is clear. The leading coefficient becomes $1$ for a suitable $\kappa$ because cubing is a bijection of $F$, and a translation removes the coefficient of $\lambda^2$, or of $\lambda$ in characteristic $3$ when $a\ne0$. *q.e.d.*
+
+The program `cls.c` (supplement) runs through all normal forms. For each choice of $f_3$, $f_2$, $a$, $b$ it computes $R$ for $d=0$ once (the constant $d$ only translates $R$), and for each $d$ it evaluates $N_U$ over the list of cubics of Lemma 2.2 without a root, stopping at the third distinct value. For a two-valued polynomial it prints the two values with their multiplicities, $R_f(0)$, and a hash of the canonical form of the weight vector $(c(u))_{u\ne0}$ and of the weight vector of the complement, where the canonical form is the lexicographically least vector among the images under $u\mapsto y_0u^{p^j}$; two polynomials give the same class up to shifts and field automorphisms exactly when these agree (the weight of a class is unique). The script `cluster.py` groups the output into classes and computes the parameters by Proposition 1.1.
+
+*Checks.* (1) For $q=5,8,11$ the computation was repeated without the translation reduction, with $f_2$ running over all quadratic forms: the same classes are found, and for $q=5,11$ the number of two-valued polynomials is multiplied by exactly $q^2$. (2) The classes found have the parameters and the numbers of shifts of the classes in the census of [B26e], which was obtained in a different way (from the lines, with an integer solver). (3) The pencils of [B26f] are found, with the gaps $D=2q$ and $3q$ proved there. The running times were between a second ($q\le23$) and about thirteen minutes on one core ($q=27$, where T5 has $27^6$ normal forms). Checks (1)–(3) were re-done in the verification of §3 by an independent program that does not use `cls.c`.
+
+### Towards a proof
+
+For a cubic $f$ and a cubic $U$ the equation $f(s,r)=U(\lambda)$ defines a cubic surface $X_{f,U}$; it is the pull-back of the pencil $f=u$, whose fibre at $u=\infty$ is a triple line, by the map $u=U(\lambda)$, which is totally ramified there. If $X_{f,U}$ is smooth then $N_U(f)=q^2+q(\tau-1)$, where $\tau$ is the trace of Frobenius on the Picard group [B26f, §4]; so $D/q$ is a difference of two such traces. The three planes $\lambda=\theta_ic$ over the roots of $U$ cut $X_{f,U}$ in three copies of the curve $f=0$. In (E) this curve is a line and a conic, and the three lines meet in an Eckardt point; in (F) it is three conjugate lines, and the nine lines form a pair of Steiner trihedra. In both cases this forces Frobenius, for irreducible $U$, into a small part of the Weyl group $W(E_6)$, on which the trace takes two values [B26f, Propositions 4.4 and 7.5]. For a general $f$ nothing of this kind is forced, and one expects that as $U$ varies Frobenius meets several conjugacy classes with different traces as soon as $q$ is large enough for the density theorem to apply; the census suggests that $q\ge23$ is enough. Making this precise requires, for each of the types T1–T5 and each type of the curve $f=0$, the monodromy group of the $27$ lines over the space of cubics $U$. We have not done this. The examples at $q=17$ with $D=q$, where the curve $f=0$ is irreducible, show that a proof has to use the size of $q$.
+
+Within the polynomials of the form line times conic the question is more concrete. For $q$ odd such a polynomial is, after an affine substitution, $g(s)-\alpha sr^2$ with $g$ a cubic and $g(0)=0$ (if the conic has a term in $r^2$), and the proof in [B26f] uses that $g$ is a permutation polynomial at two places: the curve $g(s)=U(\lambda)$ has $q+1$ points, and it has exactly one point of order $2$ over $\mathbb{F}_{q^3}$. By Theorem 1.2, for $q=23,\dots,59$ no other $g$ is two-valued.
+
+## 3. Verification
+
+### 3.1 What was checked
+
+Every numbered statement was checked against the deposited computation and the cited sources; the record is in `STATEMENT_SHEET.md`, `LAYER14.md` and `LAYER15_CLAIMS.md` of the deposit. The prior-art gate is §4 and `GATE.md` (16 rows, decision REFRAME: the classical Cameron–Liebler criterion and the known pencils are cited, not claimed). The text was reviewed independently by four model families on one frozen revision (layer 12, `REVIEW_TRIAGE.md`) and blind-restated by an independent model (layer 13, `LAYER13_BLIND.md`). No human expert has read the paper.
+
+### 3.2 Reproduction
+
+The supplement `cl-cubic-pencils-census.zip` (25 files, 21 in `SHA256SUMS`) was unpacked fresh; `sha256sum -c` holds for all files. `run_census.sh` prints `CENSUS CHECK: PASS` (56 lines compared, $q=5,8,9,11,17,23$). The full census `cls.c` was rebuilt and run from the fresh unpack on two independent machines for all thirteen $q$: every regenerated output is byte-identical with the shipped `outputs/out_*.txt` for $q=5,8,9,11,17,23,27,29,41,47,53,59$, and for $q=32$ the type 1–3 lines and the type 4–5 counts agree (the shipped `out_25_types123.txt` keeps the type 4–5 summary lines and the full total without the $10^6$ type 4–5 lines; the regenerated `./cls 2 5 45` gives $30752$ and $984064$ two-valued forms and the same two classes). The running times agree in order of magnitude ($q=27$ about ten to thirteen minutes; $q=59$ about five minutes; the others seconds). Record: `REPRO.md`, `records/repro/`.
+
+### 3.3 Independent re-implementation
+
+An independent program (`records/repro/independent/indep_cls.c`, written from the definition without `cls.c`) recomputes the census: own field arithmetic, own list of cubics (all monic cubics without a root, canonicalised under translations only, no Lemma 2.2 assumed), own complement of the span of the partials, own irreducible quadratic and cubic forms, $R_f$ from the definition for every $(f_2,a,b)$, two-valuedness against every canonical cubic, independent canonical weight vectors and shifts. It reproduces, for $q=5,8,9,11,17,23,27,29,32,41,47,53,59$, the tested, two-valued and one-valued counts of every type and the class decomposition (parameter, shifts, $D/q$, normal forms by type) of Table 1. For $q=5,8,11$ it also reproduces Check (1): with $f_2$ over all quadratic forms the same classes are found and the two-valued count is multiplied by $q^2$ at $q=5,11$.
+
+A second independent script (`indep_geom.py`) builds its own $\mathrm{PG}(3,q)$, enumerates every line by reduced row-echelon bases and every point, and checks Proposition 1.1 on all lines for representative polynomials of every class at $q=5,8,9,11,17$: all line sums lie in $\{0,qD\}$; the lines of sum $qD$ are exactly $\{\ell\in\Omega:N_{U_\ell}(f)=v_1\}$; there are $x(q^2+q+1)$ of them; the $\Omega$-complement is $\{N_{U_\ell}(f)=v_2\}$ with parameter $q^2-1-x$; every line through $P$ has sum $0$; and the class is invariant under a generator of the norm-1 group. A third script (`indep_pencils.py`) constructs (E), its twist, (F) and (E$_2$) directly and verifies that their two values and canonical weight vectors are the ones of the matching census classes at $q=5,8,9,11,17,23,29,32$: at $q=23$, for instance, (E) gives $x=240$, the twist $x=288$ and the norm pencil $x=192$, the classes found by `cls.c`; at $q=32$ the ordinary pencil is the T4/T5 class and the supersingular pencil the T1/T2 class. The eight polynomials of Theorem 1.3 at $q=17$ were checked directly: they give the values $q^2$, $q^2+q$ and the class $x=144$ with four shifts. `check_numbers.py` recomputes Table 1 and the counts of `census_summary.txt` from the shipped outputs without `cluster.py`.
+
+### 3.4 Statement checks
+
+Every number in Table 1 is reproduced by `NUMBERS.md` from the outputs; `LAYER14.md` audits every numbered statement against its source (the deposited computation, the independent checks, and [B26e], [B26f]); `LAYER15_CLAIMS.md` carries the claim-by-claim table from the signed gate. The internal statement apparatus (two inventories of numbered statements and cross-references) was checked mechanically and by each reviewer.
+
+### 3.5 What was not re-run or not checked
+
+The geometry check on all lines was run at $q\le17$, not at $q\ge23$ (the line count of $\mathrm{PG}(3,23)$ is $293090$ and was left out); the identification of the known pencils was run at $q\le32$, not at $q=41,47,53,59$; for $q=41,47,53,59$ the independent census (`indep_cls.c`) was run in addition to the byte-identical reproduction of `cls.c` on two machines. The T4/T5 normal forms of $q=32$ were not sorted into affine classes. No monodromy computation was done. The heuristic of `cls.c` that two polynomials give the same class exactly when their canonical weight vectors agree uses uniqueness of the weight of a class; it was not proved here but is the standard uniqueness of the point function [B26f, §2].
+
+### 3.6 No Lean core
+
+There is no Lean formalisation of this paper. The two theorems are exhaustive computations (up to $7.6\cdot10^8$ normal forms per field) and Conjecture 1.4 is a conjecture; the general lemmas (2.1, 2.2) are classical algebra ($\mathrm{PGL}_2(q)$ 3-transitivity, depression of a cubic), and Proposition 1.1 is a short deduction from the classical criterion [B26f, Lemma 2.1]. A Lean core would formalise restatements that the main results do not use, so none was built. Every numbered result therefore rests on prose and finite computation.
+
+## 4. Prior art and what is new
+
+*Search record (26–27 December 2026).* "Not found" below means not found in these sources. OpenAlex: a relevance search for "Cameron–Liebler line classes classification cyclic group orbits" returned $62$ records (all $62$ titles read); the $33$ records since 2021 with "Cameron–Liebler" in title or abstract (quoted query) are the known families, surveys and the author's own papers; nothing on cubic pencils. arXiv: all "Cameron–Liebler" entries ($33$, 2012–2026) and "pencils of cubics" ($18$, classical pencils and a finite-field study of pencils of cubics on the projective line) contain no statement on two-valued $N_U$ sums. Five further OpenAlex topical searches ("Cameron–Liebler cubic pencils" $3$; "pencil of plane cubics finite field point count" top hits the Hesse pencil, Günay–Lavrauw 2021, Asgarli–Ghioca 2025; "cubic surface point counts statistics finite field" and others) gave only classical algebraic geometry and arithmetic statistics. GitHub: $17$ repositories for "Cameron–Liebler" ($16$ of the author, one GAP enumeration); code search `"Cameron-Liebler" language:Lean` $0$. Mathlib at commit `d7415179`: no file (code search "Liebler" $0$, "Eckardt" $0$, "cubic surface" $0$). Zenodo: $16$ records for "Cameron–Liebler", all by the author. Morgan Rodgers' work (from the check of the companion paper and re-checked here): his thesis (full text) contains $0$ occurrences of "cubic"; it contains the families $(q^2-1)/2$ ($q<200$) and $(q+1)^2/3$ ($q\le128$) and the sporadic examples $(27,336)$ and the two $(32,495)$ (a dual pair), found by orbit search, all recorded in [B26e, Table 2]. Coverage limits: paywalled 2025–2026 issues are seen through indexing only, MathSciNet was not searched, unindexed or private manuscripts cannot be excluded.
+
+*The gate.* A claim sheet of 16 rows (the numbered statements, the method, the search record and a Rodgers row) was frozen before the paper was edited; the signed record is `GATE.md` (decision REFRAME). Two rows are `EXISTS-FULL` and cited, not claimed: the classical Cameron–Liebler criterion [CL82; P91; B26f, Lemma 2.1], and the known pencils (E), (F), (E$_2$) with their two values and parameters [B26f, Theorems 1.1, 1.4, 1.5, 1.7, 1.8]. `EXISTS-PARTIAL` rows are Proposition 1.1 (the explicit weight and parameter from $R_f$ were not found elsewhere; the criterion is classical), Theorem 1.3 (the classes are in [B26e]'s census; the cubic-pencil analysis at $q=17$ is new), Remark 1.5 (the class list and duality are [B26e], [B26f]; the non-representation at $q=29,41,53$ is new), Remark 1.6 (the classes are [B26e]'s; the normal-form counts are new), the discussion towards a proof (the trace formula and geometry are [B26f, §4]), and the framing sentences. `NONE-FOUND` rows, and the only claims of this paper, are: the census of Theorem 1.2 and Table 1; the cubic-pencil content of Theorem 1.3; Lemmas 2.1 and 2.2 as stated; the method of §2 and its checks; the search record; Conjecture 1.4 (stated as a conjecture, with no claim that it is proved). The sporadic examples $(27,336)$ and $(32,495)$ of [R12; B26e] appear in the census (Theorem 1.2: $q=27$; $q=32$) and are cited, not claimed. No priority is claimed beyond the search record of this section.
+
+## 5. Limits and what is not claimed
+
+No proof of Theorem 1.2 or Theorem 1.3 is given beyond the reduction to normal forms and the exhaustive computation; Conjecture 1.4 is a conjecture and is not proved. There is no Lean formalisation (§3.6). The computations cover the thirteen prime powers $q\le59$ with $q\not\equiv1\pmod3$, $q\ge5$, and no other $q$; the structure of all two-valued cubic polynomials is not determined for $q=61,64,67,71$ or beyond. For $q=32$ the T4/T5 normal forms of the ordinary class were not sorted into affine classes, so the polynomial-level statement is not verified there (Remark 1.6). The identification of a two-valued $f$ with a class (Proposition 1.1) rests on the classical criterion; the census computes two-valuedness of $f$ only, and "class" in Theorem 1.2 means the class of Proposition 1.1. The trace formula and the Weyl-group statements in §2 are quoted from [B26f] and not re-proved. The reviewing was automated; no human expert has read the paper; the hand check of the numbered statements is the author's.
+
+## Acknowledgements and use of AI
+
+A large-language-model AI assistant was used to write the Lean proofs and the Python checking scripts, to run the prior-art searches, the numerical checks and the verification battery, and to draft this paper. The research idea, the choice of problem and the direction of the work were the author's, and the assistant worked under the author's direction throughout. The author reviewed the paper, checked each numbered statement against its informal counterpart by hand, and takes responsibility for all content. Every formalised statement is checked by the Lean kernel; where a numbered result has no Lean formalisation, the paper says so in its verification section.
+
+## References
+
+* J. Bald, *Cameron–Liebler line classes of PG(3,q) invariant under norm subgroups, with a Lean 4 core*, Zenodo (2026), doi:10.5281/zenodo.25667539. [B26e]
+
+* J. Bald, *Cameron–Liebler line classes from cubic surfaces, with a Lean 4 arithmetic core*, Zenodo (2026), doi:10.5281/zenodo.25673978. [B26f]
+
+* J. Bald, *Cameron–Liebler line classes of PG(3,q) as lattice points, with a Lean 4 core*, Zenodo (2026), doi:10.5281/zenodo.25546305. [B26d]
+
+* P. J. Cameron, R. A. Liebler, Tactical decompositions and orbits of projective groups, *Linear Algebra Appl.* 46 (1982) 91–102. [CL82]
+
+* J. De Beule, J. Demeyer, K. Metsch, M. Rodgers, A new family of tight sets in Q⁺(5,q), *Des. Codes Cryptogr.* 78 (2016) 655–678; arXiv:1409.5634. [DDMR16]
+
+* T. Feng, K. Momihara, Q. Xiang, Cameron–Liebler line classes with parameter $x=(q^2-1)/2$, *J. Combin. Theory Ser. A* 133 (2015) 307–338; arXiv:1406.6526. [FMX15]
+
+* T. Feng, K. Momihara, M. Rodgers, Q. Xiang, H. Zou, Cameron–Liebler line classes with parameter $x=(q+1)^2/3$, *Adv. Math.* 385 (2021) 107780; arXiv:2006.14206. [FMRXZ21]
+
+* F. Ihringer, A survey of Cameron–Liebler sets and low degree Boolean functions in Grassmann graphs, arXiv:2411.16288v2 (2025). [I25]
+
+* T. Penttila, Cameron–Liebler line classes in PG(3,q), *Geom. Dedicata* 37 (1991) 245–252. [P91]
+
+* M. Rodgers, *On some new examples of Cameron–Liebler line classes*, PhD thesis, University of Colorado Denver, 2012. [R12]
+
+* M. Rodgers, Cameron–Liebler line classes, *Des. Codes Cryptogr.* 68 (2013) 33–37; arXiv:2006.16352. [R13]
+
+
+STATEMENT SHEET (numbered statements, status, checks):
+
+# STATEMENT_SHEET — numbered statements, sources, checks
+
+Paper: PAPER.md (house format of Draft v1, 26 December 2026). Frozen revision r1 sha256 is recorded
+in `records/frozen_revision_r1.txt`. There is **no Lean core**: no statement below has a Lean
+counterpart; the "Lean" column is empty throughout. Sources: the paper's own prose proof ("prose"),
+the deposited computation, the cited papers, and the independent checks in
+`records/repro/independent/`.
+
+| label | statement (short) | status | Lean | source / check |
+|---|---|---|---|---|
+| eq. (1) | CL line class: $\mathbf 1_{\mathcal L}(\ell)=\sum_{Q\in\ell}c(Q)$, total $x$ | cited | — | [CL82; P91; B26f, §2, Lemma 2.1]; EXISTS-FULL row C2 of GATE |
+| def. | two-valued / one-valued $f$; $R_f$, $N_U(f)$, $\Omega$, $U_\ell$ | definition | — | paper §1; matches the program's definitions (§2, `cls.c`) and `indep_cls.c` |
+| **Prop 1.1** | two-valued $f$ → weight $c$, line sums 0/1, class $\{N_{U_\ell}=v_1\}$ in $\Omega$, parameter $x$, complement $q^2-1-x$; one-valued → $\varnothing$ or $\Omega$ | prose proof (6 lines) | — | proof in §1; checked on all lines at $q=5,8,9,11,17$ (`indep_geom.py`); formula checked against every T line (`check_numbers.py`) |
+| known examples | (E), (F), (E$_2$): polynomials, values, parameters, twist | cited | — | [B26f] Thms 1.1, 1.4, 1.5, 1.7, 1.8, Rem. 8.5; independently reconstructed and matched at $q=5,8,9,11,17,23,29,32$ (`indep_pencils.py`) |
+| **Thm 1.2** | census for $q\in\{23,27,29,32,41,47,53,59\}$: only (E), twist, (F), (E$_2$) classes; normal-form counts; $n=q-1$ except $13$ at $q=27$ | computation | — | reproduced on two machines; independent re-implementation agrees on all 13 $q$; `check_numbers.py` ALL_OK; not a proof |
+| **Table 1** | counts of the census, all 13 $q$ | computation | — | `NUMBERS.md`; `numbers.json`; reproduced from `outputs/` without `cluster.py` |
+| **Thm 1.3** | $q\le17$: classes are in [B26e]'s census, more two-valued polynomials than the list; $q=17$: first kind from 8 polynomials $s(s^2+3r^2)+br$, values $q^2,q^2+q$; (E) also from 32 forms with $D=q$; $q=5,9$ single class = first kind; $q=8,11$ single pair | computation + cited | — | reproduced; `indep_geom.py` (q=17 first kind), `indep_pencils.py`, `indep_cls.c` (q=5,8,9,11,17); class-level facts in [B26e] Table 2 |
+| **Conj. 1.4** | for all $q\ge23$ ($q\not\equiv1\bmod3$) only (E)+twist, (F), (E$_2$)+twists at the level of classes | conjecture | — | stated as a conjecture; no proof; even-$q$ polynomial-level case not verified at $q=32$ (Remark 1.6) |
+| **Rem 1.5** | [B26e] classes = Table 1 + first kind at $q=29,41,53$; first kind not from cubic polynomials at 29,41,53 (at 5,9,17 it is); at 29,41,53 the two $x=(q^2-1)/2$ classes are the two orbits of the second kind, complements and correlation images ([B26f, Prop 8.4]); at $q=17$: $\mathcal L_z$ and (E), each self-complementary; $q=5,9$: one class $\mathcal L_z$ | cited + census | — | [B26e] Thm 1.7, Table 2; [B26f] Prop 8.4, Rem 8.5; census (Thms 1.2, 1.3); hash equalities in `out_171.txt` / `out_291.txt` |
+| **Rem 1.6** | $q=32$: ordinary class from 30752+984064 T4/T5 forms, not sorted; supersingular 93 T1 + 31 T2, $D=2q$; norm 31 T3, $D=3q$ | computation + cited | — | [B26e]; [B26f] Thms 1.5, 1.8, 1.7; `./cls 2 5 45` (sha `b6b340ea…`); `indep_cls.c` |
+| **Lemma 2.1** | normal forms of cubic polynomials: $f_3\in\{T1,\dots,T5\}$, $f_2$ in a complement of $\langle \partial_s f_3,\partial_r f_3\rangle$; dimensions | prose proof | — | proof in §2; dimensions checked against the tested counts and against `indep_cls.c` (own complement) |
+| **Lemma 2.2** | $N_U$ invariant under $U(\lambda)\mapsto U(\kappa\lambda+\kappa')$; reduction to $\lambda^3+a\lambda+b$ / $\lambda^3+a\lambda^2+c$ / $\lambda^3+b\lambda+c$ | prose proof | — | proof in §2; `indep_cls.c` does not use it (all monic cubics) and agrees |
+| §2 *Checks* (1) | without translation reduction, $f_2$ over all quadratic forms: same classes; count $\times q^2$ for $q=5,11$ | computation | — | re-done: `indep_fullquad_q*.log` (13200, 90776, 54450) |
+| §2 *Checks* (2) | class parameters/shifts agree with [B26e] | comparison | — | `check_numbers.py`; [B26e] Table 2 |
+| §2 *Checks* (3) | the pencils of [B26f] are found with gaps $D=2q,3q$ | computation | — | `indep_pencils.py` (values and class match) |
+| §2 towards a proof | trace formula, Eckardt point, $W(E_6)$, monodromy not done; $q=17$ observation | cited discussion | — | [B26f, §4, Props 4.4, 7.5]; no claim |
+| §3 verification | reproduced, independent re-implementation, layers, no Lean | record | — | `REPRO.md`, `NUMBERS.md`, `LAYER13_BLIND.md`, `LAYER14.md`, `LAYER15_CLAIMS.md`, `REVIEW_TRIAGE.md` |
+| §4 prior art | search record, gate of 16 rows, Rodgers | record | — | `SCOUT.md`, `GATE.md`, `records/rodgers_check_census.md` |
+| §5 limits | no Lean; computations finite; $q=32$ T4/T5 not sorted; etc. | record | — | matches §3.5, §3.6 |
+
+**Not formalised (all statements).** Proposition 1.1, Theorem 1.2, Table 1, Theorem 1.3, Conjecture
+1.4, Remarks 1.5–1.6, Lemmas 2.1–2.2, the method and checks of §2, and every claim of §§3–4 have no
+Lean counterpart. The paper says so in §3.6 and §5.
+
+**Internal apparatus.** Numbered statements: Proposition 1.1, Theorem 1.2, Theorem 1.3, Conjecture
+1.4, Remark 1.5, Remark 1.6, Lemma 2.1, Lemma 2.2; equation (1); Table 1. Every cross-reference
+("Lemma 2.1", "Table 1", "Remark 1.6", "§3.6", "§4", "§2") resolves to a printed item.
+
+
+PRIOR-ART GATE (signed claim sheet and verdicts):
+
+---
+paper: PaperCubicCensus
+gate_version: 1
+claims_frozen_at: 2026-12-27T05:10:00Z
+prior_art_started_at: 2026-12-27T05:10:00Z
+prior_art_finished_at: 2026-12-27T05:25:00Z
+formalization_started_at: null
+decision: REFRAME
+---
+
+# GATE — Pencils of plane cubics and Cameron–Liebler line classes: a census for q ≤ 59
+
+**Input.** `cl-cubic-pencils-census-paper.pdf` (Draft v1, 26 December 2026, 5 pp, sha256
+`c716ccd7…55de`) and `cl-cubic-pencils-census.zip` (25 files, sha256 `795d2799…c909`, 21 lines in
+SHA256SUMS). Fresh unpack: `supplement_unpack/`; task #60, `AFM/PaperCubicCensus/`.
+
+**Timing disclosure.** Pre-formalisation gate on a paper with **no Lean core** (see "Lean decision"
+below): no `.lean` file exists and none is planned, so `formalization_started_at` is null. The gate
+was frozen before any edit of the paper and before the reproduction runs. The input paper's own
+search of 26 December 2026 (§4 "Record") was re-run and extended on 27 December 2026 (SCOUT.md §0);
+"not found" means not found in the sources searched (SCOUT.md §4).
+
+**Scope.** Rows follow the numbered statements of Draft v1 in printed order, plus the known
+pencils it cites, the §2 computation record, the §3 discussion, and a dedicated Rodgers row. Draft
+v1 is 5 pp and has no abstract-level theorem beyond Proposition 1.1, Theorem 1.2, Theorem 1.3,
+Conjecture 1.5, Remarks 1.6–1.7, Lemmas 2.1–2.2.
+
+## Claim sheet (frozen at `claims_frozen_at`)
+
+| id | claim (with hypotheses) | Lean name (planned) | relies on |
+|----|--------------------------|---------------------|-----------|
+| C1 | **Proposition 1.1.** q a prime power, q ≢ 1 (mod 3), F = F_q, E = F_{q³}, N the norm, PG(3,q) = PG(E⊕F), P = ⟨(0,1)⟩, π = {t=0}, Ω = lines missing P and not in π. For f ∈ F[s,r] put R_f(u) = #{(s,r): f(s,r)=u}, N_U(f) = Σ_{λ∈F} R_f(U(λ)) over cubics U without a root in F. If f is two-valued with values v1 < v2, D = v2−v1, c(⟨(v,1)⟩) = (v2/q − R_f(Nv))/D (v ≠ 0), c(⟨(v,0)⟩) = 0, c(P) chosen so lines through P sum to 0, then every line has sum 0 or 1, {ℓ∈Ω: N_{U_ℓ}(f) = v1} is a Cameron–Liebler line class in Ω with parameter x = (q+1)((q−1)v2 + q(R_f(0)−q²))/D, the lines with value v2 form the complementary class in Ω (parameter q²−1−x), and a one-valued f gives ∅ or Ω. | — (no Lean core; see Lean decision) | C2, C9, C10 |
+| C2 | **CL criterion used in the proof of Proposition 1.1.** A function c on the points whose line sums lie in {0,1} has {ℓ: Σ_{Q∈ℓ}c(Q)=1} a Cameron–Liebler line class with parameter Σ_Q c(Q) (classical row-space criterion; cited as [B26f, Lemma 2.1]). | — (cited) | [CL82], [P91], [B26f, Lemma 2.1] |
+| C3 | **Known pencils (E), (F), (E₂) of [B26f].** (E) q odd: f = g(s)−sr² (g a cubic permutation polynomial, g(0)=0), values q²−2q, q², x = (q²−1)/2 (q≡1 mod 4) or (q+1)(q−3)/2 (q≡3 mod 4); twist g(s)−νsr² complementary in Ω. (F) q≡2 (mod 3): norm pencil, R_f(u) = #{trace 1, norm u+1/27}, values q²−2q, q²+q, x = (q+1)²/3. (E₂) q = 2^k, k odd: f = r(s²+s+r) (ordinary) and f = s(r²+sr+1) (supersingular), x = (q+1)(q−2)/2. | — (cited) | [B26f] Thms 1.1, 1.4, 1.5, 1.7, 1.8; [B26e] Table 2 |
+| C4 | **Theorem 1.2 (census, q ∈ {23,27,29,32,41,47,53,59}).** Every two-valued cubic polynomial over F_q gives one of the classes of (E), (F), (E₂) of [B26f], a shift of one, or the complement in Ω of one. In the normal forms of Lemma 2.1: for q odd there are 3n normal forms with three rational points at infinity and n with one, all with D = 2q; for q≡2 (mod 3) there are n with no rational point at infinity, with D = 3q; n = q−1 except n = 13 for q = 27, where R_f(−u) = R_f(u). | — (computation) | C9, C10, C11; new |
+| C5 | **Table 1 (census counts).** Number of normal forms tested, two-valued and one-valued counts, classes (parameters, shifts), normal forms by type T1–T5, for all thirteen q = 5, 8, 9, 11, 17, 23, 27, 29, 32, 41, 47, 53, 59. | — (computation) | supplement outputs; new |
+| C6 | **Theorem 1.3 (small fields q ∈ {5,8,9,11,17}).** Every two-valued cubic gives a class in the census of [B26e], but there are more two-valued polynomials than (E), (F), (E₂) give. At q = 17: the first-kind class (parameter 144, four shifts) comes from the eight polynomials s(s²+3r²)+br, b a non-square, values q², q²+q; the (E) class comes, besides the 64 normal forms with D = 2q, from 32 normal forms with one rational point at infinity and D = q. For q = 5, 9 the single class found is the first kind; for q = 8, 11 a single pair of classes because the parameters of (E)/(E₂) and (F) coincide. | — (computation) | [B26e] Table 2; new cubic-pencil content |
+| C7 | **Conjecture 1.5.** For every prime power q ≥ 23 with q ≢ 1 (mod 3), the two-valued cubic polynomials over F_q are, up to affine substitutions and scalar multiples: (E) and its twist for q odd; (F) for q≡2 (mod 3); for q even, the two pencils of (E₂) or their twists. Stated as a conjecture; no proof claimed (Draft v1 §3 gives only a normal-form reduction). | — (conjecture) | new statement |
+| C8 | **Remark 1.6 (the other classes of [B26e]).** By [B26e] the classes with this cyclic group for q ≤ 53 are those of Table 1 plus the first-kind classes for q≡1 (mod 4); at q = 29, 41, 53 these do not appear in Table 1 (not given by cubic polynomials in the sense of Proposition 1.1), at q = 5, 9, 17 they do; for q≡1 (mod 4) the two classes with parameter (q²−1)/2 in Table 1 are complements in Ω and correlation images of shifts of each other ([B26f, Prop 8.4]) and are the two orbits of the second kind of [B26e]. | — (cited + census) | [B26e] Thm 1.7, Table 2; [B26f] Prop 8.4, Rem 8.5; new: non-representation at 29, 41, 53 |
+| C9 | **Lemma 2.1 (normal forms).** Every cubic f ∈ F[s,r] is, after an affine substitution and a scalar multiple, f = f₃+f₂+as+br+d with f₃ one of T1 sr(s+r), T2 s·n(s,r), T3 m(s,r), T4 s²r, T5 s³ (n fixed irreducible quadratic, m fixed irreducible cubic), and f₂ in a fixed complement of span{∂f₃/∂s, ∂f₃/∂r} in the space of quadratic forms; the complement has dimension 1 except T4 in characteristic 2 and T5 in characteristic ≠ 3 (dimension 2) and T5 in characteristic 3 (dimension 3); the symmetry group of f₃ is not divided out. | — (elementary) | PGL₂(q) 3-transitivity; new as stated |
+| C10 | **Lemma 2.2 (list of cubics).** N_U(f) is unchanged under U(λ) ↦ U(κλ+κ′); every cubic without a root is brought to λ³+aλ+b if 3 ∤ q, and to λ³+aλ²+c (a ≠ 0) or λ³+bλ+c if 3 ∣ q. | — (elementary) | new as stated |
+| C11 | **§2 method and Checks (1)–(3).** cls.c enumerates the normal forms, computes R once per (f₃,f₂,a,b) at d = 0, evaluates N_U over the cubics of Lemma 2.2 without a root, stops at the third value; cluster.py groups by the canonical weight hash (u↦y₀u^{p^j}) and computes x by Proposition 1.1. Checks: (1) full enumeration without the translation reduction (f₂ over all quadratic forms) for q = 5, 8, 11: same classes, two-valued count multiplied by q² for q = 5, 11; (2) parameters and shifts agree with [B26e]; (3) the pencils of [B26f] appear with D = 2q, 3q. | — (computation) | supplement; reproduced here (validation (1) re-done, program not shipped) |
+| C12 | **§3 towards a proof.** For smooth X_{f,U}: f(s,r) = U(λ), N_U = q²+q(τ−1) with τ the trace of Frobenius on the Picard group ([B26f, §4]); for (E) the curve f=0 is a line and a conic meeting in an Eckardt point; for (F) three conjugate lines (nine lines, a pair of Steiner trihedra); for irreducible U this forces Frobenius into a small part of W(E₆) ([B26f, Props 4.4, 7.5]); a monodromy computation is not done; the q = 17, D = q examples show a proof must use the size of q. | — (discussion) | [B26f] §4, Props 4.4, 7.5 |
+| C13 | **§4 search record.** Search of 26 December 2026: OpenAlex relevance query 62 records (first 25 read); OpenAlex 33 records since 2021 with "Cameron-Liebler" in title or abstract; arXiv two queries; GitHub only the author's repositories; Mathlib commit d7415179 no file; Zenodo 15 records; "not checked: the thesis of Rodgers". | — (framing) | SCOUT.md; Rodgers thesis now read |
+| C14 | **§1 framing: known families and counting sentence.** "The known families with this group (parameters (q²−1)/2, (q+1)(q−3)/2, (q+1)(q−2)/2, (q+1)²/3) all come from cubic f"; "the counts fit the list exactly": sr(s+r) has symmetry group of order 6, a polynomial of type (E) has three images (the choice of the line), a twist one, the norm pencil one, so per scalar multiple there is one pencil of type (E), one twist and (q≡2 mod 3) one norm pencil and nothing else. | — (cited + arithmetic) | [B26e] Table 2; [B26f]; counts verified from outputs |
+| C15 | **Remark 1.7 (q even).** For q = 32 the class of the ordinary type comes from 30752+984064 normal forms of types T4 and T5 (repeated factor), not sorted into affine classes; the supersingular type and the norm pencil behave as for odd q. | — (computed) | [B26e] (two x=495 classes), [B26f] Thms 1.5, 1.8; counts new |
+| R1 | **Rodgers check.** No publication, preprint, arXiv item, repository, Zenodo record or coauthor paper of M. Rodgers, and not his PhD thesis (full text), concerns cubic pencils or two-valued N_U. The thesis contains the sporadic examples (27,336) and two (32,495) (a dual pair) found by orbit search, and the families ½(q²−1) (q<200) and ⅓(q+1)² (q≤128); these are already recorded in [B26e] Table 2. | — (audit row) | records/rodgers_check_census.md |
+
+## Verdicts
+
+| id | verdict | locator | consequence |
+|----|---------|---------|-------------|
+| C1 | `EXISTS-PARTIAL` | SCOUT.md §0–2; criterion classical [CL82; P91; B26f Lemma 2.1]; the explicit weight c from R_f and the parameter formula x were not located in the sources searched | cite the criterion; claim the explicit two-valued translation and formula; proof is 6 elementary lines, checked here |
+| C2 | `EXISTS-FULL` | [B26f, Lemma 2.1] (Cameron–Liebler [CL82], Penttila [P91]); [B26e, §1] | cite, never claim as new |
+| C3 | `EXISTS-FULL` | [B26f] Thms 1.1, 1.4, 1.5, 1.7, 1.8 and §1; [B26e] Table 2; [B26f] Rem 8.5 (twist = complement) | cite; not this paper's result |
+| C4 | `NONE-FOUND` | SCOUT.md §0–1: no classification of two-valued cubic pencils in OpenAlex (62 relevance; 33 CL since 2021), arXiv (33 CL entries; 18 "pencils of cubics"), GitHub, Mathlib d7415179, Zenodo (16, all author's); [B26e] lists the classes, not the cubic-pencil census; [B26d] enumerates classes for q≤19 | the paper's main claim (computation) |
+| C5 | `NONE-FOUND` | same; computation reproduced in `REPRO.md`, numbers in `NUMBERS.md` | claim as the census table |
+| C6 | `EXISTS-PARTIAL` | [B26e] Thm 1.7, Table 2 (q=5,8,9,11,17 rows); [B26c] / [FMX15; DDMR16] for the first-kind class L_z; [FMRXZ21] for q=8,11; the cubic-pencil analysis at q=17 (the eight polynomials, the 32 normal forms with D=q) is new | cite class-level existence; claim only the cubic-pencil part |
+| C7 | `NONE-FOUND` | no earlier statement found; a conjecture must be labelled as one; its even-q clause is stronger than what q=32 verifies at class level (see Framing decisions 2) | state as a conjecture; no first-ness language beyond the search record |
+| C8 | `EXISTS-PARTIAL` | [B26e] Thm 1.7(a), Table 2 (orbits 4, 28↔28 at q=29; 40↔40 at 41; 52↔52 at 53; q=17: 4,16); [B26f] Prop 8.4 and Rem 8.5 | cite the class list and duality; claim the non-representation at q=29,41,53; the q≡1 (mod 4) sentence must be corrected (Framing decisions 5) |
+| C9 | `NONE-FOUND` | elementary (PGL₂(q) sharp 3-transitivity; translation); no earlier statement located; standard algebra | claim as an elementary lemma |
+| C10 | `NONE-FOUND` | elementary (cubing is a bijection of F since q ≢ 1 mod 3; translation); no earlier statement located | claim as an elementary lemma |
+| C11 | `NONE-FOUND` | computation record; reproduced from a fresh unpack (local + two machines, `REPRO.md`); Check (1) is not shipped and was re-implemented here | claim the method; report validation re-done |
+| C12 | `EXISTS-PARTIAL` | [B26f, §4], Prop 4.4, Prop 7.5 (trace formula; Eckardt point; W(E₆) restriction); the monodromy plan is not a result | cite; keep as discussion, no claim |
+| C13 | `NONE-FOUND` | re-run 27 Dec 2026: SCOUT.md §0 (OpenAlex 62 and quoted 33; arXiv 33 CL / 18 pencils of cubics; GitHub 17 repos; Mathlib d7415179; Zenodo 16). Rodgers thesis now read (R1) | replace "not checked" by the Rodgers check; record the refreshed counts |
+| C14 | `EXISTS-PARTIAL` | [B26e] Table 2 confirms the class parameters; the sentence "all come from cubic f" must be restricted to the families (E),(F),(E₂) of [B26f] (L_z at q=29,41,53 is not); the counting sentence was verified from the outputs | cite; restrict wording (Framing decisions 4, 7) |
+| C15 | `EXISTS-PARTIAL` | [B26e] (q=32: two classes x=495); [B26f] Thm 1.5 (ordinary class), Thm 1.8 (supersingular class), Thm 1.7 (norm); the normal-form counts are new | cite the classes; claim the counts |
+| R1 | `NONE-FOUND` | `records/rodgers_check_census.md`; Rodgers thesis full text (sha256 `034fad0e…18fd`) has 0 occurrences of "cubic"; the sporadic (27,336), (32,495) are prior ([R12], [B26e]) | no Rodgers content on this question; cite [R12] for the sporadic examples |
+
+## Decision: REFRAME
+
+Two rows are `EXISTS-FULL` (C2, the classical CL criterion; C3, the known pencils of [B26f]).
+They are cited, not claimed. Everything this paper claims as new is a `NONE-FOUND` row (C4, C5,
+C9, C10, C11, C13, C7's statement) or a named new part of an `EXISTS-PARTIAL` row (C1's explicit
+formula, C6's cubic-pencil analysis at q=17, C8's non-representation at q=29,41,53, C15's counts).
+
+## Framing decisions (applied in the house-format paper)
+
+1. **Known pencils.** (E), (F), (E₂) and their shifts/twists/complements are [B26f] (now a Zenodo
+   preprint, DOI 10.5281/zenodo.25673978, 27 December 2026; the reference in Draft v1 says "Draft
+   v6, unpublished"); the list of all classes with this group for q ≤ 53 is [B26e] (DOI
+   10.5281/zenodo.25667539, 26 December 2026); the class enumeration for q ≤ 19 is [B26d] (DOI
+   10.5281/zenodo.25546305). None is claimed new.
+2. **The conjecture.** State it as a conjecture. For q odd and q≡2 (mod 3) the census verifies the
+   polynomial-level statement for q ∈ {23,…,59}; for q even the measure at q=32 is at class level
+   only (ordinary normal forms not sorted into affine classes), so Draft v1's "polynomials with
+   the counts of the two pencils" must be replaced by an explicit class-level statement or by a
+   remark that the polynomial-level even-q clause is not verified at q=32.
+3. **Rodgers.** Draft v1 §4 says the thesis "was not available"; it was obtained and read (in task
+   #57 and re-grepped here). Replace the sentence by the Rodgers check: no cubic-pencil content;
+   the sporadic (27,336) and (32,495) (dual pair) are prior and agree with the census.
+4. **Abstract.** "The known families with this group (parameters …) all come from cubic f" must
+   name the families (E), (F), (E₂) of [B26f]; the first-kind family L_z (same parameter
+   (q²−1)/2) is not from cubic polynomials at q=29,41,53 (Remark 1.6 itself says so).
+5. **Remark 1.6.** Draft v1's sentence "For q≡1 (mod 4) the two classes with parameter
+   (q²−1)/2 in the table are complements of each other in Ω … these are the two orbits of the
+   second kind in [B26e]" is false at q=17 (the two x=144 classes are L_z and the (E) class, each
+   self-complementary) and has no two-class instance at q=5, 9 (one class each). Restrict it to
+   q=29,41,53 and state the q=17 case separately. "for all lines when q ≤ 29" is also stale:
+   [B26f] Prop 8.4 is checked for all lines at q=5,11,17,23,29,41,53 (and 9,27).
+6. **Theorem 1.2 counting sentence.** "for a class with n shifts there are 3n normal forms with
+   three rational points at infinity and n with one" compresses two facts: the 3n T1 normal forms
+   give the (E) class (3 per shift: the three factors of sr(s+r)), the n T2 normal forms give the
+   twist. The bracketed counts in Table 1 are totals over the complementary pair; make this
+   explicit.
+7. **Counting paragraph "the counts fit the list exactly".** Verified from the outputs
+   (66 = 3·22 T1 and 22 = 1·22 T2 at q=23; 84 = 3·28 and 28 at q=29; etc.; 32 = 13·2 + 6 at q=27
+   no — 39 = 3·13, 13 = 1·13). Claim as arithmetic explanation, not as proof.
+8. **Theorem 1.3 at q=17** should name the two values q², q²+q and D=q for the first-kind
+   polynomials, and note the (E) class also has 32 normal forms with D=q (already in Draft v1).
+9. **Lean core.** Decided: none. The main claims are exhaustive computations (up to 7.6·10⁸ normal
+   forms per field) and a conjecture; the general lemmas (2.1, 2.2) are classical algebra and
+   Proposition 1.1 is a short deduction from the classical criterion [B26f, Lemma 2.1]. A Lean core
+   would formalise restatements not used by the main results; stated explicitly in the paper
+   (Verification / Limits).
+
+## Not checked / gaps
+
+- Paywalled 2025–2026 issues are seen through OpenAlex/arXiv only; MathSciNet and zbMATH were not
+  searched for this question (the CL-side coverage of the series scouts is cited).
+- The search cannot exclude unindexed or private manuscripts.
+- [FMRXZ21], [FMX15], [DDMR16], [R12], [B26e], [B26f], [B26d], [I25] were read earlier in the
+  series scouts (PaperCLCubic `scout_raw/`, PaperNormGeneral); for this gate the relevant passages
+  were re-read: [B26e] Thm 1.7 and Table 2; [B26f] Props 8.4, Rem 8.5; [R12] full text grep.
+
+
+SCOUT (search log):
+
+# SCOUT — prior-art search for PaperCubicCensus
+
+Pencils of plane cubics and Cameron–Liebler line classes: a census for q ≤ 59 (Josh Bald, Draft v1
+of 26 December 2026, 5 pp, PDF sha256 `c716ccd7…55de`; supplement `cl-cubic-pencils-census.zip`,
+sha256 `795d2799…c909`, 25 files, 21 lines in SHA256SUMS). Task #60, `AFM/PaperCubicCensus/`.
+
+**Date:** 2026-12-27, 05:10–05:25Z. **Tools:** OpenAlex API (`api.openalex.org`), arXiv API
+(`export.arxiv.org`), GitHub API via `gh`, Zenodo API (`zenodo.org/api`), full text of Rodgers' 2012
+thesis (`records/rodgers_thesis_ghent.txt`, from the Ghent PDF sha256 `034fad0e…18fd`), the series
+scout records (PaperCLCubic `SCOUT.md`, `records/rodgers_check.md`, `scout_raw/`; PaperNormGeneral).
+**Classification enum:** EXISTS-FULL / EXISTS-PARTIAL / NONE-FOUND.
+
+**Timing disclosure.** Pre-formalisation gate on a paper with no Lean core (GATE.md, "Lean
+decision"). No `.lean` file exists or is planned. The paper's own §4 search of 26 December 2026 was
+re-run and extended here; everything below is the 27 December record.
+
+## 0. Dated log
+
+| # | what | command / URL | result |
+|---|------|---------------|--------|
+| 1 | OpenAlex relevance query of the paper | `api.openalex.org/works?search=Cameron-Liebler line classes classification cyclic group orbits&per-page=25&page=1..3` → `scout_raw/openalex_relevance_p{1,2,3}.json` | **62 records** (paper: 62 ✓); all 62 titles read: CL papers, group theory, designs; nothing on cubic pencils or on which cubic f give two-valued N_U; the nearest are the PGL(2,q) classification (2026/2018) and the author's own enumerations |
+| 2 | OpenAlex CL since 2021 | `filter=title_and_abstract.search:"Cameron-Liebler",from_publication_date:2021-01-01` → `scout_raw/openalex_cl_since2021.json` | **33 records** (quoted query; unquoted gives 36) — reproduces the paper's 33; 4 are non-mathematical (name collisions in abstracts), the rest are the known families, surveys and the author's own papers; none on cubic pencils |
+| 3 | arXiv all "Cameron-Liebler", newest 100 | `export.arxiv.org/api/query?search_query=all:"Cameron-Liebler"&max_results=100&sortBy=submittedDate` → `scout_raw/arxiv_cl_all.xml` | **33 entries** (2012-05 → 2026-08): construction papers, polar-space/generator analogues, survey 2411.16288, Ihringer–Rodgers; none on cubic pencils |
+| 4 | arXiv "pencils of cubics" | `search_query=all:"pencils of cubics"&max_results=30` → `scout_raw/arxiv_pencils_of_cubics.xml` | **18 entries**: classical pencils over R/C (Hesse pencil, flex lines, rational surfaces), Günay–Lavrauw 2021 on pencils of cubics on P¹ over finite fields (char >3), none on specific/two-valued N_U sums |
+| 5 | OpenAlex topical | `search=` "Cameron-Liebler cubic pencils" (3), "pencil of plane cubics finite field point count" (3174, top 5 read), "two-valued cubic pencils finite fields" (7123, top 5), "cubic surface point counts statistics finite field" (24652, top 5), "classification Cameron-Liebler line classes cyclic group order q^2+q+1" (74, top 5) | top hits: Hesse pencil (2009), Günay–Lavrauw (2021), Asgarli–Ghioca, *Linear systems of geometrically irreducible plane cubics over finite fields* (2025), *Cubic surfaces over finite fields* (2010), *Arithmetic statistics on cubic surfaces* (2020), *Counting plane cubic curves over finite fields with a prescribed number of rational intersection points* (2021), *The Cayley–Bacharach theorem for plane cubics, formalised in Lean 4* (2026) — none on two-valued sums or on N_U |
+| 6 | GitHub repositories | `gh api search/repositories -f q=Cameron-Liebler` → `scout_raw/github_repos.json` | **17 repositories**: 16 `jpbald93/…` and `DanPalmarin/CLsetEnumeration` (GAP enumeration); no census repository exists (this paper has none yet) |
+| 7 | GitHub code | `gh api search/code`: `"Cameron-Liebler" language:Lean` = **0**; `"Cameron-Liebler" cubic` = 21 hits, all bibliography dumps, RSS feeds, a contextuality solver; `"cubic surface"` etc. nothing on two-valued sums | no formalisation, no prior census |
+| 8 | Mathlib | commit `d7415179a27bca831fb2a1cd5d71988a318bb41f` exists (2026-12-26T18:37:08Z; `scout_raw/mathlib_commit.json`); code search `repo:leanprover-community/mathlib4`: "Cameron" 1 hit (`docs/1000.yaml` only), "Liebler" **0**, "Eckardt" **0**, "cubic surface" **0**, "Cameron-Liebler" **0** | no file on these objects (paper: Mathlib d7415179 no file ✓) |
+| 9 | Zenodo | `zenodo.org/api/records?q="Cameron-Liebler"&size=25&sort=newest` → `scout_raw/zenodo_cl.json` | **16 records** on 27 Dec (15 on 26 Dec, paper's count ✓; new: the cubic-surfaces paper, 27 Dec), all by J. Bald; the two cited preprints are `10.5281/zenodo.25667539` ([B26e], 26 Dec) and `10.5281/zenodo.25673978` ([B26f], 27 Dec); the lattice-points paper [B26d] is `10.5281/zenodo.25546305`; none on cubic pencils |
+| 10 | Rodgers thesis (full text) | `grep -i` on `records/rodgers_thesis_ghent.txt` (125 469 chars, sha256 `1a536e61…e3ab`; from PDF sha256 `034fad0e…18fd`) | **"cubic": 0 occurrences**, "two-valued": 0; only "pencil of lines/circles" in other senses; §4.1–4.3: ½(q²−1) q<200, ⅓(q+1)² q≤128, sporadic (27,336) and two (32,495) (dual pair) by orbit search → prior, recorded in [B26e] Table 2 |
+| 11 | Rodgers corpus (from task #57) | `AFM/PaperCLCubic/records/rodgers_check.md` and `scout_raw/` | arXiv 6 Rodgers CL papers, OpenAlex 11 works, zbMATH 8, GitHub 16 repos (tooling only), Zenodo 0, coauthors; 0 hits cubic surfaces/pencils — none on this question |
+| 12 | Series prior records | `AFM/PaperCLCubic/{SCOUT.md,PAPER.md}`, `AFM/PaperNormGeneral/{GATE.md,PAPER.md}` | [B26e] Thm 1.7 + Table 2: complete list of classes with the cyclic group for q ≤ 53 (orbits 4 and 28↔28 at q=29 etc.; q=17 row "4, 16: L_z; second kind, found in [B26d]"); [B26f] Props 8.4, Rem 8.5 (duals; complement = twist); [B26d]: enumeration q ≤ 19 |
+| 13 | Searches with the other group names | OpenAlex "classification Cameron-Liebler line classes cyclic group order q^2+q+1" (74), "Cameron-Liebler cubic pencils" (3) | only the author's papers and unrelated group-theory records |
+
+## 1. Verdict rows (claim-sheet numbering of `GATE.md`)
+
+| id | claim | verdict | locator / gap |
+|----|-------|---------|----------------|
+| C1 | Prop 1.1: two-valued f → weight c, CL class in Ω, parameter x; one-valued → ∅ or Ω | `EXISTS-PARTIAL` | criterion classical [B26f Lemma 2.1; CL82; P91]; explicit weight/parameter from R_f not found in #1–13 |
+| C2 | CL criterion (line sums 0/1 ⇒ CL class) | `EXISTS-FULL` | [B26f Lemma 2.1]; [CL82; P91]; [B26e §1] |
+| C3 | Known pencils (E), (F), (E₂): values, parameters, twist/shift | `EXISTS-FULL` | [B26f] Thms 1.1, 1.4, 1.5, 1.7, 1.8, Rem 8.5; [B26e] Table 2 |
+| C4 | Thm 1.2: census q = 23, 27, 29, 32, 41, 47, 53, 59; normal-form counts | `NONE-FOUND` | #1–13; [B26e] is the class list, not a cubic-pencil census; [B26d] q ≤ 19 |
+| C5 | Table 1 counts | `NONE-FOUND` | computation |
+| C6 | Thm 1.3: q = 5, 8, 9, 11, 17; q=17 first-kind polynomials; D = q normal forms | `EXISTS-PARTIAL` | class lists [B26e] Table 2, [B26c], [FMX15; DDMR16], [FMRXZ21]; cubic-pencil part new |
+| C7 | Conjecture 1.5 (all q ≥ 23) | `NONE-FOUND` | no earlier statement; conjectural |
+| C8 | Remark 1.6: [B26e] classes, first kind at q=5,9,17 not at 29,41,53, duality, second kind | `EXISTS-PARTIAL` | [B26e] Thm 1.7(a), Table 2; [B26f] Prop 8.4, Rem 8.5; non-representation at 29,41,53 new |
+| C9 | Lemma 2.1 normal forms | `NONE-FOUND` | elementary (PGL₂ 3-transitivity, translation) |
+| C10 | Lemma 2.2 cubic reductions | `NONE-FOUND` | elementary |
+| C11 | §2 method; Checks (1)–(3) | `NONE-FOUND` | computation; reproduced; Check (1) re-done here |
+| C12 | §3 trace formula, Eckardt point, W(E₆), monodromy | `EXISTS-PARTIAL` | [B26f] §4, Props 4.4, 7.5 |
+| C13 | §4 search record | `NONE-FOUND` | re-run above; Rodgers thesis now read |
+| C14 | §1 "known families … all come from cubic f"; counting sentence | `EXISTS-PARTIAL` | [B26e] Table 2; wording restricted to (E),(F),(E₂) |
+| C15 | Remark 1.7 q=32 ordinary class from T4/T5; supersingular, norm | `EXISTS-PARTIAL` | [B26e], [B26f] Thms 1.5, 1.8, 1.7; counts new |
+| R1 | Rodgers check | `NONE-FOUND` | #10–11; sporadic (27,336), (32,495) prior |
+
+## 2. Sources read in detail
+
+- **[B26e]** J. Bald, *Cameron–Liebler line classes of PG(3,q) invariant under norm subgroups, with a
+  Lean 4 core*, Zenodo 26 Dec 2026, DOI 10.5281/zenodo.25667539. Read: Abstract, Thm 1.5–1.7 and
+  Table 2 (the G(q−1) rows q = 5, 8, 9, 11, 17, 23, 27, 29, 32, 41, 47, 53 with x, base classes,
+  orbits, stabilisers, identification). It gives the complete list of classes with the cyclic group
+  for q ≤ 53 and leaves the (17,144) classes other than L_z unexplained; it does not compute N_U
+  of cubic polynomials.
+- **[B26f]** J. Bald, *Cameron–Liebler line classes from cubic surfaces, with a Lean 4 arithmetic
+  core*, Zenodo 27 Dec 2026, DOI 10.5281/zenodo.25673978 (Draft v6 of 26 Dec, read as AFM v1.1.0
+  draft). Read: Thms 1.1, 1.4, 1.5, 1.7, 1.8 (the pencils (E), char 3, (E₂) ordinary, (F),
+  (E₂) supersingular), Prop 8.4 (duals in odd characteristic; all lines checked q=5,11,17,23,29,
+  41,53 and 9,27), Rem 8.5 (complement = twist; q=17 complement is a shift of L; q=29,41,53 two
+  orbits of the second kind).
+- **[B26d]** J. Bald, *… PG(3,q) as lattice points …*, DOI 10.5281/zenodo.25546305: complete lists by
+  enumeration for q ≤ 19; (17,144) classes other than L_z found and left unexplained.
+- **[R12]** M. Rodgers, PhD thesis (2012), full text: §4.1 ½(q²−1) examples by an eigenvector method
+  (group ¼(q−1)(q²+q+1)), §4.2 ⅓(q+1)² examples, §4.3 sporadic (27,336), two (32,495) (dual pair).
+  0 occurrences of "cubic"; no pencils of plane cubics, no two-valued sums.
+- **[FMRXZ21]**, **[FMX15]**, **[DDMR16]**, **[I25]**, **[B26c]**: as read in the PaperCLCubic and
+  PaperNormGeneral scouts (parameter families, first kind, sporadic list). Not re-read in full here;
+  for this paper only their class-level content is used.
+- **Günay–Lavrauw 2021**, *On pencils of cubics on the projective line over finite fields of
+  characteristic > 3*; **Asgarli–Ghioca 2025**, *Linear systems of geometrically irreducible plane
+  cubics over finite fields*; **Hesse pencil** survey (2009): classical pencils, no two-valued N_U.
+
+## 3. Published mathematics
+
+- Cameron–Liebler [CL82], Penttila [P91]: definition, row-space/point-function criterion → C2.
+- Bruen–Drudge, Gavrilyuk–Matkin–Penttila, De Beule–Demeyer–Metsch–Rodgers, Feng–Momihara–Xiang,
+  Feng–Momihara–Rodgers–Xiang–Zou: the known CL families; the group of order q²+q+1 and its
+  invariant classes [B26e]. Parameters here: (q²−1)/2, (q+1)(q−3)/2, (q+1)²/3, (q+1)(q−2)/2.
+- Rodgers 2013 (DCC) search with group ¾(q−1)(q²+q+1); Ihringer survey [I25] lists the sporadic
+  (27,336), (32,495) as such.
+- Classical finite-field algebraic geometry: pencils of plane cubics, cubic surfaces over finite
+  fields, arithmetic statistics (see #4–5); no overlap with the two-valued N_U question.
+
+## 4. Gaps
+
+- OpenAlex/arXiv indexing lags; paywalled 2025–2026 issues seen through indexing only; MathSciNet
+  and zbMATH not queried for this question (series scouts cover the CL side); unindexed or private
+  manuscripts cannot be excluded.
+- The 26 December counts reported in Draft v1 §4 are reproduced: OpenAlex relevance 62 ✓, OpenAlex
+  33 CL since 2021 ✓ (quoted query), Zenodo 15 → 16 (one new record, 27 Dec), GitHub 16 → 17 (the
+  cubic-surfaces repository, or one other); arXiv queries re-run as 33 CL entries and 18 "pencils of
+  cubics" entries; Mathlib d7415179 exists and has no file.
+- "Not checked: the thesis of Rodgers" in Draft v1 is out of date: it is checked here (R1).
+
+## 5. What the paper may claim, and may not
+
+- **May claim** (GATE `NONE-FOUND`): the exhaustive census for the thirteen q (Theorem 1.2,
+  Theorem 1.3, Table 1), the normal-form reduction (Lemmas 2.1, 2.2), the explicit two-valued
+  translation (Proposition 1.1), the non-representation of the first-kind class by cubic
+  polynomials at q = 29, 41, 53, the conjecture for q ≥ 23 — stated as a conjecture, with the
+  even-q clause at class level only, as verified at q = 32.
+- **May not claim**: the CL criterion (C2), the known pencils (E), (F), (E₂) and their parameters
+  (C3), the class list of [B26e] (C8), the trace formula and geometry of §3 (C12), the sporadic
+  examples of Rodgers (R1). No priority beyond the search record of SCOUT §0 and §4; no claim that
+  the conjecture is proved; no claim that the even-q polynomial-level statement is verified at
+  q = 32 (only its class-level shadow is).
+
+
+RODGERS CHECK:
+
+# Rodgers check (for PaperCubicCensus)
+
+Question: does any publication, preprint, arXiv item, thesis section, repository, Zenodo record or
+coauthor paper of Morgan Rodgers concern the classification of cubic pencils / two-valued N_U sums
+— i.e. the question of this paper?
+
+Sources and findings (the corpus search is the one made for the companion paper, task #57, on
+26 December 2026; re-checked here on 27 December 2026):
+
+- Rodgers' PhD thesis (University of Colorado Denver, 2012), full text from the author's Ghent
+  page `https://cage.ugent.be/~mrodgers/papers/thesis.pdf`, PDF sha256
+  `034fad0ed68fcf8d46cc0441c67d39ec5f3d54847e0c25e671e8ae14790f18fd`; extracted text
+  `records/rodgers_thesis_ghent.txt` (sha256 `1a536e61be046691c47c9de0fbed998134fb653bdb9f7f430a1c3374906643ab`,
+  125 469 chars). Searches: "cubic" — **0 occurrences**; "two-valued"/"two valued" — 0; "normal form"
+  — 0; "pencil" occurs only in "flat pencil of lines", "pencil of circles", etc. Content:
+  §4.1 examples with parameter ½(q²−1) for q≡5,9 (mod 12), q<200 (eigenvector method, group
+  ¼(q−1)(q²+q+1)); §4.2 examples with ⅓(q+1)² for q≡2 (mod 3), q≤128 (search); §4.3 the sporadic
+  examples with parameter 336 in PG(3,27) and the two with 495 in PG(3,32) (dual pair), found by
+  orbit search; tables at pp. 53–54. None of this is a cubic-pencil classification.
+- Rodgers, *Cameron–Liebler line classes*, Des. Codes Cryptogr. 68 (2013) 33–37, arXiv:2006.16352:
+  a search with a prescribed group of order ¾(q−1)(q²+q+1), q≡1 (mod 4); not this question.
+- arXiv: 6 Cameron–Liebler entries by Rodgers (2310.14739, 1712.06176, 2006.16352, 2006.14206,
+  1409.5634, 2312.02397); OpenAlex author A5085644200 (11 works); zbMATH (8 records); GitHub user
+  `mjrodgers` (17 tooling repositories); Zenodo (0 Rodgers records): none concerns cubic pencils
+  or two-valued N_U.
+- The sporadic examples (27,336) and (32,495) are prior ([R12, §4.3]; [I25, §5.1.8]; [B26e] Table 2)
+  and appear in our census (Theorem 1.2: q=27; q=32), where they are cited, not claimed.
+- Record of the fuller corpus search: `AFM/PaperCLCubic/records/rodgers_check.md` and
+  `AFM/PaperCLCubic/scout_raw/` (task #57, 26 December 2026).
+
+Conclusion (gate row R1): `NONE-FOUND` — no Rodgers source contains a cubic-pencil classification
+or the two-valued N_U question.
+
+
+REPRODUCTION RECORD (fresh unpack, two machines, independent re-implementation):
+
+# REPRO — reproduction and independent verification record (PaperCubicCensus)
+
+Inputs (sha256):
+- `cl-cubic-pencils-census-paper.pdf` `c716ccd703e551167de5f4b638e797651c8192384c6de5296f7f573898ce55de` (Draft v1, 26 Dec 2026, 5 pp);
+- `cl-cubic-pencils-census.zip` `795d27993953f8b1e091d5ae9559056f93f5b0403d7458c5d8f66f0f3708c909` (25 files; 21 lines in `SHA256SUMS`).
+
+Fresh unpack: `supplement_unpack/` (local) and `~/census_repro/unpack/` on each of two independent machines.
+
+## 1. Checksums and the shipped smoke test
+
+`sha256sum -c SHA256SUMS`: **21/21 OK** on the local machine, on machine A and on machine B.
+`bash run_census.sh` (local, fresh unpack): `lines compared: 56`, **`CENSUS CHECK: PASS`**, 3.8 s wall.
+Local regeneration of the small outputs with the rebuilt `cls` (`gcc -O3 -march=native`):
+`out_51`, `out_23`, `out_32`, `out_111`, `out_171`, `out_231` are byte-identical to the shipped files.
+
+## 2. Full census from the fresh unpack, two machines
+
+`records/run_full_census.sh` unpacks nothing itself (runs in a fresh unpack), rebuilds `cls` with
+`gcc -O3 -march=native` (machine A) and the default compiler (machine B, macOS clang), and runs all
+thirteen `q` (`./cls p k`, plus `./cls 2 5 123` and `./cls 2 5 45` for `q = 32`).
+
+| q | p k | shipped file | sha256 (shipped = regenerated) | machine A s | machine B s |
+|---|---|---|---|---|---|
+| 5 | 5 1 | `out_51.txt` | `77d391d5…e5829` | 0 | 0 |
+| 8 | 2 3 | `out_23.txt` | `e253b2e5…84fb` | 0 | 0 |
+| 9 | 3 2 | `out_32.txt` | `920584ea…2329` | 0 | 0 |
+| 11 | 11 1 | `out_111.txt` | `befe3624…345c` | 0 | 0 |
+| 17 | 17 1 | `out_171.txt` | `51b3ce9c…f7da` | 0 | 0 |
+| 23 | 23 1 | `out_231.txt` | `90933f15…2b75` | 1 | 0 |
+| 27 | 3 3 | `out_33.txt` | `9f2fffb1…f595` | 744 | 603 |
+| 29 | 29 1 | `out_291.txt` | `224dd281…f859` | 3 | 3 |
+| 32 | 2 5 123 | `out_25_types123.txt` | see below | 0 | 0 |
+| 32 | 2 5 45 | (regenerated) | `b6b340ea…a35d` (1,014,816 T lines) | 13 | 11 |
+| 41 | 41 1 | `out_411.txt` | `f022b3cc…71b2` | 27 | 27 |
+| 47 | 47 1 | `out_471.txt` | `1970cc1a…4f4a` | 63 | 64 |
+| 53 | 53 1 | `out_531.txt` | `b1f1fde1…5736` | 141 | 141 |
+| 59 | 59 1 | `out_591.txt` | `459a2b2b…e23e` | 279 | 284 |
+
+All shipped outputs are reproduced **byte-identically** on both machines (the sha256 of each
+regenerated file equals the shipped `SHA256SUMS` entry; machine A and machine B equal each other).
+Logs: `records/repro/jack/` and `records/repro/john/` (`run_*.log`, `rc_*.txt`, `sha_check_*.log`).
+
+**q = 32.** The shipped `outputs/out_25_types123.txt` has 167 lines: the type 1–3 blocks and their
+T lines (identical to `./cls 2 5 123`, first 162 lines) followed by the type 4 and type 5 summary
+lines (`30752` and `984064` two-valued) and the full total, without the 1,014,816 T lines (the README
+says the program regenerates them). `./cls 2 5 45` regenerated those: 1,014,816 T lines,
+sha256 `b6b340ea73c787496391c2e07bfeaa57b109deca8193b645c8e7983cd072a35d`, identical on both machines;
+`cluster.py` on it gives exactly the two classes x = 495 and x = 528 with by-type counts
+T4: 30752, T5: 984064. The local copy of the regenerated file is `records/repro/out_25_types45_fresh.txt`.
+
+## 3. Validation (1) re-done (the shipped supplement does not contain the program)
+
+The paper's Check (1) ("without the translation reduction, f2 over all quadratic forms") is claimed
+in §2 and NOTES/README but no program for it is shipped. It was re-implemented independently
+(`records/repro/independent/indep_cls.c fullquad`): with f2 over all three coefficients the same
+classes are found, and
+
+- q = 5: tested 5×15625, two-valued **13200 = 528·25** (per type 3900, 3200, 3100, 3000, 0 = 25× the
+  normal-form counts), 1 class x = 12, shifts 4 (same class);
+- q = 8: two-valued **90776** = 378·64 + 266·64 + 259·64 + 980·8 + 3143·8 (the q² factor on the
+  dimension-1 types, q on T4, T5 as the dimensions require), 2 classes x = 27, 36 (same classes);
+- q = 11: tested 5×11⁶, two-valued **54450 = 450·121** (per type 180·121, 170·121, 100·121, 0, 0),
+  2 classes x = 48, 72 (same classes).
+
+## 4. Independent re-implementation (written from the definition, no `cls.c`)
+
+`records/repro/independent/indep_cls.c` (own GF arithmetic built on the first primitive polynomial —
+the same field labelling as `cls.c`; own list of cubics: **all** monic cubics without a root,
+canonicalised under translations only, no Lemma 2.2 assumed; own complement of the span of the
+partials; own irreducible quadratic and cubic); `indep_cls` counts tested/two-valued/one-valued per
+type and canonicalises weight vectors independently (primitive vector, lexicographic minimum under
+u ↦ y₀u^{p^j}, explicit period).
+
+| q | tested | two-valued | one-valued | classes (h1) |
+|---|---|---|---|---|
+| 5 | 5625 | 528 | 1093 | 1: x = 12, shifts 4 |
+| 8 | 77824 | 5026 | 6550 | 2: 27 (7), 36 (7) |
+| 9 | 557685 | 392 | 41509 | 1: 40 (4) |
+| 11 | 219615 | 450 | 16605 | 2: 48 (10), 72 (10) |
+| 17 | 1753941 | 120 | 90773 | 3: 108 (16), 144 (16), 144 (4) (+ complement 180) |
+| 23 | 7555707 | 110 | 297885 | 3: 192, 240, 288 (+ complement 336) |
+| 27 | 389546253 | 52 | 8198780 | 2: 336 (13), 392 (13) |
+| 29 | 23340273 | 140 | 743489 | 3: 300, 420 (T1: 84), 420 (T2: 28) (+ 540) |
+| 32 | 70254592 | 1014971 | 1099730 | 5: 363, 495 (T1: 93), 495 (T4/T5), 528 (T2: 31), 528 (T4/T5) (+ 660) |
+| 41 | 127159245 | 200 | 2928365 | 3: 588, 840 (T1: 120), 840 (T2: 40) (+ 1092) |
+| 47 | 248863731 | 230 | 5034429 | 3: 768, 1056 (T1: 138), 1152 (T2: 46) (+ 1440) |
+| 53 | 449757417 | 260 | 8112473 | 3: 972, 1404 (T1: 156), 1404 (T2: 52) |
+| 59 | 763393743 | 290 | 12423837 | 3: 1200, 1680 (T1: 174), 1800 (T2: 58) |
+
+Every count equals the shipped `census_summary.txt` (per type and total); the class parameters,
+shifts and D/q values equal Table 1 (`records/repro/independent/indep_q*.log`). The q = 41, 47, 53,
+59 runs were made on the two machines (41 and 53 on machine A, 47 and 59 on machine B); the other
+nine on the local machine.
+
+Structural checks from the same logs (`check_numbers.py`, output `ALL_OK`):
+- q ≥ 23 odd: one h1 class with 3n T1 normal forms and x = (q+1)(q−3)/2 (q ≡ 3 mod 4) or (q²−1)/2
+  (q ≡ 1 mod 4), its complement from n T2, D = 2q; n T3 with x = (q+1)²/3 and D = 3q when q ≡ 2 mod 3;
+  n = q−1 except n = 13 at q = 27 (R_f(−u) = R_f(u)); shifts = n;
+- q = 32: T1 93 = 3·31, T2 31, T3 31, T4 30752, T5 984064; classes 363, 495 (T1/T2), 495 (T4/T5),
+  and complements; D/q = 2 or 3;
+- q = 17: (E) class 3a950c: 48 T1 + 16 T2 with D = 2q (64 normal forms) and 32 T2 with D = q;
+  first-kind class 131410: 8 T2 with D = q; F: 16 T3 with D = 3q;
+- every T line has integral weight (integrality flag = 1 everywhere) and x equals the
+  Proposition 1.1 formula;
+- Table 1 (13 rows) and `census_summary.txt` (all 13 q, all 5 types) reproduced exactly from the
+  shipped outputs by `check_numbers.py`, without `cluster.py` (`records/repro/independent/numbers.json`).
+
+## 5. Independent geometry check of Proposition 1.1 (all lines)
+
+`records/repro/independent/indep_geom.py` (own finite fields, own RREF line enumeration, own norm):
+for a representative of every class at q = 5, 8, 9, 11, 17 the weight of Proposition 1.1 was put on
+the points of PG(E⊕F) (scaled by qD; P weight chosen so that lines through P have sum 0) and summed
+over **all** lines:
+
+| q | points | lines | reps | result |
+|---|---|---|---|---|
+| 5 | 156 | 806 | 1 | sums {0, 50}; 372 = 12·31 class lines; member/comp OK; P-sums {0}; invariant |
+| 8 | 585 | 4745 | 2 | sums {0, 128}; 1971 = 27·73, 2628 = 36·73; OK; P-sums {0}; invariant |
+| 9 | 820 | 7462 | 1 | sums {0, 162}; 3640 = 40·91; OK; P-sums {0}; invariant |
+| 11 | 1464 | 16226 | 2 | sums {0, 121}; 6384 = 48·133, 9576 = 72·133; OK; P-sums {0}; invariant |
+| 17 | 5220 | 89030 | 4 | sums {0, qD}; 44208 = 144·307 (twice), 33156 = 108·307; OK; P-sums {0}; invariant |
+
+For every representative: the lines of sum qD are exactly {ℓ ∈ Ω : N_{U_ℓ}(f) = v₁}; the Ω-complement
+is {N_{U_ℓ}(f) = v₂} with parameter q²−1−x; all lines through P have sum 0. Log: `indep_geom_11_17.log`
+and the run above; the q = 5, 8, 9 and q = 17 first-kind outputs are reproduced in
+`records/repro/independent/indep_geom_all.log`.
+
+**q = 17 first kind.** The eight polynomials s(s²+3r²)+br, b ∈ {3,5,6,7,10,11,12,14} (the non-squares):
+each has values (289, 306) = (q², q²+q), R(0) = 9, D = 17, x = 144, and the weight vector has four
+distinct shifts.
+
+## 6. Identification of the known pencils with the census classes
+
+`records/repro/independent/indep_pencils.py` constructs (E) = g(s)−sr² (g = s³−3s²+3s for 3∤q,
+s³+c₀s for 3|q), its twist g(s)−νsr², the norm pencil f(s,r) = N(x₀+se₁+re₂)−1/27 (Tr x₀ = 1,
+e₁,e₂ a basis of ker Tr), and (E₂) ordinary r(s²+s+r), supersingular s(r²+sr+1) for q = 2^k, and
+compares the canonical primitive weight vector (up to u ↦ y₀u^{p^j}) with the census h1 classes:
+
+- q = 5: (E), twist, (F) all the class x = 12; q = 8: (F) (values 48, 72), ordinary, supersingular
+  all the class x = 27; q = 9: (E), twist the class x = 40; q = 11: (E) → 48, twist → 72, (F) → 48;
+- q = 17: (E) and its twist → the class x = 144 (3a950c); (F) → 108 (e3ecf1);
+- q = 23: (E) → 240 (9d702a), twist → 288 (4f81e9), (F) → 192 (60079a);
+- q = 29: (E) → 420, twist → 420 (the other class), (F) → 300;
+- q = 32: (F) → 363 (f2e6cb), ordinary → 495 (T4/T5 class b8d3e7), supersingular → 495 (T1 class 0c02a0).
+
+All MATCH (`indep_pencils.log`, `ALL_PENCILS_MATCH`).
+
+## 7. What was not done
+
+- the all-lines geometry check was not run at q ≥ 23 (the line count at q = 23 is 293 090); the
+  pencil identification was run at q ≤ 32, not at q = 41, 47, 53, 59;
+- the T4/T5 normal forms of q = 32 were not sorted into affine classes;
+- no monodromy computation; no Lean core.
+
+
+NUMBERS (provenance of every number):
+
+# NUMBERS — every number in the paper and where it comes from
+
+All computations below are in `supplement_unpack/` (the fresh unpack of the author's zip) and
+`records/repro/`. Commands are run from `AFM/PaperCubicCensus/`.
+
+## Table 1 and `census_summary.txt`
+
+```
+python3 records/repro/independent/check_numbers.py supplement_unpack/outputs \
+    records/repro/independent/numbers.json records/repro/out_25_types45_fresh.txt
+```
+prints `ALL_OK` (2026-12-27). It parses the shipped `outputs/out_*.txt` directly (no `cluster.py`),
+recomputes every count and class of Table 1 and the per-type lines of `census_summary.txt`, and
+checks the structural claims:
+
+| q | normal forms tested | two-valued | one-valued | classes (parameter, shifts) | D/q |
+|---|---|---|---|---|---|
+| 5 | 5625 | 528 | 1093 | 12, 4 | 1, 2, 3 |
+| 8 | 77824 | 5026 | 6550 | 27, 7; 36, 7 | 1–4 (27), 1–3 (36) |
+| 9 | 557685 | 392 | 41509 | 40, 4 | 1, 2, 3 |
+| 11 | 219615 | 450 | 16605 | 48, 10; 72, 10 | 1, 2, 3 / 1, 2 |
+| 17 | 1753941 | 120 | 90773 | 108, 16; 144, 16; 144, 4; 180, 16 | 3; 1,2; 1; 3 |
+| 23 | 7555707 | 110 | 297885 | 192, 22; 240, 22; 288, 22; 336, 22 | 3; 2; 2; 3 |
+| 27 | 389546253 | 52 | 8198780 | 336, 13; 392, 13 | 2 |
+| 29 | 23340273 | 140 | 743489 | 300, 28; 420, 28 ×2; 540, 28 | 3; 2; 2; 3 |
+| 32 | 70254592 | 1014971 | 1099730 | 363, 31; 495, 31 ×2; 528, 31 ×2; 660, 31 | 3; 2; 2; 2; 2; 3 |
+| 41 | 127159245 | 200 | 2928365 | 588, 40; 840, 40 ×2; 1092, 40 | 3; 2; 2; 3 |
+| 47 | 248863731 | 230 | 5034429 | 768, 46; 1056, 46; 1152, 46; 1440, 46 | 3; 2; 2; 3 |
+| 53 | 449757417 | 260 | 8112473 | 972, 52; 1404, 52 ×2; 1836, 52 | 3; 2; 2; 3 |
+| 59 | 763393743 | 290 | 12423837 | 1200, 58; 1680, 58; 1800, 58; 2280, 58 | 3; 2; 2; 3 |
+
+Per-type counts (tested, two-valued, one-valued) for all 13 q are in
+`records/repro/independent/numbers.json` (`types`) and equal `census_summary.txt` line for line.
+
+Normal forms by type (paper Table 1 brackets; `check_numbers.py`, `ALL_OK`):
+
+- q odd, q ≥ 23: (E) class = one h1 class with 3n type-T1 forms and x = (q+1)(q−3)/2 (q ≡ 3 mod 4)
+  or (q²−1)/2 (q ≡ 1 mod 4); its complement from n type-T2 forms, x' = q²−1−x, all D/q = 2;
+  (F) = n type-T3 forms, x = (q+1)²/3, D/q = 3, for q ≡ 2 (mod 3); n = q−1 except n = 13 at q = 27
+  (q = 27: 39 = 3·13 T1, 13 T2; no (F)); q = 32: T1 93 = 3·31, T2 31 (supersingular), T3 31
+  (norm 363), T4 30752 + T5 984064 (ordinary, 495; complements 528), D/q = 2;
+- q = 17: (E) class 48 T1 + 16 T2 (D = 2q) + 32 T2 (D = q), total 96 forms; first kind 8 T2 (D = q);
+  (F) 16 T3 (D = 3q).
+
+Total normal forms = 4q⁴ + q⁵ (q ∤ 3, T5 dim 2) — e.g. q = 59: 4·59⁴ + 59⁵ = 763393743; q = 27
+(T5 dim 3): 4·27⁴ + 27⁶ = 389546253; q = 9: 4·9⁴ + 9⁶ = 557685; q = 32: 3·32⁴ + 2·32⁵ = 70254592
+(T1–T3 dim 1, T4 and T5 dim 2).
+
+## Reproduction numbers (§3.2)
+
+- 21 lines in `SHA256SUMS`, 21/21 OK (three machines).
+- `run_census.sh`: 56 lines compared, PASS (3.8 s).
+- `cls.c` reruns: byte-identical for q = 5, 8, 9, 11, 17, 23, 27, 29, 41, 47, 53, 59 on two machines;
+  q = 27 744 s / 603 s, q = 59 279 s / 284 s, q = 53 141 s, q = 47 63 s, q = 41 27 s, q = 29 3 s,
+  q = 32 T4+T5 13 s / 11 s (1,014,816 T lines, sha256 `b6b340ea…`).
+
+## Independent re-implementation (§3.3)
+
+- `indep_cls.c`: tested / two-valued / one-valued per type equal the shipped values for all thirteen q;
+  class tables equal Table 1 (see `records/repro/independent/indep_q*.log`; summary table in REPRO §4).
+- Full-quadratic validation (Check (1)): q = 5: 13200 = 25·528, q = 8: 90776 = 64·(378+266+259) + 8·(980+3143),
+  q = 11: 54450 = 121·450; same classes (`indep_fullquad_q*.log`).
+- Geometry (all lines): q = 5: 156 points, 806 lines, 372 = 12·31; q = 8: 585 points, 4745 lines,
+  1971 = 27·73, 2628 = 36·73; q = 9: 820 points, 7462 lines, 3640 = 40·91; q = 11: 1464 points,
+  16226 lines, 6384 = 48·133, 9576 = 72·133; q = 17: 5220 points, 89030 lines, 44208 = 144·307,
+  33156 = 108·307 (`indep_geom_11_17.log`, `indep_geom_all.log`).
+- q = 17 first kind: 8 non-squares b ∈ {3,5,6,7,10,11,12,14}; values (289, 306) = (17², 17²+17);
+  R(0) = 9; D = 17; x = 144; 4 distinct shifts (`indep_geom_all.log`).
+- Pencil identification: q = 5 (12), 8 (27; (F) values (48,72)), 9 (40), 11 (48/72), 17 (144, 108),
+  23 (240/288, 192), 29 (420/420, 300), 32 (363; ordinary 495 T4/T5; supersingular 495 T1)
+  (`indep_pencils.log`, `ALL_PENCILS_MATCH`).
+
+## Search numbers (§4)
+
+62 (OpenAlex relevance, all titles read); 33 (OpenAlex CL since 2021, quoted query; 36 unquoted);
+33 (arXiv CL entries 2012–2026); 18 (arXiv "pencils of cubics"); 17 (GitHub repositories; 16 author,
+1 GAP); 0 (`"Cameron-Liebler" language:Lean`); 0 (Mathlib "Liebler"/"Eckardt"/"cubic surface" at
+`d7415179`); 16 (Zenodo records, all author); 0 (occurrences of "cubic" in Rodgers' thesis);
+16 rows in the gate (`GATE.md`); records `SCOUT.md`, `scout_raw/`, `records/rodgers_check_census.md`.
+
+
+THE AUTHOR'S SUPPLEMENT (README, NOTES, run_census.sh, cluster.py, cls.c, census_summary.txt):
+
+
+--- supplement/README.md ---
+# Pencils of plane cubics and Cameron-Liebler line classes: a census for q <= 59 - supplement
+
+Draft v1, 26 December 2026.  Paper: `paper/census.pdf` (source `paper/census.tex`).
+
+## What was computed
+For q = 5, 8, 9, 11, 17, 23, 27, 29, 32, 41, 47, 53, 59 (all prime powers q <= 59 with q not 1 mod 3, q >= 5): every cubic polynomial
+f(s,r) over F_q, in the normal forms of Lemma 2.1 of the paper, was tested for the property that
+N_U = #{(s,r,l): f(s,r) = U(l)} takes exactly two values over the cubics U without a root in F_q.
+Result (Theorem 1.2): for q >= 23 the two-valued polynomials are exactly the known pencils (line times conic with an Eckardt point and
+its twist; the norm pencil; for q = 32 the ordinary and the supersingular pencil).  For q <= 17 there are more (Theorem 1.3).
+The statement for all q >= 23 is a conjecture (Conjecture 1.4); nothing is proved beyond the reduction to normal forms.
+
+## Files
+| file | content |
+| --- | --- |
+| `cls.c` | the census program: `cls p k [types]` (types = digits 1..5).  One line `T ...` per two-valued polynomial: type, f2 coefficients (s^2, sr, r^2), a b d, the two values with multiplicities, R(0), hashes of the canonical weights of the class and of its complement, number of shifts, integrality flag |
+| `cluster.py` | groups the output into classes; computes the parameters |
+| `census_summary.txt` | the summary for all thirteen q (totals, counts by type, classes) |
+| `outputs/out_PK.txt` | full outputs (P = p, K = k: `out_51` is q = 5, `out_23` is q = 8, `out_33` is q = 27, ...).  For q = 32 only the lines of types 1-3 are kept (`out_25_types123.txt`); types 4 and 5 give 1 014 816 lines, which `./cls 2 5` regenerates |
+| `run_census.sh` | repeats q = 5, 8, 9, 11, 17, 23 and compares with the summary; prints `CENSUS CHECK: PASS` |
+| `NOTES.md` | working notes of the session, including what did not work |
+| `SHA256SUMS` | checksums |
+
+## Checks made
+Full enumeration without the translation reduction for q = 5, 8, 11: same classes.  Parameters and numbers of shifts agree with the
+census of classes in the norm-subgroups preprint (obtained differently).  The known pencils are found with the gaps proved for them.
+Not done: an independent implementation; any proof of completeness for q > 59.
+
+
+--- supplement/NOTES.md ---
+# Census of cubic pencils (session of 26 Dec, option 1)
+Question: for which cubic polynomials f(s,r) over F_q (q not 1 mod 3) is N_U = #{(s,r,l): f(s,r) = U(l)} two-valued over irreducible cubics U?
+Equivalences used: affine maps of (s,r); f -> y0*f (shift); field automorphisms.  NOT f -> f + const.
+Five-source search (26 Dec): OpenAlex (62 hits for "Cameron-Liebler line classes classification cyclic group orbits", 25 read: none on cubic pencils or on a
+ classification for the cyclic group q^2+q+1); arXiv (2 queries: known papers; cubic-surface statistics papers, none on f(x,y)=g(z) two-valued);
+ GitHub: only jpbald93 repos (NEW since 24 Dec: norm-subgroups v1.0.0; parameter-half "(q^2-1)/2: uniqueness under the prescribed group, full stabiliser"
+ released 26 Dec); Mathlib d7415179: no file; Zenodo: 15 records for "Cameron-Liebler" (was 13), newest = norm-subgroups paper (26 Dec), all Bald.
+ => nothing found on the classification of cubic pencils.
+cls.c census (two-valued cubic pencils, all coefficients, normal forms by cubic-form type 1..5):
+ q=11: 450 pencils, ONE class pair (48 / 72) [coincidence (q+1)(q-3)/2 = (q+1)^2/3], D/q in {1,2,3}.
+ q=17: F (16 pencils, type 3); second kind (96 type 1 + 96 type 2, D/q in {1,2}); FIRST KIND L_z from 16 type-2 pencils with D = q (e.g. s^3+3sr^2+10r). Sporadic.
+ q=23: exactly E (66 type 1 + 22 type 2, D=2q) and F (22 type 3, D=3q) and complements.  q=29: same (84+28; 28); the two x=420 classes are complements.
+ q=32: F (31), L_ss (93 type 1 + 31 type 2), L_2 (types 4, 5: 30752 + 984064 normal forms), complements.  q=47: E (138+46), F (46).
+ Normal-form counts: E pencil appears 3x in type 1 (choice of the root), twist once in type 2; F once per shift.
+DUALITY (dualcomp.py): dual of Thm 1.1 class = Omega-complement of shift by -27 for q = 5, 17, 29, 41 (q = 1 mod 4); shift by -27 for q = 11.
+ PROOF (smooth case): quartic P_v(t) = v^2 d^2 t^4 + 12 v t^3 + 6 v a1 t^2 + 4 v a2 t - 3 (v = leading coeff, d^2 = a1^2 - 4 a2); t' = a2/(3t) maps roots of P_v
+ to roots of P_v' iff v v' = -27/Delta^2; dual cubic has v = 1/(u3 Delta^2) => v' = -27 u3.  v d^2 t + 3 = (B-3A)^2/(A(1-A)) => criterion' = eta(3) criterion,
+ eta(3) = -eta(-1).  Char 3: same with 3 -> c0: shift -c0^3, sign eta(c0) = -eta(-1); k odd, c0 = 1: self-dual exactly.
+ => Remark 8.4 of cubic paper v5 ("no pencil for the dual at q = 29") is WRONG in spirit: dual = complement of the -27 shift = twisted pencil.  Fix in v6.
+FINAL census (all types): clean (only E, twist, F; q=32: + L_2 types 4,5 and L_ss) for q = 23, 27, 29, 32, 41, 47, 53, 59.
+ q=27 type 5 (27^6 normal forms) took ~30 min CPU: 0 two-valued.  q=59: 290 = 5*58.
+ Validation: cls_full (no translation reduction) q = 5, 8, 11: same class sets.
+ First kind: from cubic pencils at q = 5, 9, 17 (q=17: s(s^2+3r^2) + b r, b non-square, values q^2, q^2+q), NOT at q = 29, 41, 53.
+ Not done: monodromy proof; sorting the 10^6 type 4/5 normal forms at q = 32 into affine classes; second implementation.
+Written: paper/census.tex (5 pp.).  Cubic paper -> Draft v6 (Proposition 8.4 duals in odd characteristic; dualid.py, dualcomp.py).
+
+
+--- supplement/run_census.sh ---
+#!/bin/bash
+# run_census.sh -- repeats the census for q = 5, 8, 9, 11, 17, 23 (about a minute) and compares it with census_summary.txt.
+# For the other q:  ./cls p k > file ; python3 cluster.py file     (q = 27: about half an hour; q = 32: a few minutes and a 90 MB file)
+cd "$(dirname "$0")" && gcc -O3 -march=native -o cls cls.c || exit 1
+T=$(mktemp -d)
+for a in "5 1" "2 3" "3 2" "11 1" "17 1" "23 1"; do n=$(echo $a | tr -d ' '); ./cls $a > $T/out_$n.txt
+  grep '^# q=.*total' $T/out_$n.txt | cut -c3-90; grep '^# type' $T/out_$n.txt | grep -v 'f3 =' | cut -c3-80; python3 cluster.py $T/out_$n.txt | cut -c1-140; done > $T/check.txt
+python3 - "$T/check.txt" <<'PY'
+import sys
+ref = set(l.rstrip() for l in open("census_summary.txt")); new = [l.rstrip() for l in open(sys.argv[1])]
+bad = [l for l in new if l not in ref]
+print("lines compared:", len(new)); print("CENSUS CHECK: PASS" if new and not bad else "CENSUS CHECK: FAIL\n" + "\n".join(bad[:5]))
+PY
+
+
+--- supplement/cluster.py ---
+#!/usr/bin/env python3
+"""cluster.py file... -- groups the two-valued pencils found by cls into classes (canonical weights up to shifts and field automorphisms).
+For each class: parameter x, number of distinct shifts, how many pencils of each cubic-form type give it, D/q, and the hash of its Omega-complement."""
+import sys, collections, re
+for fn in sys.argv[1:]:
+    q = None; cl = collections.defaultdict(lambda: {"n": collections.Counter(), "x": None, "per": None, "comp": None, "D": set(), "ex": None}); bad = 0
+    for line in open(fn):
+        if line.startswith("# q=") and "irreducible" in line: q = int(re.match(r"# q=(\d+)", line).group(1))
+        if not line.startswith("T "): continue
+        a = [t.split() for t in line[2:].split("|")]; ty = int(a[0][0]); v1, n1, v2, n2 = map(int, a[3]); R0 = int(a[4][0]); h1, h2, per, okw = a[5][0], a[5][1], int(a[5][2]), int(a[5][3])
+        D = v2 - v1; bad += (okw == 0); num = (q + 1) * ((q - 1) * v2 + q * (R0 - q * q))
+        xlo = num // D if num % D == 0 else num / D
+        for h, x, hc in ((h1, xlo, h2), (h2, q * q - 1 - xlo, h1)):
+            c = cl[h]; c["n"][ty] += 1; c["x"] = x; c["comp"] = hc; c["D"].add(D // q if D % q == 0 else D / q); c["per"] = per
+            if c["ex"] is None: c["ex"] = line.strip()[:60]
+    print(f"q={q}: {len(cl)} classes from two-valued pencils (non-integral weights: {bad})")
+    for h, c in sorted(cl.items(), key=lambda t: (t[1]["x"], t[0])):
+        print(f"   x={c['x']:>5}  shifts={c['per']:>3}  D/q={sorted(c['D'])}  pencils by type={dict(sorted(c['n'].items()))}  id={h[:6]} complement={c['comp'][:6]}")
+
+
+--- supplement/cls.c ---
+// cls.c -- exhaustive census of cubic polynomials f(s,r) over F_q (q = p^k, q not 1 mod 3) for which
+//   N_U = sum_l R_f(U(l)),  R_f(u) = #{(s,r): f(s,r) = u},  takes at most two values over all irreducible cubics U.
+// Usage: cls p k [types]      types = string of digits 1..5 (default 12345)
+// Normal forms: f = f3 + f2 + a s + b r + d;  f3 one representative for each GL2-type of binary cubic (up to scalars):
+//   1: sr(s+r)   2: s*(irreducible quadratic)   3: irreducible cubic   4: s^2 r   5: s^3 ;
+//   f2 in a complement of span(d f3/ds, d f3/dr) (the rest is removed by a translation of (s,r)); a, b, d arbitrary.
+// Irreducible cubics U up to l -> kappa*l + kappa' and monic: l^3 + al + b (p != 3);  l^3 + a l^2 + c (a != 0) and l^3 + b l + c (p = 3).
+// Output line for every f with exactly two values:  T type | f2 coefficients (s^2, sr, r^2) | a b d | vlo nlo vhi nhi | R0
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#define MAXQ 128
+static int p, k, q, add_[MAXQ][MAXQ], mul_[MAXQ][MAXQ], neg_[MAXQ], ex_[MAXQ], lg_[MAXQ];
+static int polymulx(int a, const int *mod) { int d[16], i, c; for (i = 0; i < k; i++) { d[i] = a % p; a /= p; }
+  c = d[k-1]; for (i = k-1; i > 0; i--) d[i] = d[i-1]; d[0] = 0;
+  for (i = 0; i < k; i++) d[i] = ((d[i] - c * mod[i]) % p + p) % p;      /* x^k = -sum mod[i] x^i */
+  a = 0; for (i = k-1; i >= 0; i--) a = a * p + d[i]; return a; }
+static void build(void) { int mod[16], i, j, t, e[MAXQ], lg[MAXQ], ok = 0; long tries, tot = 1; for (i = 0; i < k; i++) tot *= p;
+  for (i = 0; i < q; i++) for (j = 0; j < q; j++) { int a = i, b = j, s = 0, m = 1, c; for (c = 0; c < k; c++) { s += ((a % p + b % p) % p) * m; a /= p; b /= p; m *= p; } add_[i][j] = s; }
+  if (k == 1) { for (i = 0; i < q; i++) for (j = 0; j < q; j++) mul_[i][j] = i * j % p; }
+  else { for (tries = 1; tries < tot && !ok; tries++) { long tt = tries; for (i = 0; i < k; i++) { mod[i] = tt % p; tt /= p; }
+      int x = 1; ok = 1; for (i = 0; i < q - 1; i++) { e[i] = x; if (i > 0 && x == 1) { ok = 0; break; } x = polymulx(x, mod); } if (ok && x != 1) ok = 0; }
+    if (!ok) { fprintf(stderr, "no primitive polynomial\n"); exit(1); }
+    for (i = 0; i < q - 1; i++) lg[e[i]] = i;
+    for (i = 0; i < q; i++) for (j = 0; j < q; j++) mul_[i][j] = (i && j) ? e[(lg[i] + lg[j]) % (q - 1)] : 0; }
+  for (i = 0; i < q; i++) for (t = 0; t < q; t++) if (add_[i][t] == 0) neg_[i] = t;
+  for (int g = 1; g < q; g++) { int x = 1, n = 0; do { ex_[n] = x; lg_[x] = n; x = mul_[x][g]; n++; } while (x != 1 && n < q); if (n == q - 1) break; } }
+/* canonical form of a vector W on F^* under u -> y0 u^(p^j): minimal sequence (W(g^(p^j i + a)))_i; returns FNV hash, sets *per = number of distinct shifts */
+static unsigned long long canon(const long *W, int *per) { static long best[MAXQ], cur[MAXQ]; int n = q - 1, first = 1, pj = 1; *per = n;
+  for (int a = 1; a < n; a++) { int same = 1; for (int i = 0; i < n && same; i++) if (W[ex_[(i + a) % n]] != W[ex_[i]]) same = 0; if (same) { *per = a; break; } }
+  for (int j = 0; j < k; j++, pj = pj * p % n) for (int a = 0; a < n; a++) { int c = 0;
+      for (int i = 0; i < n; i++) { cur[i] = W[ex_[(int)(((long)pj * i + a) % n)]]; if (!first && c == 0) { if (cur[i] < best[i]) c = -1; else if (cur[i] > best[i]) { c = 1; break; } } }
+      if (first || c < 0) { memcpy(best, cur, sizeof(long) * n); first = 0; } }
+  unsigned long long h = 1469598103934665603ULL; for (int i = 0; i < n; i++) { h ^= (unsigned long long)(best[i] + 1000003); h *= 1099511628211ULL; } return h; }
+#define A(x,y) add_[x][y]
+#define M(x,y) mul_[x][y]
+static int nmul(int n, int a) { int s = 0; n %= p; while (n--) s = A(s, a); return s; }          /* integer times element */
+static int inv(int a) { int t; for (t = 1; t < q; t++) if (M(a, t) == 1) return t; return 0; }
+static int rank3(int v[][3], int n) { int m[4][3], i, j, c, r = 0, t; memcpy(m, v, sizeof(int) * 3 * n);
+  for (c = 0; c < 3 && r < n; c++) { for (i = r; i < n && !m[i][c]; i++); if (i == n) continue;
+    for (j = 0; j < 3; j++) { t = m[r][j]; m[r][j] = m[i][j]; m[i][j] = t; }
+    int iv = inv(m[r][c]); for (i = 0; i < n; i++) if (i != r && m[i][c]) { int fct = M(m[i][c], iv); for (j = 0; j < 3; j++) m[i][j] = A(m[i][j], neg_[M(fct, m[r][j])]); } r++; }
+  return r; }
+int main(int argc, char **argv) { p = atoi(argv[1]); k = atoi(argv[2]); q = 1; for (int i = 0; i < k; i++) q *= p; const char *types = argc > 3 ? argv[3] : "12345";
+  if (q % 3 == 1 || q > MAXQ) { fprintf(stderr, "need q not 1 mod 3, q <= %d\n", MAXQ); return 1; } build();
+  static int cube[MAXQ], sq[MAXQ]; for (int i = 0; i < q; i++) { sq[i] = M(i, i); cube[i] = M(sq[i], i); }
+  /* irreducible cubics */
+  int nU = 0; unsigned char *UV = malloc((size_t)2 * q * q * q + q);
+  for (int a2 = 0; a2 < (p == 3 ? q : 1); a2++) for (int b = 0; b < q; b++) for (int c = 0; c < q; c++) { if (p == 3 && a2 && b) continue;
+    int ok = 1; unsigned char *row = UV + (size_t)nU * q;
+    for (int l = 0; l < q; l++) { int v = A(A(A(cube[l], M(a2, sq[l])), M(b, l)), c); if (!v) { ok = 0; break; } row[l] = v; } if (ok) nU++; }
+  printf("# q=%d: %d irreducible cubics up to reparametrisation\n", q, nU);
+  /* irreducible quadratic and cubic forms */
+  int qa = 0, qb = 0, ca = 0, cb = 0, found = 0;
+  for (int a = 0; a < q && !found; a++) for (int b = 1; b < q && !found; b++) { int ok = 1; for (int x = 0; x < q; x++) if (A(A(sq[x], M(a, x)), b) == 0) { ok = 0; break; } if (ok) { qa = a; qb = b; found = 1; } }
+  found = 0; for (int a = 0; a < q && !found; a++) for (int b = 1; b < q && !found; b++) { int ok = 1; for (int x = 0; x < q; x++) if (A(A(cube[x], M(a, sq[x])), b) == 0) { ok = 0; break; } if (ok) { ca = a; cb = b; found = 1; } }
+  /* type 3 form: s^3 + ca s^2 r + cb r^3 (irreducible x^3 + ca x^2 + cb);  type 2: s (s^2 + qa s r + qb r^2) */
+  static int T3[MAXQ * MAXQ], T32[MAXQ * MAXQ], Rg[MAXQ]; long total = 0, two = 0, one = 0;
+  for (const char *tp = types; *tp; tp++) { int ty = *tp - '0', c30 = 0, c21 = 0, c12 = 0, c03 = 0;
+    if (ty == 1) { c21 = 1; c12 = 1; } else if (ty == 2) { c30 = 1; c21 = qa; c12 = qb; } else if (ty == 3) { c30 = 1; c21 = ca; c03 = cb; } else if (ty == 4) c21 = 1; else c30 = 1;
+    for (int s = 0; s < q; s++) for (int r = 0; r < q; r++) T3[s * q + r] = A(A(M(c30, cube[s]), M(c21, M(sq[s], r))), A(M(c12, M(s, sq[r])), M(c03, cube[r])));
+    int V[4][3] = {{nmul(3, c30), nmul(2, c21), c12}, {c21, nmul(2, c12), nmul(3, c03)}}, nv = 2, comp[3], nc = 0, rk = rank3(V, 2);
+    if (rk < 2) { if (rank3(V, 1) == 0) { memcpy(V[0], V[1], sizeof V[0]); } nv = rk; }                 /* keep independent rows only */
+    for (int m = 0; m < 3; m++) { int W[4][3]; memcpy(W, V, sizeof(int) * 3 * nv); W[nv][0] = W[nv][1] = W[nv][2] = 0; W[nv][m] = 1;
+      if (rank3(W, nv + 1) > nv) { memcpy(V[nv], W[nv], sizeof V[0]); nv++; comp[nc++] = m; } }
+    long nf2 = 1; for (int i = 0; i < nc; i++) nf2 *= q; long cnt2 = 0, cnt1 = 0, cntf = 0;
+    printf("# type %d: f3 = %d s^3 + %d s^2 r + %d s r^2 + %d r^3; f2 in span of monomials", ty, c30, c21, c12, c03); for (int i = 0; i < nc; i++) printf(" %s", comp[i] == 0 ? "s^2" : comp[i] == 1 ? "sr" : "r^2"); printf("\n");
+    for (long e = 0; e < nf2; e++) { int f2[3] = {0, 0, 0}; long ee = e; for (int i = 0; i < nc; i++) { f2[comp[i]] = ee % q; ee /= q; }
+      for (int s = 0; s < q; s++) for (int r = 0; r < q; r++) T32[s * q + r] = A(T3[s * q + r], A(A(M(f2[0], sq[s]), M(f2[1], M(s, r))), M(f2[2], sq[r])));
+      for (int a = 0; a < q; a++) for (int b = 0; b < q; b++) { memset(Rg, 0, sizeof(int) * q);
+          for (int s = 0; s < q; s++) { int as = M(a, s); const int *row = T32 + s * q; for (int r = 0; r < q; r++) Rg[A(A(row[r], as), M(b, r))]++; }
+          for (int d = 0; d < q; d++) { cntf++; int nd = neg_[d], v1 = -1, v2 = -1, n1 = 0, n2 = 0, bad = 0; const int *sh = add_[nd];
+            for (int i = 0; i < nU && !bad; i++) { const unsigned char *row = UV + (size_t)i * q; int N = 0; for (int l = 0; l < q; l++) N += Rg[sh[row[l]]];
+              if (N == v1) n1++; else if (N == v2) n2++; else if (v1 < 0) { v1 = N; n1 = 1; } else if (v2 < 0) { v2 = N; n2 = 1; } else bad = 1; }
+            if (bad) continue; if (v2 < 0) { cnt1++; continue; } cnt2++;
+            if (v1 > v2) { int t = v1; v1 = v2; v2 = t; t = n1; n1 = n2; n2 = t; }
+            { long W[MAXQ], Wc[MAXQ]; int D = v2 - v1, per, perc, okw = 1;
+              for (int u = 1; u < q; u++) { long num = ((long)v2 - (long)q * Rg[sh[u]]) * 2520; if (num % D) okw = 0; W[u] = num / D; Wc[u] = 2520 - W[u]; }
+              unsigned long long h1 = canon(W, &per), h2 = canon(Wc, &perc);
+              printf("T %d | %d %d %d | %d %d %d | %d %d %d %d | %d | %016llx %016llx %d %d\n", ty, f2[0], f2[1], f2[2], a, b, d, v1, n1, v2, n2, Rg[nd], h1, h2, per, okw); } } } }
+    printf("# type %d: %ld polynomials, %ld two-valued, %ld one-valued\n", ty, cntf, cnt2, cnt1); total += cntf; two += cnt2; one += cnt1; }
+  printf("# q=%d total: %ld polynomials, %ld two-valued, %ld one-valued\n", q, total, two, one); return 0; }
+
+
+--- supplement/census_summary.txt ---
+q=5 total: 5625 polynomials, 528 two-valued, 1093 one-valued
+type 1: 625 polynomials, 156 two-valued, 43 one-valued
+type 2: 625 polynomials, 128 two-valued, 51 one-valued
+type 3: 625 polynomials, 124 two-valued, 37 one-valued
+type 4: 625 polynomials, 120 two-valued, 57 one-valued
+type 5: 3125 polynomials, 0 two-valued, 905 one-valued
+q=5: 1 classes from two-valued pencils (non-integral weights: 0)
+   x=   12  shifts=  4  D/q=[1, 2, 3]  pencils by type={1: 312, 2: 256, 3: 248, 4: 240}  id=958a4e complement=958a4e
+q=8 total: 77824 polynomials, 5026 two-valued, 6550 one-valued
+type 1: 4096 polynomials, 378 two-valued, 1 one-valued
+type 2: 4096 polynomials, 266 two-valued, 120 one-valued
+type 3: 4096 polynomials, 259 two-valued, 1 one-valued
+type 4: 32768 polynomials, 980 two-valued, 3508 one-valued
+type 5: 32768 polynomials, 3143 two-valued, 2920 one-valued
+q=8: 2 classes from two-valued pencils (non-integral weights: 0)
+   x=   27  shifts=  7  D/q=[1, 2, 3, 4]  pencils by type={1: 378, 2: 266, 3: 259, 4: 980, 5: 3143}  id=a6508e complement=070ac3
+   x=   36  shifts=  7  D/q=[1, 2, 3, 4]  pencils by type={1: 378, 2: 266, 3: 259, 4: 980, 5: 3143}  id=070ac3 complement=a6508e
+q=9 total: 557685 polynomials, 392 two-valued, 41509 one-valued
+type 1: 6561 polynomials, 132 two-valued, 149 one-valued
+type 2: 6561 polynomials, 148 two-valued, 81 one-valued
+type 3: 6561 polynomials, 112 two-valued, 73 one-valued
+type 4: 6561 polynomials, 0 two-valued, 337 one-valued
+type 5: 531441 polynomials, 0 two-valued, 40869 one-valued
+q=9: 1 classes from two-valued pencils (non-integral weights: 0)
+   x=   40  shifts=  4  D/q=[1, 2, 3]  pencils by type={1: 264, 2: 296, 3: 224}  id=3c14d0 complement=3c14d0
+q=11 total: 219615 polynomials, 450 two-valued, 16605 one-valued
+type 1: 14641 polynomials, 180 two-valued, 1 one-valued
+type 2: 14641 polynomials, 170 two-valued, 231 one-valued
+type 3: 14641 polynomials, 100 two-valued, 1 one-valued
+type 4: 14641 polynomials, 0 two-valued, 631 one-valued
+type 5: 161051 polynomials, 0 two-valued, 15741 one-valued
+q=11: 2 classes from two-valued pencils (non-integral weights: 0)
+   x=   48  shifts= 10  D/q=[1, 2, 3]  pencils by type={1: 180, 2: 170, 3: 100}  id=b7f19f complement=5b55c7
+   x=   72  shifts= 10  D/q=[1, 2, 3]  pencils by type={1: 180, 2: 170, 3: 100}  id=5b55c7 complement=b7f19f
+q=17 total: 1753941 polynomials, 120 two-valued, 90773 one-valued
+type 1: 83521 polynomials, 48 two-valued, 1 one-valued
+type 2: 83521 polynomials, 56 two-valued, 561 one-valued
+type 3: 83521 polynomials, 16 two-valued, 1 one-valued
+type 4: 83521 polynomials, 0 two-valued, 2337 one-valued
+type 5: 1419857 polynomials, 0 two-valued, 87873 one-valued
+q=17: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  108  shifts= 16  D/q=[3]  pencils by type={3: 16}  id=e3ecf1 complement=586a30
+   x=  144  shifts=  4  D/q=[1]  pencils by type={2: 16}  id=131410 complement=131410
+   x=  144  shifts= 16  D/q=[1, 2]  pencils by type={1: 96, 2: 96}  id=3a950c complement=3a950c
+   x=  180  shifts= 16  D/q=[3]  pencils by type={3: 16}  id=586a30 complement=e3ecf1
+q=23 total: 7555707 polynomials, 110 two-valued, 297885 one-valued
+type 1: 279841 polynomials, 66 two-valued, 1 one-valued
+type 2: 279841 polynomials, 22 two-valued, 1035 one-valued
+type 3: 279841 polynomials, 22 two-valued, 1 one-valued
+type 4: 279841 polynomials, 0 two-valued, 5875 one-valued
+type 5: 6436343 polynomials, 0 two-valued, 290973 one-valued
+q=23: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  192  shifts= 22  D/q=[3]  pencils by type={3: 22}  id=60079a complement=855926
+   x=  240  shifts= 22  D/q=[2]  pencils by type={1: 66, 2: 22}  id=9d702a complement=4f81e9
+   x=  288  shifts= 22  D/q=[2]  pencils by type={1: 66, 2: 22}  id=4f81e9 complement=9d702a
+   x=  336  shifts= 22  D/q=[3]  pencils by type={3: 22}  id=855926 complement=60079a
+q=27 total: 389546253 polynomials, 52 two-valued, 8198780 one-valued
+type 1: 531441 polynomials, 39 two-valued, 1 one-valued
+type 2: 531441 polynomials, 13 two-valued, 729 one-valued
+type 3: 531441 polynomials, 0 two-valued, 1 one-valued
+type 4: 531441 polynomials, 0 two-valued, 9543 one-valued
+type 5: 387420489 polynomials, 0 two-valued, 8188506 one-valued
+q=27: 2 classes from two-valued pencils (non-integral weights: 0)
+   x=  336  shifts= 13  D/q=[2]  pencils by type={1: 39, 2: 13}  id=f21ae1 complement=e7b5f4
+   x=  392  shifts= 13  D/q=[2]  pencils by type={1: 39, 2: 13}  id=e7b5f4 complement=f21ae1
+q=29 total: 23340273 polynomials, 140 two-valued, 743489 one-valued
+type 1: 707281 polynomials, 84 two-valued, 1 one-valued
+type 2: 707281 polynomials, 28 two-valued, 1653 one-valued
+type 3: 707281 polynomials, 28 two-valued, 1 one-valued
+type 4: 707281 polynomials, 0 two-valued, 11817 one-valued
+type 5: 20511149 polynomials, 0 two-valued, 730017 one-valued
+q=29: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  300  shifts= 28  D/q=[3]  pencils by type={3: 28}  id=2611f5 complement=e0df7c
+   x=  420  shifts= 28  D/q=[2]  pencils by type={1: 84, 2: 28}  id=8f4519 complement=e3b64b
+   x=  420  shifts= 28  D/q=[2]  pencils by type={1: 84, 2: 28}  id=e3b64b complement=8f4519
+   x=  540  shifts= 28  D/q=[3]  pencils by type={3: 28}  id=e0df7c complement=2611f5
+q=32 total: 70254592 polynomials, 1014971 two-valued, 1099730 one-valued
+type 1: 1048576 polynomials, 93 two-valued, 1 one-valued
+type 2: 1048576 polynomials, 31 two-valued, 2016 one-valued
+type 3: 1048576 polynomials, 31 two-valued, 1 one-valued
+type 4: 33554432 polynomials, 30752 two-valued, 510416 one-valued
+type 5: 33554432 polynomials, 984064 two-valued, 587296 one-valued
+q=32: 6 classes from two-valued pencils (non-integral weights: 0)
+   x=  363  shifts= 31  D/q=[3]  pencils by type={3: 31}  id=f2e6cb complement=e3603b
+   x=  495  shifts= 31  D/q=[2]  pencils by type={1: 93, 2: 31}  id=0c02a0 complement=3ec7eb
+   x=  495  shifts= 31  D/q=[2]  pencils by type={4: 30752, 5: 984064}  id=b8d3e7 complement=b23652
+   x=  528  shifts= 31  D/q=[2]  pencils by type={1: 93, 2: 31}  id=3ec7eb complement=0c02a0
+   x=  528  shifts= 31  D/q=[2]  pencils by type={4: 30752, 5: 984064}  id=b23652 complement=b8d3e7
+   x=  660  shifts= 31  D/q=[3]  pencils by type={3: 31}  id=e3603b complement=f2e6cb
+q=41 total: 127159245 polynomials, 200 two-valued, 2928365 one-valued
+type 1: 2825761 polynomials, 120 two-valued, 1 one-valued
+type 2: 2825761 polynomials, 40 two-valued, 3321 one-valued
+type 3: 2825761 polynomials, 40 two-valued, 1 one-valued
+type 4: 2825761 polynomials, 0 two-valued, 33681 one-valued
+type 5: 115856201 polynomials, 0 two-valued, 2891361 one-valued
+q=41: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  588  shifts= 40  D/q=[3]  pencils by type={3: 40}  id=d12bdc complement=58361c
+   x=  840  shifts= 40  D/q=[2]  pencils by type={1: 120, 2: 40}  id=35bafe complement=3744b9
+   x=  840  shifts= 40  D/q=[2]  pencils by type={1: 120, 2: 40}  id=3744b9 complement=35bafe
+   x= 1092  shifts= 40  D/q=[3]  pencils by type={3: 40}  id=58361c complement=d12bdc
+q=47 total: 248863731 polynomials, 230 two-valued, 5034429 one-valued
+type 1: 4879681 polynomials, 138 two-valued, 1 one-valued
+type 2: 4879681 polynomials, 46 two-valued, 4371 one-valued
+type 3: 4879681 polynomials, 46 two-valued, 1 one-valued
+type 4: 4879681 polynomials, 0 two-valued, 50923 one-valued
+type 5: 229345007 polynomials, 0 two-valued, 4979133 one-valued
+q=47: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  768  shifts= 46  D/q=[3]  pencils by type={3: 46}  id=ba6d57 complement=fa87ea
+   x= 1056  shifts= 46  D/q=[2]  pencils by type={1: 138, 2: 46}  id=bd8f41 complement=3c1d99
+   x= 1152  shifts= 46  D/q=[2]  pencils by type={1: 138, 2: 46}  id=3c1d99 complement=bd8f41
+   x= 1440  shifts= 46  D/q=[3]  pencils by type={3: 46}  id=fa87ea complement=ba6d57
+q=53 total: 449757417 polynomials, 260 two-valued, 8112473 one-valued
+type 1: 7890481 polynomials, 156 two-valued, 1 one-valued
+type 2: 7890481 polynomials, 52 two-valued, 5565 one-valued
+type 3: 7890481 polynomials, 52 two-valued, 1 one-valued
+type 4: 7890481 polynomials, 0 two-valued, 73113 one-valued
+type 5: 418195493 polynomials, 0 two-valued, 8033793 one-valued
+q=53: 4 classes from two-valued pencils (non-integral weights: 0)
+   x=  972  shifts= 52  D/q=[3]  pencils by type={3: 52}  id=b57501 complement=3ddfea
+   x= 1404  shifts= 52  D/q=[2]  pencils by type={1: 156, 2: 52}  id=a326f7 complement=f8e4d3
+   x= 1404  shifts= 52  D/q=[2]  pencils by type={1: 156, 2: 52}  id=f8e4d3 complement=a326f7
+   x= 1836  shifts= 52  D/q=[3]  pencils by type={3: 52}  id=3ddfea complement=b57501
+q=59 total: 763393743 polynomials, 290 two-valued, 12423837 one-valued
+type 1: 12117361 polynomials, 174 two-valued, 1 one-valued
+type 2: 12117361 polynomials, 58 two-valued, 6903 one-valued
+type 3: 12117361 polynomials, 58 two-valued, 1 one-valued
+type 4: 12117361 polynomials, 0 two-valued, 101095 one-valued
+type 5: 714924299 polynomials, 0 two-valued, 12315837 one-valued
+q=59: 4 classes from two-valued pencils (non-integral weights: 0)
+   x= 1200  shifts= 58  D/q=[3]  pencils by type={3: 58}  id=5f2809 complement=29139b
+   x= 1680  shifts= 58  D/q=[2]  pencils by type={1: 174, 2: 58}  id=191147 complement=337475
+   x= 1800  shifts= 58  D/q=[2]  pencils by type={1: 174, 2: 58}  id=337475 complement=191147
+   x= 2280  shifts= 58  D/q=[3]  pencils by type={3: 58}  id=29139b complement=5f2809
+
+
+INDEPENDENT CHECK LOGS (a program written from the definition without cls.c; geometry on all lines of PG(3,q); identification of the known pencils):
+
+
+--- indep_q111.log ---
+# indep: q=11 nU=40
+INDEP_TOTAL type 1 tested=14641 two=180 one=1
+INDEP_TOTAL type 2 tested=14641 two=170 one=231
+INDEP_TOTAL type 3 tested=14641 two=100 one=1
+INDEP_TOTAL type 4 tested=14641 two=0 one=631
+INDEP_TOTAL type 5 tested=161051 two=0 one=15741
+INDEP_CLASS x=72 shifts=10 Dq=12 T1=90 T2=90 T3=60 T4=0 T5=0
+INDEP_CLASS x=48 shifts=10 Dq=123 T1=90 T2=80 T3=40 T4=0 T5=0
+INDEP_NCLASSES 2
+
+
+--- indep_q171.log ---
+# indep: q=17 nU=96
+INDEP_TOTAL type 1 tested=83521 two=48 one=1
+INDEP_TOTAL type 2 tested=83521 two=56 one=561
+INDEP_TOTAL type 3 tested=83521 two=16 one=1
+INDEP_TOTAL type 4 tested=83521 two=0 one=2337
+INDEP_TOTAL type 5 tested=1419857 two=0 one=87873
+INDEP_CLASS x=144 shifts=4 Dq=1 T1=0 T2=8 T3=0 T4=0 T5=0
+INDEP_CLASS x=108 shifts=16 Dq=3 T1=0 T2=0 T3=16 T4=0 T5=0
+INDEP_CLASS x=144 shifts=16 Dq=12 T1=48 T2=48 T3=0 T4=0 T5=0
+INDEP_NCLASSES 3
+
+
+--- indep_q23.log ---
+# indep: q=8 nU=21
+INDEP_TOTAL type 1 tested=4096 two=378 one=1
+INDEP_TOTAL type 2 tested=4096 two=266 one=120
+INDEP_TOTAL type 3 tested=4096 two=259 one=1
+INDEP_TOTAL type 4 tested=32768 two=980 one=3508
+INDEP_TOTAL type 5 tested=32768 two=3143 one=2920
+INDEP_CLASS x=36 shifts=7 Dq=1234 T1=189 T2=140 T3=189 T4=392 T5=1575
+INDEP_CLASS x=27 shifts=7 Dq=123 T1=189 T2=126 T3=70 T4=588 T5=1568
+INDEP_NCLASSES 2
+
+
+--- indep_q231.log ---
+# indep: q=23 nU=176
+INDEP_TOTAL type 1 tested=279841 two=66 one=1
+INDEP_TOTAL type 2 tested=279841 two=22 one=1035
+INDEP_TOTAL type 3 tested=279841 two=22 one=1
+INDEP_TOTAL type 4 tested=279841 two=0 one=5875
+INDEP_TOTAL type 5 tested=6436343 two=0 one=290973
+INDEP_CLASS x=288 shifts=22 Dq=2 T1=0 T2=22 T3=0 T4=0 T5=0
+INDEP_CLASS x=192 shifts=22 Dq=3 T1=0 T2=0 T3=22 T4=0 T5=0
+INDEP_CLASS x=240 shifts=22 Dq=2 T1=66 T2=0 T3=0 T4=0 T5=0
+INDEP_NCLASSES 3
+
+
+--- indep_q25.log ---
+# indep: q=32 nU=341
+INDEP_TOTAL type 1 tested=1048576 two=93 one=1
+INDEP_TOTAL type 2 tested=1048576 two=31 one=2016
+INDEP_TOTAL type 3 tested=1048576 two=31 one=1
+INDEP_TOTAL type 4 tested=33554432 two=30752 one=510416
+INDEP_TOTAL type 5 tested=33554432 two=984064 one=587296
+INDEP_CLASS x=495 shifts=31 Dq=2 T1=93 T2=0 T3=0 T4=0 T5=0
+INDEP_CLASS x=363 shifts=31 Dq=3 T1=0 T2=0 T3=31 T4=0 T5=0
+INDEP_CLASS x=495 shifts=31 Dq=2 T1=0 T2=0 T3=0 T4=15376 T5=492032
+INDEP_CLASS x=528 shifts=31 Dq=2 T1=0 T2=0 T3=0 T4=15376 T5=492032
+INDEP_CLASS x=528 shifts=31 Dq=2 T1=0 T2=31 T3=0 T4=0 T5=0
+INDEP_NCLASSES 5
+
+
+--- indep_q291.log ---
+# indep: q=29 nU=280
+INDEP_TOTAL type 1 tested=707281 two=84 one=1
+INDEP_TOTAL type 2 tested=707281 two=28 one=1653
+INDEP_TOTAL type 3 tested=707281 two=28 one=1
+INDEP_TOTAL type 4 tested=707281 two=0 one=11817
+INDEP_TOTAL type 5 tested=20511149 two=0 one=730017
+INDEP_CLASS x=420 shifts=28 Dq=2 T1=84 T2=0 T3=0 T4=0 T5=0
+INDEP_CLASS x=300 shifts=28 Dq=3 T1=0 T2=0 T3=28 T4=0 T5=0
+INDEP_CLASS x=420 shifts=28 Dq=2 T1=0 T2=28 T3=0 T4=0 T5=0
+INDEP_NCLASSES 3
+
+
+--- indep_q32.log ---
+# indep: q=9 nU=32
+INDEP_TOTAL type 1 tested=6561 two=132 one=149
+INDEP_TOTAL type 2 tested=6561 two=148 one=81
+INDEP_TOTAL type 3 tested=6561 two=112 one=73
+INDEP_TOTAL type 4 tested=6561 two=0 one=337
+INDEP_TOTAL type 5 tested=531441 two=0 one=40869
+INDEP_CLASS x=40 shifts=4 Dq=123 T1=132 T2=148 T3=112 T4=0 T5=0
+INDEP_NCLASSES 1
+
+
+--- indep_q33.log ---
+# indep: q=27 nU=260
+INDEP_TOTAL type 1 tested=531441 two=39 one=1
+INDEP_TOTAL type 2 tested=531441 two=13 one=729
+INDEP_TOTAL type 3 tested=531441 two=0 one=1
+INDEP_TOTAL type 4 tested=531441 two=0 one=9543
+INDEP_TOTAL type 5 tested=387420489 two=0 one=8188506
+INDEP_CLASS x=392 shifts=13 Dq=2 T1=0 T2=13 T3=0 T4=0 T5=0
+INDEP_CLASS x=336 shifts=13 Dq=2 T1=39 T2=0 T3=0 T4=0 T5=0
+INDEP_NCLASSES 2
+
+
+--- indep_q411.log ---
+# indep: q=41 nU=560
+INDEP_TOTAL type 1 tested=2825761 two=120 one=1
+INDEP_TOTAL type 2 tested=2825761 two=40 one=3321
+INDEP_TOTAL type 3 tested=2825761 two=40 one=1
+INDEP_TOTAL type 4 tested=2825761 two=0 one=33681
+INDEP_TOTAL type 5 tested=115856201 two=0 one=2891361
+INDEP_CLASS x=840 shifts=40 Dq=2 T1=0 T2=40 T3=0 T4=0 T5=0
+INDEP_CLASS x=840 shifts=40 Dq=2 T1=120 T2=0 T3=0 T4=0 T5=0
+INDEP_CLASS x=588 shifts=40 Dq=3 T1=0 T2=0 T3=40 T4=0 T5=0
+INDEP_NCLASSES 3
+
+
+--- indep_q471.log ---
+# indep: q=47 nU=736
+INDEP_TOTAL type 1 tested=4879681 two=138 one=1
+INDEP_TOTAL type 2 tested=4879681 two=46 one=4371
+INDEP_TOTAL type 3 tested=4879681 two=46 one=1
+INDEP_TOTAL type 4 tested=4879681 two=0 one=50923
+INDEP_TOTAL type 5 tested=229345007 two=0 one=4979133
+INDEP_CLASS x=1056 shifts=46 Dq=2 T1=138 T2=0 T3=0 T4=0 T5=0
+INDEP_CLASS x=768 shifts=46 Dq=3 T1=0 T2=0 T3=46 T4=0 T5=0
+INDEP_CLASS x=1152 shifts=46 Dq=2 T1=0 T2=46 T3=0 T4=0 T5=0
+INDEP_NCLASSES 3
+
+
+--- indep_q51.log ---
+# indep: q=5 nU=8
+INDEP_TOTAL type 1 tested=625 two=156 one=43
+INDEP_TOTAL type 2 tested=625 two=128 one=51
+INDEP_TOTAL type 3 tested=625 two=124 one=37
+INDEP_TOTAL type 4 tested=625 two=120 one=57
+INDEP_TOTAL type 5 tested=3125 two=0 one=905
+INDEP_CLASS x=12 shifts=4 Dq=123 T1=156 T2=128 T3=124 T4=120 T5=0
+INDEP_NCLASSES 1
+
+
+--- indep_q531.log ---
+# indep: q=53 nU=936
+INDEP_TOTAL type 1 tested=7890481 two=156 one=1
+INDEP_TOTAL type 2 tested=7890481 two=52 one=5565
+INDEP_TOTAL type 3 tested=7890481 two=52 one=1
+INDEP_TOTAL type 4 tested=7890481 two=0 one=73113
+INDEP_TOTAL type 5 tested=418195493 two=0 one=8033793
+INDEP_CLASS x=1404 shifts=52 Dq=2 T1=0 T2=52 T3=0 T4=0 T5=0
+INDEP_CLASS x=1404 shifts=52 Dq=2 T1=156 T2=0 T3=0 T4=0 T5=0
+INDEP_CLASS x=972 shifts=52 Dq=3 T1=0 T2=0 T3=52 T4=0 T5=0
+INDEP_NCLASSES 3
+
+
+--- indep_q591.log ---
+# indep: q=59 nU=1160
+INDEP_TOTAL type 1 tested=12117361 two=174 one=1
+INDEP_TOTAL type 2 tested=12117361 two=58 one=6903
+INDEP_TOTAL type 3 tested=12117361 two=58 one=1
+INDEP_TOTAL type 4 tested=12117361 two=0 one=101095
+INDEP_TOTAL type 5 tested=714924299 two=0 one=12315837
+INDEP_CLASS x=1800 shifts=58 Dq=2 T1=0 T2=58 T3=0 T4=0 T5=0
+INDEP_CLASS x=1200 shifts=58 Dq=3 T1=0 T2=0 T3=58 T4=0 T5=0
+INDEP_CLASS x=1680 shifts=58 Dq=2 T1=174 T2=0 T3=0 T4=0 T5=0
+INDEP_NCLASSES 3
+
+
+--- indep_fullquad_q111.log ---
+# indep: q=11 nU=40
+INDEP_TOTAL type 1 tested=1771561 two=21780 one=121
+INDEP_TOTAL type 2 tested=1771561 two=20570 one=27951
+INDEP_TOTAL type 3 tested=1771561 two=12100 one=121
+INDEP_TOTAL type 4 tested=1771561 two=0 one=76351
+INDEP_TOTAL type 5 tested=1771561 two=0 one=173151
+INDEP_CLASS x=72 shifts=10 Dq=12 T1=10890 T2=10890 T3=7260 T4=0 T5=0
+INDEP_CLASS x=48 shifts=10 Dq=123 T1=10890 T2=9680 T3=4840 T4=0 T5=0
+INDEP_NCLASSES 2
+
+
+--- indep_fullquad_q23.log ---
+# indep: q=8 nU=21
+INDEP_TOTAL type 1 tested=262144 two=24192 one=64
+INDEP_TOTAL type 2 tested=262144 two=17024 one=7680
+INDEP_TOTAL type 3 tested=262144 two=16576 one=64
+INDEP_TOTAL type 4 tested=262144 two=7840 one=28064
+INDEP_TOTAL type 5 tested=262144 two=25144 one=23360
+INDEP_CLASS x=36 shifts=7 Dq=1234 T1=12096 T2=8960 T3=12096 T4=3136 T5=12600
+INDEP_CLASS x=27 shifts=7 Dq=123 T1=12096 T2=8064 T3=4480 T4=4704 T5=12544
+INDEP_NCLASSES 2
+
+
+--- indep_fullquad_q51.log ---
+# indep: q=5 nU=8
+INDEP_TOTAL type 1 tested=15625 two=3900 one=1075
+INDEP_TOTAL type 2 tested=15625 two=3200 one=1275
+INDEP_TOTAL type 3 tested=15625 two=3100 one=925
+INDEP_TOTAL type 4 tested=15625 two=3000 one=1425
+INDEP_TOTAL type 5 tested=15625 two=0 one=4525
+INDEP_CLASS x=12 shifts=4 Dq=123 T1=3900 T2=3200 T3=3100 T4=3000 T5=0
+INDEP_NCLASSES 1
+
+
+--- indep_geom_11_17.log ---
+===== q=11 =====
+q=11: points=1464 lines=16226
+  rep ty=1 f2=[1, 0, 0] abc=[0, 6, 2] vals=(110,121) D=11 R0=15 x=48 count=6384 param_ok=True sums=[(0, 9842), (121, 6384)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=1 f2=[1, 0, 0] abc=[0, 6, 5] vals=(121,132) D=11 R0=7 x=72 count=9576 param_ok=True sums=[(0, 6650), (121, 9576)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+===== q=17 =====
+q=17: points=5220 lines=89030
+  rep ty=1 f2=[1, 0, 0] abc=[5, 6, 11] vals=(255,289) D=34 R0=33 x=144 count=44208 param_ok=True sums=[(0, 44822), (578, 44208)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=2 f2=[0, 0, 0] abc=[0, 3, 0] vals=(289,306) D=17 R0=9 x=144 count=44208 param_ok=True sums=[(0, 44822), (289, 44208)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=2 f2=[0, 0, 0] abc=[0, 5, 0] vals=(289,306) D=17 R0=9 x=144 count=44208 param_ok=True sums=[(0, 44822), (289, 44208)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=3 f2=[1, 0, 0] abc=[2, 5, 10] vals=(255,306) D=51 R0=19 x=108 count=33156 param_ok=True sums=[(0, 55874), (867, 33156)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+
+real	1m19.725s
+user	1m15.908s
+sys	0m0.489s
+
+
+--- indep_geom_all.log ---
+===== q=5 =====
+q=5: points=156 lines=806
+  rep ty=1 f2=[1, 0, 0] abc=[0, 0, 4] vals=(20,30) D=10 R0=5 x=12 count=372 param_ok=True sums=[(0, 434), (50, 372)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+===== q=8 =====
+q=8: points=585 lines=4745
+  rep ty=1 f2=[0, 0, 0] abc=[0, 1, 0] vals=(48,64) D=16 R0=14 x=27 count=1971 param_ok=True sums=[(0, 2774), (128, 1971)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+  rep ty=1 f2=[0, 0, 0] abc=[0, 1, 1] vals=(64,80) D=16 R0=2 x=36 count=2628 param_ok=True sums=[(0, 2117), (128, 2628)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+===== q=9 =====
+q=9: points=820 lines=7462
+  rep ty=1 f2=[0, 0, 0] abc=[0, 3, 0] vals=(63,81) D=18 R0=17 x=40 count=3640 param_ok=True sums=[(0, 3822), (162, 3640)] bad=0 member_ok=True comp_ok=True mism=0 throughP=[0] inv=True
+===== q=17 first kind =====
+q=17 non-squares: [3, 5, 6, 7, 10, 11, 12, 14] (8)
+first-kind polynomials (b, values, R(0)):
+   (3, (289, 306), 9)
+   (5, (289, 306), 9)
+   (6, (289, 306), 9)
+   (7, (289, 306), 9)
+   (10, (289, 306), 9)
+   (11, (289, 306), 9)
+   (12, (289, 306), 9)
+   (14, (289, 306), 9)
+all values q^2, q^2+q: True
+q=17 first kind: values 289 306 D 17 x 144 num%D 0
+distinct shifts of the q=17 first-kind weight: 4
+
+
+--- indep_pencils.log ---
+===== q=5 =====
+q=5: census h1 classes: 1
+  (E): values=(15,25) narrow=[15, 25] R0=9 x=12 -> MATCH 958a4e (census rep ty=1)
+  (E) twist nu=2: values=(15,25) narrow=[15, 25] R0=9 x=12 -> MATCH 958a4e (census rep ty=1)
+  (F) norm pencil: values=(15,30) narrow=[15, 30] R0=7 x=12 -> MATCH 958a4e (census rep ty=1)
+===== q=8 =====
+q=8: census h1 classes: 2
+  (F) norm pencil: values=(48,72) narrow=[48, 72] R0=10 x=27 -> MATCH a6508e (census rep ty=1)
+  (E2) ordinary r(s^2+s+r): values=(48,64) narrow=[48, 64] R0=14 x=27 -> MATCH a6508e (census rep ty=1)
+  (E2) supersingular s(r^2+sr+1): values=(48,64) narrow=[48, 64] R0=14 x=27 -> MATCH a6508e (census rep ty=1)
+===== q=9 =====
+q=9: census h1 classes: 1
+  (E): values=(63,81) narrow=[63, 81] R0=17 x=40 -> MATCH 3c14d0 (census rep ty=1)
+  (E) twist nu=3: values=(63,81) narrow=[63, 81] R0=17 x=40 -> MATCH 3c14d0 (census rep ty=1)
+===== q=11 =====
+q=11: census h1 classes: 2
+  (E): values=(99,121) narrow=[99, 121] R0=19 x=48 -> MATCH b7f19f (census rep ty=1)
+  (E) twist nu=2: values=(99,121) narrow=[99, 121] R0=23 x=72 -> MATCH 5b55c7 (census rep ty=1)
+  (F) norm pencil: values=(99,132) narrow=[99, 132] R0=13 x=48 -> MATCH b7f19f (census rep ty=1)
+===== q=17 =====
+q=17: census h1 classes: 3
+  (E): values=(255,289) narrow=[255, 289] R0=33 x=144 -> MATCH 3a950c (census rep ty=1)
+  (E) twist nu=3: values=(255,289) narrow=[255, 289] R0=33 x=144 -> MATCH 3a950c (census rep ty=1)
+  (F) norm pencil: values=(255,306) narrow=[255, 306] R0=19 x=108 -> MATCH e3ecf1 (census rep ty=3)
+===== q=23 =====
+q=23: census h1 classes: 3
+  (E): values=(483,529) narrow=[483, 529] R0=43 x=240 -> MATCH 9d702a (census rep ty=1)
+  (E) twist nu=5: values=(483,529) narrow=[483, 529] R0=47 x=288 -> MATCH 4f81e9 (census rep ty=2)
+  (F) norm pencil: values=(483,552) narrow=[483, 552] R0=25 x=192 -> MATCH 60079a (census rep ty=3)
+===== q=29 =====
+q=29: census h1 classes: 3
+  (E): values=(783,841) narrow=[783, 841] R0=57 x=420 -> MATCH e3b64b (census rep ty=1)
+  (E) twist nu=2: values=(783,841) narrow=[783, 841] R0=57 x=420 -> MATCH 8f4519 (census rep ty=2)
+  (F) norm pencil: values=(783,870) narrow=[783, 870] R0=31 x=300 -> MATCH 2611f5 (census rep ty=3)
+===== q=32 =====
+q=32: census h1 classes: 5
+  (F) norm pencil: values=(960,1056) narrow=[960, 1056] R0=34 x=363 -> MATCH f2e6cb (census rep ty=3)
+  (E2) ordinary r(s^2+s+r): values=(960,1024) narrow=[960, 1024] R0=62 x=495 -> MATCH b8d3e7 (census rep ty=4)
+  (E2) supersingular s(r^2+sr+1): values=(960,1024) narrow=[960, 1024] R0=62 x=495 -> MATCH 0c02a0 (census rep ty=1)
+ALL_PENCILS_MATCH
+
+
+--- check_numbers.log ---
+q=5: nU=8 tested=5625 two=528 one=1093 T_lines=528 class_entries=1 total_ok=True table1_ok=True badw=0
+    x=   12 shifts=  4 Dq=['1', '2', '3']                           h1 bytype={1: 156, 2: 128, 3: 124, 4: 120}
+q=8: nU=21 tested=77824 two=5026 one=6550 T_lines=5026 class_entries=2 total_ok=True table1_ok=True badw=0
+    x=   27 shifts=  7 Dq=['1', '2', '3']                           h1 bytype={1: 189, 2: 126, 3: 70, 4: 588, 5: 1568}
+    x=   36 shifts=  7 Dq=['1', '2', '3', '4']                           h1 bytype={1: 189, 2: 140, 3: 189, 4: 392, 5: 1575}
+q=9: nU=48 tested=557685 two=392 one=41509 T_lines=392 class_entries=1 total_ok=True table1_ok=True badw=0
+    x=   40 shifts=  4 Dq=['1', '2', '3']                           h1 bytype={1: 132, 2: 148, 3: 112}
+q=11: nU=40 tested=219615 two=450 one=16605 T_lines=450 class_entries=2 total_ok=True table1_ok=True badw=0
+    x=   48 shifts= 10 Dq=['1', '2', '3']                           h1 bytype={1: 90, 2: 80, 3: 40}
+    x=   72 shifts= 10 Dq=['1', '2']                           h1 bytype={1: 90, 2: 90, 3: 60}
+q=17: nU=96 tested=1753941 two=120 one=90773 T_lines=120 class_entries=4 total_ok=True table1_ok=True badw=0
+    x=  108 shifts= 16 Dq=['3']                           h1 bytype={3: 16}
+    x=  144 shifts= 16 Dq=['1', '2']                           h1 bytype={1: 48, 2: 48}
+    x=  144 shifts=  4 Dq=['1']                           h1 bytype={2: 8}
+    x=  180 shifts= 16 Dq=['3']         complement of e3ecf1 bytype={3: 16}
+q=23: nU=176 tested=7555707 two=110 one=297885 T_lines=110 class_entries=4 total_ok=True table1_ok=True badw=0
+    x=  192 shifts= 22 Dq=['3']                           h1 bytype={3: 22}
+    x=  240 shifts= 22 Dq=['2']                           h1 bytype={1: 66}
+    x=  288 shifts= 22 Dq=['2']                           h1 bytype={2: 22}
+    x=  336 shifts= 22 Dq=['3']         complement of 60079a bytype={3: 22}
+    Thm 1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True}
+q=27: nU=468 tested=389546253 two=52 one=8198780 T_lines=52 class_entries=2 total_ok=True table1_ok=True badw=0
+    x=  336 shifts= 13 Dq=['2']                           h1 bytype={1: 39}
+    x=  392 shifts= 13 Dq=['2']                           h1 bytype={2: 13}
+    Thm 1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True}
+q=29: nU=280 tested=23340273 two=140 one=743489 T_lines=140 class_entries=4 total_ok=True table1_ok=True badw=0
+    x=  300 shifts= 28 Dq=['3']                           h1 bytype={3: 28}
+    x=  420 shifts= 28 Dq=['2']                           h1 bytype={1: 84}
+    x=  420 shifts= 28 Dq=['2']                           h1 bytype={2: 28}
+    x=  540 shifts= 28 Dq=['3']         complement of 2611f5 bytype={3: 28}
+    Thm 1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True}
+q=32: nU=341 tested=70254592 two=1014971 one=1099730 T_lines=1014971 class_entries=6 total_ok=True table1_ok=True badw=0
+    x=  363 shifts= 31 Dq=['3']                           h1 bytype={3: 31}
+    x=  495 shifts= 31 Dq=['2']                           h1 bytype={1: 93}
+    x=  495 shifts= 31 Dq=['2']                           h1 bytype={4: 15376, 5: 492032}
+    x=  528 shifts= 31 Dq=['2']                           h1 bytype={2: 31}
+    x=  528 shifts= 31 Dq=['2']                           h1 bytype={4: 15376, 5: 492032}
+    x=  660 shifts= 31 Dq=['3']         complement of f2e6cb bytype={3: 31}
+    Thm 1.2 checks: {'shifts': True, 'F_n_T3': True, 'E2_T4T5': True, 'E2_T4T5_total': True}
+q=41: nU=560 tested=127159245 two=200 one=2928365 T_lines=200 class_entries=4 total_ok=True table1_ok=True badw=0
+    x=  588 shifts= 40 Dq=['3']                           h1 bytype={3: 40}
+    x=  840 shifts= 40 Dq=['2']                           h1 bytype={1: 120}
+    x=  840 shifts= 40 Dq=['2']                           h1 bytype={2: 40}
+    x= 1092 shifts= 40 Dq=['3']         complement of d12bdc bytype={3: 40}
+    Thm 1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True}
+q=47: nU=736 tested=248863731 two=230 one=5034429 T_lines=230 class_entries=4 total_ok=True table1_ok=True badw=0
+    x=  768 shifts= 46 Dq=['3']                           h1 bytype={3: 46}
+    x= 1056 shifts= 46 Dq=['2']                           h1 bytype={1: 138}
+    x= 1152 shifts= 46 Dq=['2']                           h1 bytype={2: 46}
+    x= 1440 shifts= 46 Dq=['3']         complement of ba6d57 bytype={3: 46}
+    Thm 1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True}
+q=53: nU=936 tested=449757417 two=260 one=8112473 T_lines=260 class_entries=4 total_ok=True table1_ok=True badw=0
+    x=  972 shifts= 52 Dq=['3']                           h1 bytype={3: 52}
+    x= 1404 shifts= 52 Dq=['2']                           h1 bytype={1: 156}
+    x= 1404 shifts= 52 Dq=['2']                           h1 bytype={2: 52}
+    x= 1836 shifts= 52 Dq=['3']         complement of b57501 bytype={3: 52}
+    Thm 1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True}
+q=59: nU=1160 tested=763393743 two=290 one=12423837 T_lines=290 class_entries=4 total_ok=True table1_ok=True badw=0
+    x= 1200 shifts= 58 Dq=['3']                           h1 bytype={3: 58}
+    x= 1680 shifts= 58 Dq=['2']                           h1 bytype={1: 174}
+    x= 1800 shifts= 58 Dq=['2']                           h1 bytype={2: 58}
+    x= 2280 shifts= 58 Dq=['3']         complement of 5f2809 bytype={3: 58}
+    Thm 1.2 checks: {'shifts': True, 'E_3n_T1': True, 'twist_n_T2': True, 'E_Dq2': True, 'F_n_T3': True}
+ALL_OK
+
+
+YOUR REMIT — check all of it, and report findings:
+
+(A) Mathematics. Is every numbered statement TRUE as stated, with its hypotheses? Check Proposition 1.1
+and its proof line by line (the weight c, the line sums, the parameter formula, the complement,
+the one-valued case, the choice of c(P)); the definitions of two-valued/one-valued and N_U; the known
+examples (E), (F), (E2) and their two values and parameters; Theorem 1.2 (every clause: the q-list,
+the three bullets including q = 32, n = q-1 except 13 at q = 27 and R_f(-u) = R_f(u), the totals over
+a class and its complement); Theorem 1.3 (the q-list, the q = 17 statements, the q = 5, 9, 8, 11
+sentences); Conjecture 1.4 (is it stated as a conjecture, is its even-q clause at the level actually
+verified at q = 32?); Remark 1.5 (check every claim against [B26e]'s census as quoted and against the
+data: the first kind at q = 29, 41, 53; the two classes with parameter (q^2-1)/2; q = 17: L_z and (E),
+second kind orbit, complement shifts; q = 5, 9); Remark 1.6; Lemma 2.1 and its proof (the PGL2
+transitivity, the complement dimensions in each characteristic, the symmetry group); Lemma 2.2 and
+its proof. Look for edge cases (q = 5, 8, 9, 11, 17, 27, 32, characteristic 2 and 3, q = 3^k).
+
+(B) Prose versus code. Compare the paper's description of the method (section 2) with cls.c and
+cluster.py: the field, the normal forms and the f2 complement, the reduction of the cubics U, the early
+stop at the third value, R_f and d, the integrality flag, the canonical weight vector and its hash
+(u -> y0 u^(p^j)), the parameter formula, the shift period. Does the paper claim any property the code
+does not have, or omit something the code does (e.g. the list of U, duplicates in the U list, the order
+of the two values, hash collisions, the limited size MAXQ)? Check the paper's numbers against
+census_summary.txt and Table 1, and check that the independent logs support the sentences of section 3.
+
+(C) Verification record. Are the claims of section 3 supported: the 21 hashes, run_census.sh PASS with
+56 lines, byte-identical outputs on two machines for all thirteen q (the q = 32 file subtlety), the
+independent re-implementation and its scope (which q; what it reproduces), the all-lines geometry check,
+the pencil identification, the numbers check, the "what was not re-run" list? Is any overclaim made
+for what the reproduction or the independent checks establish? Is section 3.6 (no Lean core) honest
+and well argued?
+
+(D) Numbers and the internal statement apparatus. Build two inventories: every printed numbered
+result (Proposition 1.1, Theorem 1.2, Theorem 1.3, Conjecture 1.4, Remark 1.5, Remark 1.6, Lemma 2.1,
+Lemma 2.2, equation (1), Table 1) and every numbered/lettered cross-reference (sections, theorems,
+lemmas, remarks, table, equation); verify that each reference resolves, that no two statements share
+a number, that no stale numbering survives, and that the statement sheet, the verification table and
+the text agree. Check every number in the text against NUMBERS.md and the deposit.
+
+(E) Prior art and novelty. Are the claims of section 4 correctly scoped against the signed gate
+(REFRAME; two EXISTS-FULL rows cited; the rest)? Is anything claimed that the gate marks EXISTS-FULL
+or EXISTS-PARTIAL? Does the paper cite the known pencils to [B26f], the class census to [B26e], the
+sporadic examples to [R12; B26e]? Is the search record honest (counts, dates, coverage limits)?
+In particular: is the wording about the first-kind family (parameter (q^2-1)/2) careful, given that
+it is NOT from cubic polynomials at q = 29, 41, 53?
+
+(F) Consistency and presentation. Abstract against the body (word count 100–350, no citations);
+references cited in the text and vice versa; house format rules (British spelling, no machine or
+host names, no version token, canonical AI paragraph); headings and numbering.
+
+(G) The computational claims at q = 32. Are Remark 1.6 and the q = 32 bullet of Theorem 1.2
+consistent with each other and with Table 1? Is the ordinary class's T4/T5 count (30752 + 984064)
+correctly described as totals over the class and its complement? Is the supersingular/ordinary
+attribution (T1/T2 vs T4/T5) supported by the independent pencil identification log?
+
+(H) The interpretation gap and limits. Does the paper say plainly what is and is not proved, that
+Conjecture 1.4 is a conjecture, that there is no Lean core, and what the computation does not cover?
+
+OUTPUT FORMAT. Start with one line: "**Verdict: <accept | minor revision | major revision>**" and one
+sentence. Then a numbered list of findings, each: "**F<n> (<major|minor|informational>) — <section>.**
+<what is wrong> <why it matters> <the concrete fix>". Be specific and terse; quote the offending
+phrase. If you find no issue in a category, say so in one line ("Checked: ...; no issue."). Do not
+invent problems; do not praise.
