@@ -9,7 +9,7 @@ citation keys stripped (the text says "a line through ..." etc.).
 Blind writer: `gemini-4-argon` (a model different from the assistant that wrote the paper), given
 only the blind text and the instruction to restate each numbered statement as a self-contained
 LaTeX proposition with all hypotheses and quantifiers explicit, to add no results and no proofs,
-and to list ambiguities. Prompt `layer13/prompt_blind_argon.txt`; raw answer
+and to list ambiguities. Blind brief not archived; raw answer
 `layer13/BLIND_RESTATEMENT_ARGON.raw.md` (12,207 chars, 59 s, 2026-12-27T05:29:43–05:30:42Z, no
 other source or tool).
 

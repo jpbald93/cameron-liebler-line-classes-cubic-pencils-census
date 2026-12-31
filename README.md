@@ -21,7 +21,7 @@ no Lean core; prior-art gate 16 rows, decision REFRAME).
 * `LAYER14.md`, `LAYER15_CLAIMS.md` — restatement audit and claim-by-claim table from the gate,
   with final-text reconciliation sections.
 * `REVIEW_TRIAGE.md`, `reviews/` — four reviewer families (three vendors), all with the same full
-  remit, dispatched concurrently on frozen revisions r1–r10; reports, prompts, logs and the
+  remit, dispatched concurrently on frozen revisions r1–r10; reports, logs and the
   disposition of every finding.
 * `SUPPLEMENT_ERRATA.md` — corrections to the author's verbatim supplement.
 * `supplement/` — the author's zip as received (sha256 `795d2799…`), its PDF, and an unpacked copy.
